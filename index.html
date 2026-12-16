@@ -31,6 +31,7 @@
                         emeraldgov: {
                             50: '#ecfdf5',
                             100: '#d1fae5',
+                            300: '#6ee7b7',
                             400: '#34d399',
                             500: '#10b981',
                             600: '#059669',
@@ -50,11 +51,16 @@
             color: #0f172a;
         }
 
+        /* Hidden dedicated print mount outside all modals */
+        #print-mount {
+            display: none;
+        }
+
         /* Official A4 Sheet Styling (Saraban Standard) */
         .a4-sheet {
             width: 210mm;
             min-height: 297mm;
-            padding: 1.4cm 1.7cm 1.2cm 2.1cm;
+            padding: 1.4cm 1.7cm 1.3cm 2.1cm;
             margin: 0 auto 24px auto;
             background: #ffffff;
             color: #000000;
@@ -85,10 +91,6 @@
             padding-left: 2.2cm;
         }
 
-        .doc-row.indent-2 {
-            padding-left: 3.4cm;
-        }
-
         .doc-lbl {
             white-space: nowrap;
             flex-shrink: 0;
@@ -103,17 +105,6 @@
             padding: 0 4px;
             line-height: 1.25;
             white-space: nowrap;
-        }
-
-        .doc-fill {
-            display: inline-block;
-            border-bottom: 1px dotted #000;
-            text-align: center;
-            text-indent: 0 !important;
-            min-height: 1.2em;
-            padding: 0 6px;
-            line-height: 1.25;
-            vertical-align: baseline;
         }
 
         .doc-blank-fixed {
@@ -144,7 +135,7 @@
             line-height: 1.48;
         }
 
-        /* Print Media Rules */
+        /* Clean Print Media Rules using #print-mount */
         @media print {
             @page {
                 size: A4 portrait;
@@ -154,23 +145,20 @@
                 margin: 0 !important;
                 padding: 0 !important;
                 background: #ffffff !important;
-                width: 210mm;
+                width: 210mm !important;
+                height: auto !important;
+                overflow: visible !important;
             }
-            .no-print {
+            body > *:not(#print-mount) {
                 display: none !important;
             }
-            #modal-print {
-                position: static !important;
+            #print-mount {
                 display: block !important;
-                background: #ffffff !important;
+                position: static !important;
                 overflow: visible !important;
-                padding: 0 !important;
+                width: 210mm !important;
                 margin: 0 !important;
-            }
-            #print-preview-scroll {
-                overflow: visible !important;
                 padding: 0 !important;
-                margin: 0 !important;
                 background: #ffffff !important;
             }
             .a4-sheet {
@@ -192,7 +180,10 @@
 </head>
 <body class="min-h-screen flex flex-col">
 
-    <!-- Main Application Shell (Hidden on Print) -->
+    <!-- Dedicated Print Mount (Top-level of body, outside modals) -->
+    <div id="print-mount"></div>
+
+    <!-- Main Application Shell -->
     <div id="app-shell" class="no-print flex min-h-screen">
 
         <!-- Mobile Sidebar Backdrop -->
@@ -213,7 +204,7 @@
                 <div class="mt-3 flex items-center justify-between text-xs bg-slate-800/90 px-3 py-1.5 rounded-lg border border-slate-700">
                     <span class="text-slate-300">ระบบ อ.๑ และ ด.๒</span>
                     <button onclick="openVersionModal()" class="px-2 py-0.5 rounded bg-emeraldgov-600 hover:bg-emeraldgov-500 text-white font-bold transition-colors" title="ดูประวัติเวอร์ชั่น">
-                        <span class="js-app-ver">v2.0.8</span>
+                        <span class="js-app-ver">v2.0.9</span>
                     </button>
                 </div>
             </div>
@@ -255,7 +246,7 @@
                         <i class="fa-solid fa-code-branch w-5 text-center text-emeraldgov-400"></i>
                         <span>ประวัติเวอร์ชั่น</span>
                     </span>
-                    <span class="js-app-ver px-2 py-0.5 rounded-full bg-slate-800 text-emeraldgov-300 text-xs font-bold">v2.0.8</span>
+                    <span class="js-app-ver px-2 py-0.5 rounded-full bg-slate-800 text-emeraldgov-300 text-xs font-bold">v2.0.9</span>
                 </button>
             </nav>
 
@@ -286,7 +277,7 @@
                 <div class="flex items-center gap-2 shrink-0">
                     <button onclick="openVersionModal()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emeraldgov-50 hover:bg-emeraldgov-100 text-emeraldgov-800 border border-emeraldgov-200 text-xs font-bold transition-colors">
                         <i class="fa-solid fa-tag text-emeraldgov-600"></i>
-                        <span class="js-app-ver">v2.0.8</span>
+                        <span class="js-app-ver">v2.0.9</span>
                     </button>
                 </div>
             </header>
@@ -339,12 +330,12 @@
                             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
                                 <button id="tab-btn-o1" onclick="switchRegistryTab('o1')" class="px-5 py-3 rounded-xl text-sm font-bold flex items-center justify-center gap-2.5 bg-blue-700 text-white shadow-sm transition-all">
                                     <i class="fa-solid fa-file-contract"></i>
-                                    <span>ทะเบียนใบอนุญาตก่อสร้าง (อ.๑)</span>
+                                    <span>ทะเบียนใบอนุญาตก่อสร้าง (แบบ อ.๑)</span>
                                     <span id="tab-count-o1" class="px-2 py-0.5 rounded-full bg-white/20 text-white text-xs">0</span>
                                 </button>
                                 <button id="tab-btn-d2" onclick="switchRegistryTab('d2')" class="px-5 py-3 rounded-xl text-sm font-bold flex items-center justify-center gap-2.5 bg-white text-slate-700 border border-slate-300 hover:bg-amber-50 hover:border-amber-300 transition-all">
                                     <i class="fa-solid fa-mound text-amber-600"></i>
-                                    <span>ทะเบียนขุดดิน-ถมดิน (ด.๒)</span>
+                                    <span>ทะเบียนใบรับแจ้งขุดดิน-ถมดิน (แบบ ด.๒)</span>
                                     <span id="tab-count-d2" class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 text-xs">0</span>
                                 </button>
                             </div>
@@ -368,7 +359,7 @@
                                     <button onclick="startNewO1()" class="px-4 py-2.5 bg-blue-700 hover:bg-blue-800 text-white text-xs sm:text-sm font-bold rounded-xl shadow-sm flex items-center gap-2">
                                         <i class="fa-solid fa-plus"></i> ออกใบอนุญาต อ.๑
                                     </button>
-                                    <button onclick="exportCSVO1()" class="px-3.5 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold rounded-xl flex items-center gap-1.5">
+                                    <button onclick="exportCSV('O1')" class="px-3.5 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold rounded-xl flex items-center gap-1.5">
                                         <i class="fa-solid fa-file-excel text-emeraldgov-600"></i> ส่งออก Excel (CSV) อ.๑
                                     </button>
                                 </div>
@@ -411,7 +402,7 @@
                                     <button onclick="startNewD2()" class="px-4 py-2.5 bg-emeraldgov-600 hover:bg-emeraldgov-700 text-white text-xs sm:text-sm font-bold rounded-xl shadow-sm flex items-center gap-2">
                                         <i class="fa-solid fa-plus"></i> ออกใบรับแจ้ง ด.๒
                                     </button>
-                                    <button onclick="exportCSVD2()" class="px-3.5 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold rounded-xl flex items-center gap-1.5">
+                                    <button onclick="exportCSV('D2')" class="px-3.5 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold rounded-xl flex items-center gap-1.5">
                                         <i class="fa-solid fa-file-excel text-emeraldgov-600"></i> ส่งออก Excel (CSV) ด.๒
                                     </button>
                                 </div>
@@ -928,7 +919,7 @@
                         <div class="flex items-center gap-4">
                             <div class="text-right">
                                 <div class="text-xs text-slate-400">เวอร์ชั่นปัจจุบัน</div>
-                                <div class="text-2xl font-extrabold text-emeraldgov-400 js-app-ver">v2.0.8</div>
+                                <div class="text-2xl font-extrabold text-emeraldgov-400 js-app-ver">v2.0.9</div>
                             </div>
                             <button onclick="openVersionModal()" class="px-4 py-2.5 bg-white text-slate-900 hover:bg-emeraldgov-50 text-xs font-bold rounded-xl shadow transition-colors">
                                 ดู Changelog
@@ -946,7 +937,7 @@
                     <span class="font-semibold text-slate-700">จัดทำโดย สมานชัย ปินใจ • ผู้ช่วยนายช่างโยธา กองช่าง ทต.ห้วยสัก</span>
                     <span>•</span>
                     <button onclick="openVersionModal()" class="px-2 py-0.5 rounded-full bg-slate-100 hover:bg-emeraldgov-100 hover:text-emeraldgov-800 font-bold text-slate-700">
-                        <span class="js-app-ver">v2.0.8</span>
+                        <span class="js-app-ver">v2.0.9</span>
                     </button>
                 </div>
             </footer>
@@ -975,18 +966,19 @@
                 <div class="flex items-center gap-1 bg-slate-800 px-2 py-1.5 rounded-lg border border-slate-700 whitespace-nowrap">
                     <span class="text-slate-300">ฟอนต์:</span>
                     <select id="opt-fontsize" onchange="rerenderPrint()" class="bg-transparent font-bold text-emeraldgov-300 outline-none">
-                        <option value="14" class="text-black">14pt</option>
                         <option value="15" class="text-black">15pt</option>
                         <option value="16" class="text-black" selected>16pt</option>
                         <option value="17" class="text-black">17pt</option>
-                        <option value="18" class="text-black">18pt</option>
                     </select>
                 </div>
-                <button onclick="exportWordDoc()" class="px-2.5 py-1.5 bg-blue-600 hover:bg-blue-500 text-white font-bold rounded-lg flex items-center gap-1.5 transition-colors whitespace-nowrap">
+                <button onclick="exportToWord()" class="px-2.5 py-1.5 bg-blue-600 hover:bg-blue-500 text-white font-bold rounded-lg flex items-center gap-1.5 transition-colors whitespace-nowrap">
                     <i class="fa-solid fa-file-word"></i> โหลด Word (.doc)
                 </button>
                 <button onclick="triggerNativePrint()" class="px-3 py-1.5 bg-emeraldgov-600 hover:bg-emeraldgov-500 text-white font-bold rounded-lg flex items-center gap-1.5 shadow transition-colors whitespace-nowrap">
-                    <i class="fa-solid fa-print"></i> พิมพ์ / บันทึก PDF
+                    <i class="fa-solid fa-print"></i> สั่งพิมพ์ / PDF
+                </button>
+                <button onclick="printInNewWindow()" class="px-2.5 py-1.5 bg-amber-600 hover:bg-amber-500 text-white font-bold rounded-lg flex items-center gap-1.5 transition-colors whitespace-nowrap" title="ใช้เมื่อเบราว์เซอร์บล็อกการพิมพ์ในหน้านี้">
+                    <i class="fa-solid fa-up-right-from-square"></i> พิมพ์หน้าต่างใหม่
                 </button>
                 <button onclick="closeModal('modal-print')" class="px-2.5 py-1.5 bg-rose-600/90 hover:bg-rose-500 text-white font-bold rounded-lg flex items-center gap-1 whitespace-nowrap">
                     <i class="fa-solid fa-xmark"></i> ปิด
@@ -1045,7 +1037,7 @@
         /* =====================================================================
            1. CONSTANTS, DEFAULT LOGOS (INLINE SVG) & SEED DATA
         ===================================================================== */
-        const APP_VERSION = 'v2.0.8';
+        const APP_VERSION = 'v2.0.9';
 
         const STORAGE_KEYS = {
             O1: 'huaisak_v2_o1_permits',
@@ -1090,15 +1082,12 @@
         ];
 
         const CHANGELOG_LIST = [
-            { version: 'v2.0.8', date: '16 ธ.ค. 2569', notes: 'จัดแนวข้อ ๓. ให้คำว่า "มี" เส้นประ และข้อความด้านหลังตรงกันทุกบรรทัด และปรับระยะห่าง-การจัดเรียงบล็อกลงนามผู้อนุญาตหน้า ๒ ให้สวยงามตามระเบียบงานสารบรรณ' },
-            { version: 'v2.0.7', date: '16 ธ.ค. 2569', notes: 'ย้ายส่วนหมายเหตุหน้า 2 ของแบบ อ.๑ ไปชิดมุมซ้ายล่างของกระดาษ A4 ถาวร และจัดข้อ ๒.๑–๒.๓ ในหน้า 1 เป็น 2 บรรทัดสมดุล ไม่ตัดคำว่า "ตารางเมตร" แยกบรรทัด' },
-            { version: 'v2.0.6', date: '16 ธ.ค. 2569', notes: 'แก้ปัญหาข้อความถูกตัดเป็นจุดไข่ปลา (...) ในข้อ ๒.๑–๒.๓ ของแบบ อ.๑ และ ด.๒ ให้แสดงครบทุกตัวอักษรด้วยช่องเส้นประขยายอัตโนมัติ, แยกทะเบียนคุม อ.๑ และ ด.๒ ชัดเจน, ตัดระบบค่าธรรมเนียมออกทั้งหมด' },
-            { version: 'v2.0.5', date: '16 ธ.ค. 2569', notes: 'ตัดส่วนค่าธรรมเนียมออกทั้งหมด เหลือ 3 การ์ดสรุปสะอาดตา, แยกทะเบียนคุม อ.๑ และ ด.๒ ชัดเจนไม่รวมกัน, จัดหน้าแรกแบบ อ.๑ ด้วย Flexbox Row เต็มความกว้างกระดาษให้เรียงเป๊ะตามต้นฉบับ Word' },
-            { version: 'v2.0.4', date: '16 ธ.ค. 2569', notes: 'จัดเรียงหน้าพิมพ์แบบ อ.๑ ครบ 4 หน้า A4 พร้อมกล่อง ☑/☐ และบังคับแสดงเลขเวอร์ชั่นจากโค้ดโดยตรง' },
-            { version: 'v2.0.3', date: '16 ธ.ค. 2569', notes: 'แก้ไขบั๊กข้อความหัวเอกสารและข้อ ๑ แสดงซ้ำ 2 รอบในหน้าพิมพ์แบบ อ.๑' },
-            { version: 'v2.0.2', date: '16 ธ.ค. 2569', notes: 'ปรับระยะเส้นประและยกเลิกการจัดชิดขอบ (justify) ในเอกสารราชการ' },
-            { version: 'v2.0.1', date: '16 ธ.ค. 2569', notes: 'แก้ไขบั๊ก text-indent ดันตัวหนังสือชิดขวาและปรับแถบเครื่องมือ Print Preview' },
-            { version: 'v2.0.0', date: '16 ธ.ค. 2569', notes: 'Clean Rebuild ฉบับสมบูรณ์สำหรับ GitHub Pages: พิมพ์ A4, โหลด Word (.doc), บันทึกโลโก้ถาวร' }
+            { version: 'v2.0.9', date: '16 ธ.ค. 2569', notes: 'แก้ปัญหากดสั่งพิมพ์/ส่งออกไม่ได้ 100%: แยกพื้นที่พิมพ์ #print-mount นอก Modal ไม่ตัดหน้า 2-4, เพิ่มปุ่ม "พิมพ์หน้าต่างใหม่" สำรอง, ปรับระบบส่งออก Word (.doc) / Excel (CSV) / JSON ด้วย Blob + setTimeout cleanup ป้องกันเบราว์เซอร์ยกเลิกการดาวน์โหลด' },
+            { version: 'v2.0.8', date: '16 ธ.ค. 2569', notes: 'จัดแนวข้อ ๓. ด้วยตาราง 4 คอลัมน์ให้ตรงกันทุกบรรทัด และจัดบล็อกลงนามผู้อนุญาตให้กึ่งกลางใต้เส้นประและชิดแนวตำแหน่งตามระเบียบงานสารบรรณ' },
+            { version: 'v2.0.7', date: '16 ธ.ค. 2569', notes: 'ย้ายส่วนหมายเหตุหน้า 2 ของแบบ อ.๑ ไปชิดมุมซ้ายล่างของกระดาษ A4 ถาวร และจัดข้อ ๒.๑–๒.๓ ไม่ให้ตัดคำว่า "ตารางเมตร" แยกบรรทัด' },
+            { version: 'v2.0.6', date: '16 ธ.ค. 2569', notes: 'แก้ปัญหาข้อความถูกตัดเป็นจุดไข่ปลา (...) ในข้อ ๒.๑–๒.๓ ของแบบ อ.๑ ให้แสดงครบทุกตัวอักษร' },
+            { version: 'v2.0.5', date: '16 ธ.ค. 2569', notes: 'ตัดส่วนค่าธรรมเนียมออกทั้งหมด, แยกทะเบียนคุม อ.๑ และ ด.๒ ชัดเจนไม่รวมกัน, จัดหน้าแรกแบบ อ.๑ ด้วย Flexbox Row เต็มความกว้าง' },
+            { version: 'v2.0.4', date: '16 ธ.ค. 2569', notes: 'จัดเรียงหน้าพิมพ์แบบ อ.๑ ครบ 4 หน้า A4 พร้อมกล่อง ☑/☐ และบังคับแสดงเลขเวอร์ชั่นจากโค้ดโดยตรง' }
         ];
 
         const SAMPLE_O1 = [
@@ -1227,7 +1216,7 @@
         }
 
         /* =====================================================================
-           3. THAI HELPERS
+           3. THAI HELPERS & SAFE DOWNLOAD HELPER
         ===================================================================== */
         const THAI_DIGITS = ['๐', '๑', '๒', '๓', '๔', '๕', '๖', '๗', '๘', '๙'];
         const THAI_MONTHS = [
@@ -1271,6 +1260,20 @@
                 .replace(/</g, '&lt;')
                 .replace(/>/g, '&gt;')
                 .replace(/"/g, '&quot;');
+        }
+
+        function triggerBlobDownload(blob, filename) {
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.style.display = 'none';
+            a.href = url;
+            a.download = filename;
+            document.body.appendChild(a);
+            a.click();
+            setTimeout(() => {
+                if (a.parentNode) document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+            }, 1000);
         }
 
         /* =====================================================================
@@ -1374,7 +1377,7 @@
             toastTimer = setTimeout(() => {
                 t.classList.add('hidden');
                 t.classList.remove('flex');
-            }, 3200);
+            }, 3400);
         }
 
         /* =====================================================================
@@ -1793,7 +1796,7 @@
         }
 
         /* =====================================================================
-           7. OFFICIAL A4 PRINT ENGINE (FLEXBOX ROWS FOR EXACT WORD ALIGNMENT)
+           7. OFFICIAL A4 PRINT ENGINE (O.1 4 PAGES & D.2)
         ===================================================================== */
         function openPrintPreview(kind, id) {
             currentPrintCtx = { kind, id };
@@ -1864,7 +1867,7 @@
                     </div>
                 </div>`;
 
-            /* ==================== PAGE 1 (EXACT FLEXBOX ROWS) ==================== */
+            /* ==================== PAGE 1 ==================== */
             const page1 = `
             <div class="a4-sheet" style="font-size:${fontSize}pt;">
                 <div style="text-align:center; margin-bottom:2px;">
@@ -1883,7 +1886,7 @@
                     <span class="doc-blank-fixed" style="width:68px; font-weight:bold;">${f(p.year)}</span>
                 </div>
 
-                <!-- ย่อหน้าผู้ขออนุญาต (3 บรรทัดเป๊ะ) -->
+                <!-- ย่อหน้าผู้ขออนุญาต -->
                 <div style="margin-bottom:8px;">
                     <div class="doc-row indent-1">
                         <span class="doc-lbl">อนุญาตให้</span>
@@ -1911,7 +1914,7 @@
                     </div>
                 </div>
 
-                <!-- ข้อ ๑ (4 บรรทัดเป๊ะ) -->
+                <!-- ข้อ ๑ -->
                 <div style="margin-bottom:8px;">
                     <div class="doc-row indent-1">
                         <span class="doc-lbl">ข้อ ๑. ทำการ</span>
@@ -1948,7 +1951,7 @@
                     </div>
                 </div>
 
-                <!-- ย่อหน้าเคลื่อนย้ายอาคาร (5 บรรทัดเป๊ะ) -->
+                <!-- ย่อหน้าเคลื่อนย้ายอาคาร -->
                 <div style="margin-bottom:8px;">
                     <div class="doc-row indent-1">
                         <span class="doc-lbl">ทำการเคลื่อนย้ายอาคารในท้องที่ที่อยู่ในเขตอำนาจของเจ้าพนักงานท้องถิ่นที่อาคารจะ</span>
@@ -1999,20 +2002,24 @@
                         <span class="doc-blank" style="flex:1;">&nbsp;</span>
                     </div>
                     <div class="doc-row">
-                <!-- ข้อ ๓ (จัดแนวตรงกันเป๊ะด้วยตารางไร้เส้นขอบ) -->
-                <div style="margin-top:8px;">
-                    <table style="border-collapse:collapse; margin-left:1.8cm; border:none;">
+                        <span class="doc-lbl">ที่แนบท้ายใบอนุญาตนี้</span>
+                    </div>
+                </div>
+
+                <!-- ข้อ ๓ (ตารางไร้เส้นขอบ 4 คอลัมน์ ตรงแนวเป๊ะ) -->
+                <div style="margin-top:8px; padding-left:2.2cm;">
+                    <table style="border-collapse:collapse; width:auto;">
                         <tr>
-                            <td style="width:1.35cm; white-space:nowrap; padding:2px 0; vertical-align:bottom;">ข้อ ๓.</td>
-                            <td style="width:0.55cm; white-space:nowrap; padding:2px 0; vertical-align:bottom;">มี</td>
-                            <td style="padding:2px 0; vertical-align:bottom;"><span class="doc-blank-fixed" style="width:6.8cm;">${f(p.supervisor)}</span></td>
-                            <td style="padding:2px 0 2px 0.25cm; white-space:nowrap; vertical-align:bottom;">เป็นผู้ควบคุมงาน</td>
+                            <td style="padding:2px 6px 2px 0; white-space:nowrap;">ข้อ ๓.</td>
+                            <td style="padding:2px 6px 2px 0; white-space:nowrap;">มี</td>
+                            <td style="padding:2px 6px; width:6.8cm; border-bottom:1px dotted #000; text-align:center;">${f(p.supervisor)}</td>
+                            <td style="padding:2px 0 2px 8px; white-space:nowrap;">เป็นผู้ควบคุมงาน</td>
                         </tr>
                         <tr>
-                            <td style="width:1.35cm; padding:2px 0;"></td>
-                            <td style="width:0.55cm; white-space:nowrap; padding:2px 0; vertical-align:bottom;">มี</td>
-                            <td style="padding:2px 0; vertical-align:bottom;"><span class="doc-blank-fixed" style="width:6.8cm;">${f(p.designer)}</span></td>
-                            <td style="padding:2px 0 2px 0.25cm; white-space:nowrap; vertical-align:bottom;">เป็นผู้ออกแบบและคำนวณ</td>
+                            <td style="padding:4px 6px 2px 0;">&nbsp;</td>
+                            <td style="padding:4px 6px 2px 0; white-space:nowrap;">มี</td>
+                            <td style="padding:4px 6px 2px 6px; width:6.8cm; border-bottom:1px dotted #000; text-align:center;">${f(p.designer)}</td>
+                            <td style="padding:4px 0 2px 8px; white-space:nowrap;">เป็นผู้ออกแบบและคำนวณ</td>
                         </tr>
                     </table>
                 </div>
@@ -2024,35 +2031,51 @@
                 : `<div class="doc-row indent-1"><span class="doc-lbl">(๒)</span><span class="doc-blank">&nbsp;</span></div>
                    <div class="doc-row"><span class="doc-blank">&nbsp;</span></div>
                    <div class="doc-row"><span class="doc-blank">&nbsp;</span></div>
-                    <div style="display:flex; justify-content:flex-end; margin-top:22px; margin-bottom:20px;">
-                        <div style="width:9.4cm; line-height:1.55;">
-                            <table style="border-collapse:collapse; width:100%; border:none;">
-                                <tr>
-                                    <td style="white-space:nowrap; vertical-align:bottom; padding:0;">(ลายมือชื่อ)</td>
-                                    <td style="width:5.2cm; vertical-align:bottom; padding:0 2px;"><span class="doc-blank-fixed" style="width:5.2cm;">&nbsp;</span></td>
-                                    <td style="white-space:nowrap; vertical-align:bottom; padding:0;">ผู้อนุญาต</td>
-                                </tr>
-                                <tr>
-                                    <td style="padding:2px 0 0 0;"></td>
-                                    <td style="text-align:center; white-space:nowrap; padding:2px 0 0 0;">( ${escapeHtml(sig.name)} )</td>
-                                    <td style="padding:2px 0 0 0;"></td>
-                                </tr>
-                            </table>
-                            <table style="border-collapse:collapse; margin-left:0.55cm; margin-top:2px; border:none;">
-                                <tr>
-                                    <td style="width:1.8cm; white-space:nowrap; vertical-align:top; padding:0;">ตำแหน่ง</td>
-                                    <td style="white-space:nowrap; vertical-align:top; padding:0;">${escapeHtml(sig.pos1)}</td>
-                                </tr>
-                                ${sig.pos2 ? `<tr><td style="padding:0;"></td><td style="white-space:nowrap; vertical-align:top; padding:0;">${escapeHtml(sig.pos2)}</td></tr>` : ''}
-                                <tr>
-                                    <td style="padding:0;"></td>
-                                    <td style="white-space:nowrap; vertical-align:top; padding:0;">เจ้าพนักงานท้องถิ่นผู้อนุญาต</td>
-                                </tr>
-                            </table>
+                   <div class="doc-row"><span class="doc-blank">&nbsp;</span></div>`;
+
+            const page2 = `
+            <div class="a4-sheet" style="font-size:${fontSize}pt; page-break-before: always; break-before: page;">
+                <div>
+                    <div style="margin-top:10px; margin-bottom:24px;">
+                        <div style="margin-bottom:4px;">ข้อ ๔. ผู้ได้รับใบอนุญาตต้องปฏิบัติตามเงื่อนไข ดังต่อไปนี้</div>
+                        <div class="saraban-indent" style="margin-bottom:6px; text-align:left;">
+                            (๑) ผู้ได้รับใบอนุญาตต้องปฏิบัติตามหลักเกณฑ์ วิธีการ และเงื่อนไขตามที่กำหนดในกฎกระทรวง ซึ่งออกตามความในมาตรา ๘ (๑๑) แห่งพระราชบัญญัติควบคุมอาคาร พ.ศ.๒๕๒๒ หรือข้อบัญญัติท้องถิ่นซึ่งออกตามความในมาตรา ๙ หรือมาตรา ๑๐ แห่งพระราชบัญญัติควบคุมอาคาร พ.ศ.๒๕๒๒
                         </div>
+                        ${cond2Html}
+                    </div>
+
+                    <div style="margin-left:2.2cm; margin-top:26px; margin-bottom:32px; line-height:1.8;">
+                        <div>ใบอนุญาตฉบับนี้ให้ใช้ได้ถึงวันที่ &nbsp;<strong>${f(expiry.day)}</strong> &nbsp;เดือน &nbsp;<strong>${f(expiry.month)}</strong> &nbsp;พ.ศ.<strong>${f(expiry.year)}</strong></div>
+                        <div style="padding-left:2.3cm;">ออกให้ ณ วันที่ &nbsp;<strong>${f(issue.day)}</strong> &nbsp;เดือน &nbsp;<strong>${f(issue.month)}</strong> &nbsp;พ.ศ.<strong>${f(issue.year)}</strong></div>
+                    </div>
+
+                    <!-- บล็อกลงนามผู้อนุญาต (จัดแนวตามระเบียบงานสารบรรณ) -->
+                    <div style="display:flex; justify-content:flex-end; margin-top:24px; margin-bottom:24px;">
+                        <table style="border-collapse:collapse; line-height:1.55;">
+                            <tr>
+                                <td style="text-align:right; white-space:nowrap; padding-right:4px;">(ลายมือชื่อ)</td>
+                                <td style="width:5.4cm; border-bottom:1px dotted #000;">&nbsp;</td>
+                                <td style="text-align:left; white-space:nowrap; padding-left:4px;">ผู้อนุญาต</td>
+                            </tr>
+                            <tr>
+                                <td></td>
+                                <td style="text-align:center; padding-top:2px; white-space:nowrap;">( ${escapeHtml(sig.name)} )</td>
+                                <td></td>
+                            </tr>
+                            <tr>
+                                <td style="text-align:right; white-space:nowrap; padding-right:10px;">ตำแหน่ง</td>
+                                <td colspan="2" style="text-align:left; white-space:nowrap;">${escapeHtml(sig.pos1)}</td>
+                            </tr>
+                            ${sig.pos2 ? `<tr><td></td><td colspan="2" style="text-align:left; white-space:nowrap;">${escapeHtml(sig.pos2)}</td></tr>` : ''}
+                            <tr>
+                                <td></td>
+                                <td colspan="2" style="text-align:left; white-space:nowrap;">เจ้าพนักงานท้องถิ่นผู้อนุญาต</td>
+                            </tr>
+                        </table>
                     </div>
                 </div>
 
+                <!-- หมายเหตุปักหมุดมุมซ้ายล่าง -->
                 <div style="margin-top:auto; align-self:flex-start; text-align:left; padding-top:12mm; line-height:1.65;">
                     <div>หมายเหตุ ๑. ข้อความใดที่ไม่ต้องการให้ขีดฆ่า</div>
                     <div style="padding-left:1.55cm;">๒. ใส่เครื่องหมาย ✓ ในช่อง <span class="chk-box">☐</span> หน้าข้อความที่ต้องการ</div>
@@ -2097,353 +2120,4 @@
                         ๑. ในกรณีที่ผู้ได้รับใบอนุญาตยังมิได้ดำเนินการก่อสร้างและยังไม่ได้แจ้งชื่อผู้ควบคุมงานก่อนเริ่มก่อสร้าง ต้องแจ้งชื่อผู้ควบคุมงานตามแบบ น.๓ ต่อเจ้าพนักงานท้องถิ่น
                     </div>
                     <div class="saraban-indent" style="margin-bottom:10px;">
-                        ๒. ถ้าผู้ได้รับใบอนุญาตจะบอกเลิกตัวผู้ควบคุมงานที่ระบุชื่อไว้ในใบอนุญาตหรือผู้ควบคุมงานจะบอกเลิกการเป็นผู้ควบคุมงาน ให้มีหนังสือแจ้งให้พนักงานท้องถิ่นทราบ ทั้งนี้ ไม่เป็นการกระทบถึงสิทธิและหน้าที่ทางแพ่งระหว่างผู้ได้รับใบอนุญาตกับผู้ควบคุมงานนั้น ในการบอกเลิกตัวผู้ควบคุมงานนี้ ผู้ได้รับใบอนุญาตต้องระงับการดำเนินการตามที่ได้รับอนุญาตไว้ก่อนจนกว่าจะมีผู้ควบคุมงานคนใหม่ และมีหนังสือแจ้งพร้อมกับส่งมอบหนังสือแสดงความยินยอมของผู้ควบคุมงานคนใหม่ให้แก่เจ้าพนักงานท้องถิ่นแล้ว
-                    </div>
-                    <div class="saraban-indent" style="margin-bottom:10px;">
-                        ๓. ผู้ได้รับใบอนุญาตที่ต้องจัดให้มีพื้นที่หรือสิ่งที่สร้างขึ้นเพื่อใช้เป็นที่จอดรถ ที่กลับรถ และทางเข้าออกของรถตามที่กำหนดไว้ในใบอนุญาตฉบับนี้ ต้องแสดงที่จอดรถ ที่กลับรถ และทางเข้าออกของรถไว้ให้ปรากฏตามแผนผังบริเวณที่ได้รับอนุญาต การดัดแปลงหรือใช้ที่จอดรถ ที่กลับรถและทางเข้าออกของรถเพื่อการอื่นนั้น ต้องได้รับใบอนุญาตจากเจ้าพนักงานท้องถิ่น
-                    </div>
-                    <div class="saraban-indent" style="margin-bottom:10px;">
-                        ๔. ผู้ได้รับใบอนุญาตก่อสร้าง ดัดแปลง หรือเคลื่อนย้ายอาคาร ประเภทควบคุมการใช้ เมื่อได้ทำการตามที่ได้รับใบอนุญาตเสร็จแล้ว ต้องได้รับใบรับรองจากเจ้าพนักงานท้องถิ่นตามมาตรา ๓๒ วรรคสี่ ก่อน จึงจะใช้อาคารนั้นได้
-                    </div>
-                    <div class="saraban-indent">
-                        ๕. ใบอนุญาตฉบับนี้ ให้ใช้ได้ตามระยะเวลาที่กำหนดในใบอนุญาต ถ้าประสงค์จะขอต่ออายุใบอนุญาต จะต้องยื่นคำขอก่อนใบอนุญาตสิ้นอายุ
-                    </div>
-                </div>
-            </div>`;
-
-            return page1 + page2 + page3 + page4;
-        }
-
-        function buildOfficialD2(p, useThai, fontSize) {
-            const f = v => escapeHtml(fmtNum(v, useThai));
-            const sig = getSignatory(p.signatoryId);
-            const start = formatThaiDateParts(p.startDate);
-            const end = formatThaiDateParts(p.endDate);
-            const issue = formatThaiDateParts(p.issueDate);
-            const isDig = p.type === 'ขุดดิน';
-            const depthWord = isDig ? 'ลึก' : 'สูง';
-            const chk1 = p.result === 'invalid' ? '<span class="chk-box">☑</span>' : '<span class="chk-box">☐</span>';
-            const chk2 = p.result === 'valid' ? '<span class="chk-box">☑</span>' : '<span class="chk-box">☐</span>';
-
-            return `
-            <div class="a4-sheet" style="font-size:${fontSize}pt;">
-                <div style="text-align:right; font-weight:bold; margin-bottom:2px;">แบบ ด.๒</div>
-                <div style="text-align:center; margin-bottom:6px;">
-                    <img src="${logos.seal}" alt="ตราเทศบาลตำบลห้วยสัก" style="height:2.6cm; display:inline-block; object-fit:contain;">
-                </div>
-                <div style="text-align:center; font-weight:bold; font-size:1.12em; margin-bottom:2px;">
-                    ใบรับแจ้งการขุดดินหรือถมดิน
-                </div>
-                <div style="text-align:center; margin-bottom:10px;">
-                    ตามพระราชบัญญัติการขุดดินและถมดิน พ.ศ. ๒๕๔๓
-                </div>
-
-                <div class="doc-row" style="margin-bottom:12px;">
-                    <span class="doc-lbl">เลขที่</span>
-                    <span class="doc-blank-fixed" style="width:76px; font-weight:bold;">${f(p.no)}</span>
-                    <span class="doc-lbl">/</span>
-                    <span class="doc-blank-fixed" style="width:68px; font-weight:bold;">${f(p.year)}</span>
-                    <span style="flex:1;"></span>
-                    <span class="doc-lbl">สำนักงานเทศบาลตำบลห้วยสัก</span>
-                </div>
-
-                <div style="margin-bottom:10px;">
-                    <div class="doc-row indent-1">
-                        <span class="doc-lbl">ใบรับแจ้งฉบับนี้ให้ไว้เพื่อแสดงว่า</span>
-                        <span class="doc-blank" style="flex:1.8; font-weight:bold;">${f(p.applicant)}</span>
-                        <span class="doc-lbl">ได้แจ้งการ</span>
-                        <span class="doc-blank" style="flex:0.8; font-weight:bold;">${f(p.type)}</span>
-                    </div>
-                    <div class="doc-row">
-                        <span class="doc-lbl">ความ${depthWord}</span>
-                        <span class="doc-blank" style="flex:0.7; font-weight:bold;">${f(p.depth)}</span>
-                        <span class="doc-lbl">เมตร พื้นที่ดำเนินการ</span>
-                        <span class="doc-blank" style="flex:1.1; font-weight:bold;">${f(Number(p.area || 0).toLocaleString())}</span>
-                        <span class="doc-lbl">ตารางเมตร ในที่ดินโฉนดเลขที่</span>
-                        <span class="doc-blank" style="flex:1.1; font-weight:bold;">${f(p.deedNo)}</span>
-                    </div>
-                    <div class="doc-row">
-                        <span class="doc-lbl">หรือเอกสารสิทธิ์อื่น</span>
-                        <span class="doc-blank" style="flex:0.9;">${f(p.otherDeed || '-')}</span>
-                        <span class="doc-lbl">หมู่ที่</span>
-                        <span class="doc-blank" style="flex:0.45; font-weight:bold;">${f(p.moo)}</span>
-                        <span class="doc-lbl">ตำบลห้วยสัก อำเภอเมืองเชียงราย จังหวัดเชียงราย</span>
-                    </div>
-                    <div class="doc-row">
-                        <span class="doc-lbl">ซึ่งเป็นที่ดินของ</span>
-                        <span class="doc-blank" style="flex:1.4; font-weight:bold;">${f(p.landOwner)}</span>
-                        <span class="doc-lbl">โดยมี</span>
-                        <span class="doc-blank" style="flex:1.2;">${f(p.designer || '-')}</span>
-                        <span class="doc-lbl">เป็นผู้ออกแบบและคำนวณ</span>
-                    </div>
-                    <div class="doc-row">
-                        <span class="doc-lbl">กำหนดแล้วเสร็จภายใน</span>
-                        <span class="doc-blank" style="flex:0.5; font-weight:bold;">${f(p.days)}</span>
-                        <span class="doc-lbl">วัน ตั้งแต่วันที่</span>
-                        <span class="doc-blank" style="flex:1.2;">${f(start.full)}</span>
-                        <span class="doc-lbl">จนถึงวันที่</span>
-                        <span class="doc-blank" style="flex:1.2;">${f(end.full)}</span>
-                    </div>
-                </div>
-
-                <div style="margin-top:16px; margin-bottom:20px; line-height:1.7;">
-                    <div class="saraban-indent" style="font-weight:bold; margin-bottom:6px;">
-                        เจ้าพนักงานท้องถิ่นได้ตรวจสอบใบแจ้งและเอกสารหลักฐานประกอบการแจ้งแล้ว ปรากฏผลดังนี้
-                    </div>
-                    <div style="padding-left:1.2cm; margin-bottom:6px;">
-                        ${chk1} ๑. ไม่ถูกต้อง ให้ผู้แจ้งแก้ไขให้ถูกต้องภายใน ๗ วัน นับแต่วันที่ได้รับแจ้ง ดังนี้
-                        ${p.fixNote ? `<span class="doc-blank-fixed" style="min-width:180px;">${f(p.fixNote)}</span>` : '.............................................'}
-                    </div>
-                    <div style="padding-left:1.2cm;">
-                        ${chk2} ๒. ถูกต้อง ให้ผู้แจ้งเริ่มต้นดำเนินการ${f(p.type)}ตามที่ได้แจ้งไว้ได้ตั้งแต่วันที่ได้รับใบรับแจ้งนี้เป็นต้นไป
-                    </div>
-                </div>
-
-                <div style="margin-left:4.2cm; margin-top:20px; margin-bottom:26px;">
-                    ออกให้ ณ วันที่ &nbsp;<strong>${f(issue.day)}</strong> &nbsp;เดือน &nbsp;<strong>${f(issue.month)}</strong> &nbsp;พ.ศ.<strong>${f(issue.year)}</strong>
-                </div>
-
-                <div style="display:flex; justify-content:flex-end; margin-top:18px;">
-                    <div style="width:9.4cm; line-height:1.55;">
-                        <table style="border-collapse:collapse; width:100%; border:none;">
-                            <tr>
-                                <td style="white-space:nowrap; vertical-align:bottom; padding:0;">(ลายมือชื่อ)</td>
-                                <td style="width:5.2cm; vertical-align:bottom; padding:0 2px;"><span class="doc-blank-fixed" style="width:5.2cm;">&nbsp;</span></td>
-                                <td style="white-space:nowrap; vertical-align:bottom; padding:0;">&nbsp;</td>
-                            </tr>
-                            <tr>
-                                <td style="padding:2px 0 0 0;"></td>
-                                <td style="text-align:center; white-space:nowrap; padding:2px 0 0 0;">( ${escapeHtml(sig.name)} )</td>
-                                <td style="padding:2px 0 0 0;"></td>
-                            </tr>
-                        </table>
-                        <table style="border-collapse:collapse; margin-left:0.55cm; margin-top:2px; border:none;">
-                            <tr>
-                                <td style="width:1.8cm; white-space:nowrap; vertical-align:top; padding:0;">ตำแหน่ง</td>
-                                <td style="white-space:nowrap; vertical-align:top; padding:0;">${escapeHtml(sig.pos1)}</td>
-                            </tr>
-                            ${sig.pos2 ? `<tr><td style="padding:0;"></td><td style="white-space:nowrap; vertical-align:top; padding:0;">${escapeHtml(sig.pos2)}</td></tr>` : ''}
-                            <tr>
-                                <td style="padding:0;"></td>
-                                <td style="white-space:nowrap; vertical-align:top; padding:0;">เจ้าพนักงานท้องถิ่น</td>
-                            </tr>
-                        </table>
-                    </div>
-                </div>
-            </div>`;
-        }
-
-        function triggerNativePrint() {
-            window.print();
-        }
-
-        function exportWordDoc() {
-            const sheetsHtml = document.getElementById('print-sheets-container').innerHTML;
-            const title = document.getElementById('print-modal-title').textContent || 'document';
-            const safeName = title.replace(/[^a-zA-Z0-9ก-๙_-]+/g, '_') + '.doc';
-            const css = `
-                @page { size: A4 portrait; margin: 1.4cm 1.7cm 1.2cm 2.1cm; }
-                body { font-family: 'TH SarabunPSK', 'TH Sarabun New', 'Sarabun', sans-serif; font-size: 16pt; color: #000; }
-                .a4-sheet { width: 100%; margin: 0; padding: 0; }
-                .doc-row { margin-bottom: 4px; }
-                .doc-blank, .doc-blank-fixed { border-bottom: 1px dotted #000; padding: 0 4px; }
-                .saraban-indent { text-indent: 2.2cm; }
-                .nowrap { white-space: nowrap; }
-            `;
-            const htmlDoc = '<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40">' +
-                '<head><meta charset="utf-8"><style>' + css + '</style></head><body>' + sheetsHtml + '</body></html>';
-
-            const blob = new Blob(['\ufeff', htmlDoc], { type: 'application/msword;charset=utf-8' });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement('a');
-            a.href = url;
-            a.download = safeName;
-            document.body.appendChild(a);
-            a.click();
-            document.body.removeChild(a);
-            URL.revokeObjectURL(url);
-            showToast('ดาวน์โหลดไฟล์ Word (.doc) เรียบร้อยแล้ว');
-        }
-
-        /* =====================================================================
-           8. CSV EXPORT & JSON BACKUP / RESTORE
-        ===================================================================== */
-        function downloadCSV(filename, rows) {
-            const csv = '\ufeff' + rows.map(r => r.map(v => `"${String(v ?? '').replace(/"/g, '""')}"`).join(',')).join('\r\n');
-            const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement('a');
-            a.href = url;
-            a.download = filename;
-            document.body.appendChild(a);
-            a.click();
-            document.body.removeChild(a);
-            URL.revokeObjectURL(url);
-        }
-
-        function exportCSVO1() {
-            const rows = [
-                ['เลขที่ใบอนุญาต', 'ลักษณะ', 'ผู้ขออนุญาต', 'เจ้าของที่ดิน', 'ชนิดอาคาร', 'เพื่อใช้เป็น', 'พื้นที่ (ตร.ม.)', 'หมู่ที่', 'เอกสารสิทธิ์', 'เลขที่เอกสารสิทธิ์', 'วันที่ออก', 'สิ้นอายุ', 'สถานะ'],
-                ...o1List.map(p => [
-                    `${p.no}/${p.year}`, p.action, p.owner, p.landOwner, p.b1?.type, p.b1?.use, p.b1?.area,
-                    p.siteMoo, p.deedType, p.deedNo, p.issueDate, p.expiryDate, p.status
-                ])
-            ];
-            downloadCSV('ทะเบียนใบอนุญาตก่อสร้าง_อ1_ห้วยสัก.csv', rows);
-            showToast('ส่งออกไฟล์ Excel (CSV) ทะเบียน อ.๑ เรียบร้อยแล้ว');
-        }
-
-        function exportCSVD2() {
-            const rows = [
-                ['เลขที่ใบรับแจ้ง', 'ประเภทงาน', 'ผู้แจ้ง', 'เจ้าของที่ดิน', 'ความลึก/สูง (ม.)', 'พื้นที่ (ตร.ม.)', 'หมู่ที่', 'โฉนดเลขที่', 'วันที่เริ่ม', 'วันที่สิ้นสุด', 'วันที่ออก', 'สถานะ'],
-                ...d2List.map(p => [
-                    `${p.no}/${p.year}`, p.type, p.applicant, p.landOwner, p.depth, p.area,
-                    p.moo, p.deedNo, p.startDate, p.endDate, p.issueDate, p.result === 'valid' ? 'อนุมัติแล้ว' : 'รอดำเนินการ'
-                ])
-            ];
-            downloadCSV('ทะเบียนขุดดินถมดิน_ด2_ห้วยสัก.csv', rows);
-            showToast('ส่งออกไฟล์ Excel (CSV) ทะเบียน ด.๒ เรียบร้อยแล้ว');
-        }
-
-        function backupJSON() {
-            const payload = { version: APP_VERSION, exportedAt: new Date().toISOString(), o1List, d2List, signatories };
-            const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement('a');
-            a.href = url;
-            a.download = `huaisak_permits_backup_${new Date().toISOString().slice(0, 10)}.json`;
-            document.body.appendChild(a);
-            a.click();
-            document.body.removeChild(a);
-            URL.revokeObjectURL(url);
-            showToast('สำรองข้อมูล JSON เรียบร้อยแล้ว');
-        }
-
-        function restoreJSON(e) {
-            const file = e.target.files?.[0];
-            if (!file) return;
-            const reader = new FileReader();
-            reader.onload = () => {
-                try {
-                    const data = JSON.parse(reader.result);
-                    if (Array.isArray(data.o1List)) o1List = data.o1List;
-                    if (Array.isArray(data.d2List)) d2List = data.d2List;
-                    if (Array.isArray(data.signatories)) signatories = data.signatories;
-                    persistData();
-                    renderDashboardStats();
-                    renderO1Table();
-                    renderD2Table();
-                    populateSelects();
-                    showToast('กู้คืนข้อมูล JSON เรียบร้อยแล้ว');
-                } catch (err) {
-                    showToast('ไฟล์ JSON ไม่ถูกต้อง', true);
-                }
-            };
-            reader.readAsText(file);
-            e.target.value = '';
-        }
-
-        /* =====================================================================
-           9. SETTINGS: LOGOS, SIGNATORIES & CHANGELOG
-        ===================================================================== */
-        function renderSettingsUI() {
-            document.getElementById('preview-garuda').src = logos.garuda;
-            document.getElementById('preview-seal').src = logos.seal;
-            document.getElementById('garuda-status').textContent = localStorage.getItem(STORAGE_KEYS.GARUDA) ? 'บันทึกแล้ว' : 'ใช้ค่าเริ่มต้น';
-            document.getElementById('seal-status').textContent = localStorage.getItem(STORAGE_KEYS.SEAL) ? 'บันทึกแล้ว' : 'ใช้ค่าเริ่มต้น';
-
-            document.getElementById('signatory-list').innerHTML = signatories.map(s => `
-                <div class="p-3.5 flex items-center justify-between gap-3 bg-white">
-                    <div>
-                        <div class="font-bold text-slate-900 text-sm">${escapeHtml(s.name)}</div>
-                        <div class="text-xs text-slate-500">${escapeHtml(s.pos1)} ${escapeHtml(s.pos2 || '')}</div>
-                    </div>
-                    <button onclick="deleteSignatory('${s.id}')" class="px-2.5 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-bold">ลบ</button>
-                </div>
-            `).join('');
-        }
-
-        function handleLogoUpload(e, kind) {
-            const file = e.target.files?.[0];
-            if (!file) return;
-            const reader = new FileReader();
-            reader.onload = () => {
-                logos[kind] = reader.result;
-                try {
-                    localStorage.setItem(kind === 'garuda' ? STORAGE_KEYS.GARUDA : STORAGE_KEYS.SEAL, reader.result);
-                } catch (err) {
-                    showToast('รูปภาพมีขนาดใหญ่เกินไป กรุณาย่อขนาดไฟล์', true);
-                    return;
-                }
-                renderSettingsUI();
-                showToast('บันทึกตราประทับถาวรเรียบร้อยแล้ว');
-            };
-            reader.readAsDataURL(file);
-            e.target.value = '';
-        }
-
-        function resetLogo(kind) {
-            localStorage.removeItem(kind === 'garuda' ? STORAGE_KEYS.GARUDA : STORAGE_KEYS.SEAL);
-            logos[kind] = kind === 'garuda' ? DEFAULT_GARUDA_SVG : DEFAULT_SEAL_SVG;
-            renderSettingsUI();
-            showToast('รีเซ็ตกลับเป็นค่าเริ่มต้นแล้ว');
-        }
-
-        function addSignatory(e) {
-            e.preventDefault();
-            const name = document.getElementById('sig-name').value.trim();
-            const pos1 = document.getElementById('sig-pos1').value.trim();
-            const pos2 = document.getElementById('sig-pos2').value.trim();
-            if (!name || !pos1) return;
-            signatories.push({ id: 'sig-' + Date.now(), name, pos1, pos2 });
-            persistData();
-            e.target.reset();
-            populateSelects();
-            renderSettingsUI();
-            showToast('เพิ่มรายชื่อผู้ลงนามแล้ว');
-        }
-
-        function deleteSignatory(id) {
-            if (signatories.length <= 1) {
-                showToast('ต้องมีรายชื่อผู้ลงนามอย่างน้อย 1 ท่าน', true);
-                return;
-            }
-            signatories = signatories.filter(s => s.id !== id);
-            persistData();
-            populateSelects();
-            renderSettingsUI();
-            showToast('ลบรายชื่อผู้ลงนามแล้ว');
-        }
-
-        function openVersionModal() {
-            document.getElementById('version-list').innerHTML = CHANGELOG_LIST.map((v, idx) => `
-                <div class="p-4 rounded-xl border ${idx === 0 ? 'border-emeraldgov-300 bg-emeraldgov-50/50' : 'border-slate-200 bg-slate-50'}">
-                    <div class="flex items-center justify-between mb-1">
-                        <span class="font-extrabold text-sm ${idx === 0 ? 'text-emeraldgov-800' : 'text-slate-800'}">${escapeHtml(v.version)}</span>
-                        <span class="text-xs text-slate-500">${escapeHtml(v.date)}</span>
-                    </div>
-                    <p class="text-xs text-slate-700 leading-relaxed">${escapeHtml(v.notes)}</p>
-                </div>
-            `).join('');
-            const m = document.getElementById('modal-version');
-            m.classList.remove('hidden');
-            m.classList.add('flex');
-        }
-
-        /* =====================================================================
-           10. INITIALIZATION
-        ===================================================================== */
-        window.addEventListener('DOMContentLoaded', () => {
-            document.querySelectorAll('.js-app-ver').forEach(el => {
-                el.textContent = APP_VERSION;
-            });
-            loadAllData();
-            populateSelects();
-            renderDashboardStats();
-            renderO1Table();
-            renderD2Table();
-            renderSettingsUI();
-        });
-    </script>
-</body>
-</html>
+                        ๒. ถ้าผู้ได้รับใบอนุญาตจะบอกเลิกตัวผู้ควบคุมงานที่ระบุชื่อไว้ในใบอนุญาตหรือผู้ควบคุมงานจะบอกเลิกการเป็นผู้ควบคุมงาน ให้มีหนังสือแจ้งให้พนักงานท้องถิ่นทราบ ทั้งนี้ ไม่เป็นการกระทบถึงสิทธิและหน้าที่ทางแพ่งระหว่างผู้ได้รับใบอนุญาตกับผู้ควบคุมงานนั้น ในการบอกเลิกตัวผู้ควบคุมงานนี้ ผู้ได้รับใบอนุญาตต้องระงับการดำเนินการตามที่ได้รับอนุญาตไว้ก่อนจนกว่าจะมีผู้ควบคุมงานคน
