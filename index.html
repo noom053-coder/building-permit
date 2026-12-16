@@ -97,8 +97,17 @@
             padding: 0 4px;
             line-height: 1.25;
             white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
+        }
+
+        .doc-fill {
+            display: inline-block;
+            border-bottom: 1px dotted #000;
+            text-align: center;
+            text-indent: 0 !important;
+            min-height: 1.2em;
+            padding: 0 6px;
+            line-height: 1.25;
+            vertical-align: baseline;
         }
 
         .doc-blank-fixed {
@@ -196,7 +205,7 @@
                 <div class="mt-3 flex items-center justify-between text-xs bg-slate-800/90 px-3 py-1.5 rounded-lg border border-slate-700">
                     <span class="text-slate-300">ระบบ อ.๑ และ ด.๒</span>
                     <button onclick="openVersionModal()" class="px-2 py-0.5 rounded bg-emeraldgov-600 hover:bg-emeraldgov-500 text-white font-bold transition-colors" title="ดูประวัติเวอร์ชั่น">
-                        <span class="js-app-ver">v2.0.5</span>
+                        <span class="js-app-ver">v2.0.6</span>
                     </button>
                 </div>
             </div>
@@ -238,7 +247,7 @@
                         <i class="fa-solid fa-code-branch w-5 text-center text-emeraldgov-400"></i>
                         <span>ประวัติเวอร์ชั่น</span>
                     </span>
-                    <span class="js-app-ver px-2 py-0.5 rounded-full bg-slate-800 text-emeraldgov-300 text-xs font-bold">v2.0.5</span>
+                    <span class="js-app-ver px-2 py-0.5 rounded-full bg-slate-800 text-emeraldgov-300 text-xs font-bold">v2.0.6</span>
                 </button>
             </nav>
 
@@ -269,7 +278,7 @@
                 <div class="flex items-center gap-2 shrink-0">
                     <button onclick="openVersionModal()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emeraldgov-50 hover:bg-emeraldgov-100 text-emeraldgov-800 border border-emeraldgov-200 text-xs font-bold transition-colors">
                         <i class="fa-solid fa-tag text-emeraldgov-600"></i>
-                        <span class="js-app-ver">v2.0.5</span>
+                        <span class="js-app-ver">v2.0.6</span>
                     </button>
                 </div>
             </header>
@@ -911,7 +920,7 @@
                         <div class="flex items-center gap-4">
                             <div class="text-right">
                                 <div class="text-xs text-slate-400">เวอร์ชั่นปัจจุบัน</div>
-                                <div class="text-2xl font-extrabold text-emeraldgov-400 js-app-ver">v2.0.5</div>
+                                <div class="text-2xl font-extrabold text-emeraldgov-400 js-app-ver">v2.0.6</div>
                             </div>
                             <button onclick="openVersionModal()" class="px-4 py-2.5 bg-white text-slate-900 hover:bg-emeraldgov-50 text-xs font-bold rounded-xl shadow transition-colors">
                                 ดู Changelog
@@ -929,7 +938,7 @@
                     <span class="font-semibold text-slate-700">จัดทำโดย สมานชัย ปินใจ • ผู้ช่วยนายช่างโยธา กองช่าง ทต.ห้วยสัก</span>
                     <span>•</span>
                     <button onclick="openVersionModal()" class="px-2 py-0.5 rounded-full bg-slate-100 hover:bg-emeraldgov-100 hover:text-emeraldgov-800 font-bold text-slate-700">
-                        <span class="js-app-ver">v2.0.5</span>
+                        <span class="js-app-ver">v2.0.6</span>
                     </button>
                 </div>
             </footer>
@@ -1028,7 +1037,7 @@
         /* =====================================================================
            1. CONSTANTS, DEFAULT LOGOS (INLINE SVG) & SEED DATA
         ===================================================================== */
-        const APP_VERSION = 'v2.0.5';
+        const APP_VERSION = 'v2.0.6';
 
         const STORAGE_KEYS = {
             O1: 'huaisak_v2_o1_permits',
@@ -1073,6 +1082,7 @@
         ];
 
         const CHANGELOG_LIST = [
+            { version: 'v2.0.6', date: '16 ธ.ค. 2569', notes: 'แก้ปัญหาข้อความถูกตัดเป็นจุดไข่ปลา (...) ในข้อ ๒.๑–๒.๓ ของแบบ อ.๑ และ ด.๒ ให้แสดงครบทุกตัวอักษรด้วยช่องเส้นประขยายอัตโนมัติ, แยกทะเบียนคุม อ.๑ และ ด.๒ ชัดเจน, ตัดระบบค่าธรรมเนียมออกทั้งหมด' },
             { version: 'v2.0.5', date: '16 ธ.ค. 2569', notes: 'ตัดส่วนค่าธรรมเนียมออกทั้งหมด เหลือ 3 การ์ดสรุปสะอาดตา, แยกทะเบียนคุม อ.๑ และ ด.๒ ชัดเจนไม่รวมกัน, จัดหน้าแรกแบบ อ.๑ ด้วย Flexbox Row เต็มความกว้างกระดาษให้เรียงเป๊ะตามต้นฉบับ Word' },
             { version: 'v2.0.4', date: '16 ธ.ค. 2569', notes: 'จัดเรียงหน้าพิมพ์แบบ อ.๑ ครบ 4 หน้า A4 พร้อมกล่อง ☑/☐ และบังคับแสดงเลขเวอร์ชั่นจากโค้ดโดยตรง' },
             { version: 'v2.0.3', date: '16 ธ.ค. 2569', notes: 'แก้ไขบั๊กข้อความหัวเอกสารและข้อ ๑ แสดงซ้ำ 2 รอบในหน้าพิมพ์แบบ อ.๑' },
@@ -1824,23 +1834,13 @@
             }).join('');
 
             const buildBldRows = (num, b) => `
-                <div class="doc-row indent-1">
-                    <span class="doc-lbl">${f(num)} ชนิด</span>
-                    <span class="doc-blank" style="flex:1.1;">${f(b.type)}</span>
-                    <span class="doc-lbl">จำนวน</span>
-                    <span class="doc-blank" style="flex:0.4;">${f(b.count)}</span>
-                    <span class="doc-lbl">หลัง เพื่อใช้เป็น</span>
-                    <span class="doc-blank" style="flex:1.1;">${f(b.use)}</span>
-                    <span class="doc-lbl">พื้นที่อาคาร/ความยาว</span>
-                    <span class="doc-blank" style="flex:0.6;">${f(b.area)}</span>
-                    <span class="doc-lbl">ตารางเมตร</span>
-                </div>
-                <div class="doc-row">
-                    <span class="doc-lbl">โดยมีที่จอดรถ ที่กลับรถ และทางเข้าออกของรถ จำนวน</span>
-                    <span class="doc-blank" style="flex:0.5;">${f(b.park)}</span>
-                    <span class="doc-lbl">คัน พื้นที่</span>
-                    <span class="doc-blank" style="flex:0.7;">${f(b.parkArea)}</span>
-                    <span class="doc-lbl">ตารางเมตร</span>
+                <div class="saraban-indent" style="margin-bottom:3px; line-height:1.42; text-align:left;">
+                    ${f(num)} ชนิด <span class="doc-fill" style="min-width:95px; font-weight:bold;">${f(b.type)}</span>
+                    จำนวน <span class="doc-fill" style="min-width:34px; font-weight:bold;">${f(b.count)}</span> หลัง
+                    เพื่อใช้เป็น <span class="doc-fill" style="min-width:105px; font-weight:bold;">${f(b.use)}</span>
+                    พื้นที่อาคาร/ความยาว <span class="doc-fill" style="min-width:56px; font-weight:bold;">${f(b.area)}</span> ตารางเมตร
+                    โดยมีที่จอดรถ ที่กลับรถ และทางเข้าออกของรถ จำนวน <span class="doc-fill" style="min-width:36px;">${f(b.park)}</span> คัน
+                    พื้นที่ <span class="doc-fill" style="min-width:60px;">${f(b.parkArea)}</span> ตารางเมตร
                 </div>`;
 
             /* ==================== PAGE 1 (EXACT FLEXBOX ROWS) ==================== */
