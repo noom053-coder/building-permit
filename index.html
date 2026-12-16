@@ -171,6 +171,21 @@
             line-height: 1.48;
         }
 
+        /* Form Validation Highlighting */
+        .field-invalid {
+            border-color: #e11d48 !important;
+            background-color: #fff1f2 !important;
+            box-shadow: 0 0 0 3px rgba(225, 29, 72, 0.2) !important;
+        }
+
+        .field-error-badge {
+            display: block;
+            margin-top: 4px;
+            font-size: 11px;
+            font-weight: 700;
+            color: #be123c;
+        }
+
         /* Print Media Rules */
         @media print {
             @page {
@@ -583,7 +598,7 @@
                             </button>
                         </div>
 
-                        <form id="form-o1" onsubmit="saveO1(event)" class="space-y-6">
+                        <form id="form-o1" novalidate onsubmit="saveO1(event)" class="space-y-6">
                             <input type="hidden" id="o1-id">
 
                             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -860,7 +875,7 @@
                             </button>
                         </div>
 
-                        <form id="form-o5" onsubmit="saveO5(event)" class="space-y-6">
+                        <form id="form-o5" novalidate onsubmit="saveO5(event)" class="space-y-6">
                             <input type="hidden" id="o5-id">
 
                             <!-- กล่องดึงข้อมูลอัตโนมัติจากแบบ อ.๑ -->
@@ -1162,7 +1177,7 @@
                             </button>
                         </div>
 
-                        <form id="form-d2" onsubmit="saveD2(event)" class="space-y-6">
+                        <form id="form-d2" novalidate onsubmit="saveD2(event)" class="space-y-6">
                             <input type="hidden" id="d2-id">
 
                             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -1504,7 +1519,7 @@
         /* =====================================================================
            1. CONSTANTS, DEFAULT LOGOS (INLINE SVG) & SEED DATA
         ===================================================================== */
-        const APP_VERSION = 'v2.1.4';
+        const APP_VERSION = 'v2.1.5';
 
         const STORAGE_KEYS = {
             O1: 'huaisak_v2_o1_permits',
@@ -1551,6 +1566,7 @@
         ];
 
         const CHANGELOG_LIST = [
+            { version: 'v2.1.5', date: '16 ธ.ค. 2569', notes: 'ปรับระบบตรวจสอบการกรอกข้อมูลแบบไฮไลต์กรอบสีแดงและเลื่อนหน้าจอไปยังช่องที่ขาดอัตโนมัติ (แก้ปัญหาเด้งแจ้งเตือนค้างโดยไม่เห็นช่อง), พร้อมเรียงลำดับข้อมูลที่กรอกล่าสุดและเลขที่ล่าสุดให้อยู่บรรทัดแรกเสมอในทะเบียน อ.๑, อ.๕ และ ด.๒' },
             { version: 'v2.1.4', date: '16 ธ.ค. 2569', notes: 'แก้ไขแท็กปิดปุ่มทะเบียน ด.๒ และตัวนับ tab-count-d2 ที่ตกหล่น ทำให้ตารางและปุ่มทั้งหมดกลับมาทำงานได้ 100%, เพิ่มปุ่ม "กู้คืนทันที" บนแถบแจ้งเตือนหลังลบข้อมูล และรองรับการกู้คืนไฟล์ JSON สำรองรายการที่ลบโดยตรง' },
             { version: 'v2.1.3', date: '16 ธ.ค. 2569', notes: 'เพิ่มระบบสำรองข้อมูลอัตโนมัติเมื่อลบ (ถังขยะสำรอง) สำหรับแบบ อ.๑, อ.๕ และ ด.๒ สามารถกดดูประวัติข้อมูลที่ลบ กู้คืนกลับเข้าทะเบียนคุม ดาวน์โหลดไฟล์สำรอง JSON เฉพาะรายการหรือทั้งหมด และเลือกดาวน์โหลดไฟล์สำรองอัตโนมัติขณะยืนยันการลบได้' },
             { version: 'v2.1.2', date: '16 ธ.ค. 2569', notes: 'แก้ไขโครงสร้างฟอร์มแบบ อ.๕ และส่วนหัวแบบ ด.๒ (view-form-d2) ที่หลุดหายไป ทำให้กดปุ่ม อ.๑, อ.๕, ด.๒ และเมนูทั้งหมดกลับมาใช้งานได้ปกติ 100%' },
@@ -1981,6 +1997,62 @@
         /* =====================================================================
            5. DASHBOARD & SEPARATED TABLES (NO FEE)
         ===================================================================== */
+        function sortLatestFirst(list) {
+            return [...list].sort((a, b) => {
+                const tA = Number(a.updatedAt || 0);
+                const tB = Number(b.updatedAt || 0);
+                if (tA !== tB) return tB - tA;
+
+                const yA = parseInt(String(a.year || '0').replace(/\D/g, ''), 10) || 0;
+                const yB = parseInt(String(b.year || '0').replace(/\D/g, ''), 10) || 0;
+                if (yA !== yB) return yB - yA;
+
+                const nA = parseInt(String(a.no || '0').replace(/\D/g, ''), 10) || 0;
+                const nB = parseInt(String(b.no || '0').replace(/\D/g, ''), 10) || 0;
+                if (nA !== nB) return nB - nA;
+
+                return (b.issueDate || '').localeCompare(a.issueDate || '');
+            });
+        }
+
+        function clearFormValidation(formEl) {
+            if (!formEl) return;
+            formEl.querySelectorAll('.field-invalid').forEach(el => el.classList.remove('field-invalid'));
+            formEl.querySelectorAll('.field-error-badge').forEach(el => el.remove());
+        }
+
+        function validateRequiredFields(formEl, fieldConfigs) {
+            clearFormValidation(formEl);
+            const missing = [];
+
+            fieldConfigs.forEach(cfg => {
+                const el = document.getElementById(cfg.id);
+                if (!el) return;
+                const val = String(el.value ?? '').trim();
+                if (!val) {
+                    el.classList.add('field-invalid');
+                    const badge = document.createElement('span');
+                    badge.className = 'field-error-badge';
+                    badge.innerHTML = `<i class="fa-solid fa-circle-exclamation mr-1"></i>กรุณากรอก${escapeHtml(cfg.label)}`;
+                    el.insertAdjacentElement('afterend', badge);
+                    missing.push({ el, label: cfg.label });
+                }
+            });
+
+            if (missing.length > 0) {
+                const first = missing[0];
+                first.el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                setTimeout(() => {
+                    try { first.el.focus({ preventScroll: true }); } catch (e) {}
+                }, 250);
+                const names = missing.slice(0, 3).map(m => m.label).join(', ');
+                const extra = missing.length > 3 ? ` และอีก ${missing.length - 3} ช่อง` : '';
+                showToast(`ยังไม่ได้กรอก: ${names}${extra}`, true);
+                return false;
+            }
+            return true;
+        }
+
         function renderDashboardStats() {
             const totalO1 = o1List.length;
             const totalO5 = o5List.length;
@@ -1994,35 +2066,38 @@
             const totalApproved = approvedO1 + approvedO5 + approvedD2;
             const totalPending = (totalO1 + totalO5 + totalD2) - totalApproved;
 
-            document.getElementById('stat-o1').textContent = totalO1;
-            document.getElementById('stat-o5').textContent = totalO5;
-            document.getElementById('stat-d2-total').textContent = totalD2;
-            document.getElementById('stat-d2-sub').textContent = `ขุดดิน ${totalD2Dig} รายการ • ถมดิน ${totalD2Fill} รายการ`;
-            document.getElementById('stat-approved').textContent = totalApproved;
-            document.getElementById('stat-pending-sub').textContent = `รอดำเนินการ ${totalPending} รายการ`;
+            const setText = (id, val) => {
+                const el = document.getElementById(id);
+                if (el) el.textContent = val;
+            };
 
-            document.getElementById('tab-count-o1').textContent = totalO1;
-            document.getElementById('tab-count-o5').textContent = totalO5;
-            document.getElementById('tab-count-d2').textContent = totalD2;
+            setText('stat-o1', totalO1);
+            setText('stat-o5', totalO5);
+            setText('stat-d2-total', totalD2);
+            setText('stat-d2-sub', `ขุดดิน ${totalD2Dig} รายการ • ถมดิน ${totalD2Fill} รายการ`);
+            setText('stat-approved', totalApproved);
+            setText('stat-pending-sub', `รอดำเนินการ ${totalPending} รายการ`);
 
-            const sbTrash = document.getElementById('sidebar-trash-count');
-            const tbTrash = document.getElementById('toolbar-trash-count');
-            if (sbTrash) sbTrash.textContent = trashList.length;
-            if (tbTrash) tbTrash.textContent = trashList.length;
+            setText('tab-count-o1', totalO1);
+            setText('tab-count-o5', totalO5);
+            setText('tab-count-d2', totalD2);
+
+            setText('sidebar-trash-count', trashList.length);
+            setText('toolbar-trash-count', trashList.length);
         }
 
         function renderO1Table() {
             const q = (document.getElementById('search-o1')?.value || '').trim().toLowerCase();
             const fStatus = document.getElementById('status-o1')?.value || 'ALL';
 
-            const filtered = o1List.filter(p => {
+            const filtered = sortLatestFirst(o1List.filter(p => {
                 if (fStatus !== 'ALL' && p.status !== fStatus) return false;
                 if (q) {
                     const hay = `${p.no}/${p.year} ${p.owner} ${p.landOwner} ${p.b1?.type} ${p.deedNo} หมู่ที่ ${p.siteMoo}`.toLowerCase();
                     if (!hay.includes(q)) return false;
                 }
                 return true;
-            }).sort((a, b) => (b.issueDate || '').localeCompare(a.issueDate || ''));
+            }));
 
             document.getElementById('tbody-o1').innerHTML = filtered.length ? filtered.map(p => {
                 const isOk = p.status === 'อนุมัติแล้ว';
@@ -2072,14 +2147,14 @@
             const q = (document.getElementById('search-o5')?.value || '').trim().toLowerCase();
             const fStatus = document.getElementById('status-o5')?.value || 'ALL';
 
-            const filtered = o5List.filter(p => {
+            const filtered = sortLatestFirst(o5List.filter(p => {
                 if (fStatus !== 'ALL' && p.status !== fStatus) return false;
                 if (q) {
                     const hay = `${p.no}/${p.year} ${p.holder} ${p.landOwner} ${p.refPermit} ${p.b1?.type} ${p.b1?.use} ${p.deedNo} หมู่ที่ ${p.siteMoo}`.toLowerCase();
                     if (!hay.includes(q)) return false;
                 }
                 return true;
-            }).sort((a, b) => (b.issueDate || '').localeCompare(a.issueDate || ''));
+            }));
 
             document.getElementById('tbody-o5').innerHTML = filtered.length ? filtered.map(p => {
                 const isOk = p.status === 'อนุมัติแล้ว';
@@ -2127,7 +2202,7 @@
             const fWork = document.getElementById('worktype-d2')?.value || 'ALL';
             const fStatus = document.getElementById('status-d2')?.value || 'ALL';
 
-            const filtered = d2List.filter(p => {
+            const filtered = sortLatestFirst(d2List.filter(p => {
                 const st = p.result === 'valid' ? 'อนุมัติแล้ว' : 'รอดำเนินการ';
                 if (fWork !== 'ALL' && p.type !== fWork) return false;
                 if (fStatus !== 'ALL' && st !== fStatus) return false;
@@ -2136,7 +2211,7 @@
                     if (!hay.includes(q)) return false;
                 }
                 return true;
-            }).sort((a, b) => (b.issueDate || '').localeCompare(a.issueDate || ''));
+            }));
 
             document.getElementById('tbody-d2').innerHTML = filtered.length ? filtered.map(p => {
                 const isOk = p.result === 'valid';
@@ -2201,7 +2276,9 @@
         }
 
         function startNewO1() {
-            document.getElementById('form-o1').reset();
+            const form = document.getElementById('form-o1');
+            form.reset();
+            clearFormValidation(form);
             document.getElementById('o1-id').value = '';
             document.getElementById('o1-form-heading').textContent = 'ออกใบอนุญาตก่อสร้างอาคารใหม่ (แบบ อ.๑)';
             const today = new Date();
@@ -2224,9 +2301,22 @@
 
         function saveO1(e) {
             e.preventDefault();
-            const id = document.getElementById('o1-id').value || ('o1-' + Date.now());
+            const isValid = validateRequiredFields(document.getElementById('form-o1'), [
+                { id: 'o1-no', label: 'เลขที่ใบอนุญาต' },
+                { id: 'o1-year', label: 'ปี พ.ศ.' },
+                { id: 'o1-owner', label: 'ชื่อ-สกุล เจ้าของอาคาร' },
+                { id: 'o1-deed-no', label: 'เลขที่เอกสารสิทธิ์' },
+                { id: 'o1-b1-type', label: '๒.๑ ชนิดอาคาร' },
+                { id: 'o1-issue-date', label: 'ออกให้ ณ วันที่' },
+                { id: 'o1-expiry-date', label: 'ใช้ได้ถึงวันที่' }
+            ]);
+            if (!isValid) return;
+
+            const existingId = document.getElementById('o1-id').value;
+            const id = existingId || ('o1-' + Date.now());
             const rec = {
                 id,
+                updatedAt: Date.now(),
                 no: document.getElementById('o1-no').value.trim(),
                 year: document.getElementById('o1-year').value.trim(),
                 action: document.getElementById('o1-action').value,
@@ -2285,8 +2375,10 @@
             };
 
             const idx = o1List.findIndex(x => x.id === id);
-            if (idx >= 0) o1List[idx] = rec;
-            else o1List.unshift(rec);
+            if (idx >= 0) {
+                o1List.splice(idx, 1);
+            }
+            o1List.unshift(rec);
 
             persistData();
             showToast(`บันทึกใบอนุญาต อ.๑ เลขที่ ${rec.no}/${rec.year} เรียบร้อยแล้ว`);
@@ -2294,7 +2386,9 @@
         }
 
         function startNewO5() {
-            document.getElementById('form-o5').reset();
+            const form = document.getElementById('form-o5');
+            form.reset();
+            clearFormValidation(form);
             document.getElementById('o5-id').value = '';
             document.getElementById('o5-form-heading').textContent = 'ออกใบรับรองการใช้อาคารใหม่ (แบบ อ.๕)';
             const today = new Date();
@@ -2407,10 +2501,22 @@
 
         function saveO5(e) {
             e.preventDefault();
+            const isValid = validateRequiredFields(document.getElementById('form-o5'), [
+                { id: 'o5-no', label: 'เลขที่ใบรับรอง' },
+                { id: 'o5-year', label: 'ปี พ.ศ.' },
+                { id: 'o5-holder', label: 'ชื่อ-สกุล ผู้ได้รับใบรับรอง' },
+                { id: 'o5-action', label: 'ได้ทำการ' },
+                { id: 'o5-b1-type', label: '(๑) ชนิดอาคาร' },
+                { id: 'o5-deed-no', label: 'เลขที่เอกสารสิทธิ์' },
+                { id: 'o5-issue-date', label: 'ออกให้ ณ วันที่' }
+            ]);
+            if (!isValid) return;
+
             const id = document.getElementById('o5-id').value || ('o5-' + Date.now());
             const holder = document.getElementById('o5-holder').value.trim();
             const rec = {
                 id,
+                updatedAt: Date.now(),
                 no: document.getElementById('o5-no').value.trim(),
                 year: document.getElementById('o5-year').value.trim(),
                 holderRole: document.getElementById('o5-holder-role').value,
@@ -2469,8 +2575,10 @@
             };
 
             const idx = o5List.findIndex(x => x.id === id);
-            if (idx >= 0) o5List[idx] = rec;
-            else o5List.unshift(rec);
+            if (idx >= 0) {
+                o5List.splice(idx, 1);
+            }
+            o5List.unshift(rec);
 
             persistData();
             showToast(`บันทึกใบรับรอง อ.๕ เลขที่ ${rec.no}/${rec.year} เรียบร้อยแล้ว`);
@@ -2478,7 +2586,9 @@
         }
 
         function startNewD2() {
-            document.getElementById('form-d2').reset();
+            const form = document.getElementById('form-d2');
+            form.reset();
+            clearFormValidation(form);
             document.getElementById('d2-id').value = '';
             document.getElementById('d2-form-heading').textContent = 'ออกใบรับแจ้งการขุดดิน-ถมดินใหม่ (แบบ ด.๒)';
             const today = new Date();
@@ -2514,9 +2624,25 @@
 
         function saveD2(e) {
             e.preventDefault();
+            const isValid = validateRequiredFields(document.getElementById('form-d2'), [
+                { id: 'd2-no', label: 'เลขที่ใบรับแจ้ง' },
+                { id: 'd2-year', label: 'ปี พ.ศ.' },
+                { id: 'd2-depth', label: 'ความลึก/ความสูง (เมตร)' },
+                { id: 'd2-applicant', label: 'ผู้แจ้ง (ชื่อ-สกุล)' },
+                { id: 'd2-land-owner', label: 'เจ้าของที่ดิน' },
+                { id: 'd2-area', label: 'พื้นที่ดำเนินการ (ตารางเมตร)' },
+                { id: 'd2-deed-no', label: 'โฉนดที่ดินเลขที่' },
+                { id: 'd2-days', label: 'กำหนดแล้วเสร็จ (วัน)' },
+                { id: 'd2-start-date', label: 'เริ่มดำเนินการตั้งแต่วันที่' },
+                { id: 'd2-end-date', label: 'จนถึงวันที่' },
+                { id: 'd2-issue-date', label: 'ออกให้ ณ วันที่' }
+            ]);
+            if (!isValid) return;
+
             const id = document.getElementById('d2-id').value || ('d2-' + Date.now());
             const rec = {
                 id,
+                updatedAt: Date.now(),
                 type: document.getElementById('d2-type').value,
                 no: document.getElementById('d2-no').value.trim(),
                 year: document.getElementById('d2-year').value.trim(),
@@ -2538,8 +2664,10 @@
             };
 
             const idx = d2List.findIndex(x => x.id === id);
-            if (idx >= 0) d2List[idx] = rec;
-            else d2List.unshift(rec);
+            if (idx >= 0) {
+                d2List.splice(idx, 1);
+            }
+            d2List.unshift(rec);
 
             persistData();
             showToast(`บันทึกใบรับแจ้ง ด.๒ เลขที่ ${rec.no}/${rec.year} เรียบร้อยแล้ว`);
@@ -2551,6 +2679,7 @@
             if (kind === 'O1') {
                 const p = o1List.find(x => x.id === id);
                 if (!p) return;
+                clearFormValidation(document.getElementById('form-o1'));
                 document.getElementById('o1-form-heading').textContent = `แก้ไขใบอนุญาต อ.๑ เลขที่ ${p.no}/${p.year}`;
                 document.getElementById('o1-id').value = p.id;
                 document.getElementById('o1-no').value = p.no;
@@ -2598,6 +2727,7 @@
             } else if (kind === 'O5') {
                 const p = o5List.find(x => x.id === id);
                 if (!p) return;
+                clearFormValidation(document.getElementById('form-o5'));
                 populateO5ImportSelect();
                 document.getElementById('o5-form-heading').textContent = `แก้ไขใบรับรอง อ.๕ เลขที่ ${p.no}/${p.year}`;
                 document.getElementById('o5-id').value = p.id;
@@ -2648,6 +2778,7 @@
             } else {
                 const p = d2List.find(x => x.id === id);
                 if (!p) return;
+                clearFormValidation(document.getElementById('form-d2'));
                 document.getElementById('d2-form-heading').textContent = `แก้ไขใบรับแจ้ง ด.๒ เลขที่ ${p.no}/${p.year}`;
                 document.getElementById('d2-id').value = p.id;
                 document.getElementById('d2-type').value = p.type;
@@ -3908,6 +4039,20 @@
             try {
                 document.querySelectorAll('.js-app-ver').forEach(el => {
                     el.textContent = APP_VERSION;
+                });
+                ['form-o1', 'form-o5', 'form-d2'].forEach(fid => {
+                    const fEl = document.getElementById(fid);
+                    if (!fEl) return;
+                    const clearOne = ev => {
+                        const target = ev.target;
+                        if (target && target.classList && target.classList.contains('field-invalid')) {
+                            target.classList.remove('field-invalid');
+                            const next = target.nextElementSibling;
+                            if (next && next.classList.contains('field-error-badge')) next.remove();
+                        }
+                    };
+                    fEl.addEventListener('input', clearOne);
+                    fEl.addEventListener('change', clearOne);
                 });
                 loadAllData();
                 populateSelects();
