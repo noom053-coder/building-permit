@@ -77,20 +77,28 @@
 
         .doc-fill {
             display: inline-block;
+            text-indent: 0 !important;
+            text-align: center;
             border-bottom: 1px dotted #000;
             padding: 0 6px;
-            text-align: center;
-            min-width: 40px;
-            line-height: 1.15;
+            min-width: 36px;
+            line-height: 1.2;
+            vertical-align: baseline;
         }
 
         .doc-fill-left {
             display: inline-block;
+            text-indent: 0 !important;
+            text-align: left;
             border-bottom: 1px dotted #000;
             padding: 0 6px;
-            text-align: left;
             min-width: 60px;
-            line-height: 1.15;
+            line-height: 1.2;
+            vertical-align: baseline;
+        }
+
+        .doc-pair {
+            white-space: nowrap;
         }
 
         .strike-opt {
@@ -172,7 +180,7 @@
                 <div class="mt-3 flex items-center justify-between text-xs bg-navy-800/90 px-3 py-1.5 rounded-lg border border-navy-700">
                     <span class="text-slate-300">ระบบ อ.๑ และ ด.๒</span>
                     <button onclick="openVersionModal()" class="px-2 py-0.5 rounded bg-emeraldgov-600 hover:bg-emeraldgov-500 text-white font-bold transition-colors" title="ดูประวัติเวอร์ชั่น">
-                        <span class="js-app-ver">v2.0.0</span>
+                        <span class="js-app-ver">v2.0.1</span>
                     </button>
                 </div>
             </div>
@@ -200,7 +208,7 @@
                             <i class="fa-solid fa-code-branch w-5 text-center text-emeraldgov-400"></i>
                             <span>ประวัติเวอร์ชั่น</span>
                         </span>
-                        <span class="js-app-ver px-2 py-0.5 rounded-full bg-navy-800 text-emeraldgov-300 text-xs font-bold">v2.0.0</span>
+                        <span class="js-app-ver px-2 py-0.5 rounded-full bg-navy-800 text-emeraldgov-300 text-xs font-bold">v2.0.1</span>
                     </button>
                 </div>
             </nav>
@@ -232,7 +240,7 @@
                 <div class="flex items-center gap-2 shrink-0">
                     <button onclick="openVersionModal()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emeraldgov-50 hover:bg-emeraldgov-100 text-emeraldgov-800 border border-emeraldgov-200 text-xs font-bold transition-colors">
                         <i class="fa-solid fa-tag text-emeraldgov-600"></i>
-                        <span class="js-app-ver">v2.0.0</span>
+                        <span class="js-app-ver">v2.0.1</span>
                     </button>
                 </div>
             </header>
@@ -853,7 +861,7 @@
                         <div class="flex items-center gap-4">
                             <div class="text-right">
                                 <div class="text-xs text-slate-400">เวอร์ชั่นปัจจุบัน</div>
-                                <div class="text-2xl font-extrabold text-emeraldgov-400 js-app-ver">v2.0.0</div>
+                                <div class="text-2xl font-extrabold text-emeraldgov-400 js-app-ver">v2.0.1</div>
                             </div>
                             <button onclick="openVersionModal()" class="px-4 py-2.5 bg-white text-navy-900 hover:bg-emeraldgov-50 text-xs font-bold rounded-xl shadow transition-colors">
                                 ดู Changelog
@@ -873,7 +881,7 @@
                     <span>ผู้ช่วยนายช่างโยธา กองช่าง ทต.ห้วยสัก</span>
                     <span>•</span>
                     <button onclick="openVersionModal()" class="px-2 py-0.5 rounded-full bg-slate-100 hover:bg-emeraldgov-100 hover:text-emeraldgov-800 font-bold text-slate-700">
-                        <span class="js-app-ver">v2.0.0</span>
+                        <span class="js-app-ver">v2.0.1</span>
                     </button>
                 </div>
             </footer>
@@ -883,21 +891,21 @@
     <!-- ==================== MODAL: A4 PRINT PREVIEW ==================== -->
     <div id="modal-print" class="fixed inset-0 z-50 bg-slate-900/85 hidden flex-col">
         <!-- Toolbar (Hidden on Print) -->
-        <div class="no-print bg-navy-900 text-white px-4 py-3 flex flex-wrap items-center justify-between gap-3 border-b border-navy-700 shrink-0">
-            <div class="flex items-center gap-3 min-w-0">
-                <i class="fa-solid fa-print text-emeraldgov-400 text-lg"></i>
-                <div id="print-modal-title" class="font-bold text-sm sm:text-base truncate">ตัวอย่างก่อนพิมพ์เอกสารราชการ A4</div>
+        <div class="no-print bg-navy-900 text-white px-3 sm:px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 border-b border-navy-700 shrink-0">
+            <div class="flex items-center gap-2 min-w-0 max-w-full">
+                <i class="fa-solid fa-print text-emeraldgov-400 text-base shrink-0"></i>
+                <div id="print-modal-title" class="font-bold text-xs sm:text-sm truncate">ตัวอย่างก่อนพิมพ์เอกสารราชการ A4</div>
             </div>
-            <div class="flex flex-wrap items-center gap-2 sm:gap-3 text-xs">
-                <label class="flex items-center gap-1.5 bg-navy-800 px-3 py-1.5 rounded-lg border border-navy-700 cursor-pointer">
+            <div class="flex flex-wrap items-center gap-1.5 sm:gap-2 text-xs">
+                <label class="flex items-center gap-1.5 bg-navy-800 px-2.5 py-1.5 rounded-lg border border-navy-700 cursor-pointer whitespace-nowrap">
                     <input type="checkbox" id="opt-thai-num" checked onchange="rerenderPrint()" class="accent-emeraldgov-500">
                     <span>เลขไทย (๐-๙)</span>
                 </label>
-                <label class="flex items-center gap-1.5 bg-navy-800 px-3 py-1.5 rounded-lg border border-navy-700 cursor-pointer">
+                <label class="flex items-center gap-1.5 bg-navy-800 px-2.5 py-1.5 rounded-lg border border-navy-700 cursor-pointer whitespace-nowrap">
                     <input type="checkbox" id="opt-page2" checked onchange="rerenderPrint()" class="accent-emeraldgov-500">
-                    <span>พิมพ์หน้าหลัง</span>
+                    <span>หน้าหลัง</span>
                 </label>
-                <div class="flex items-center gap-1.5 bg-navy-800 px-2.5 py-1.5 rounded-lg border border-navy-700">
+                <div class="flex items-center gap-1 bg-navy-800 px-2 py-1.5 rounded-lg border border-navy-700 whitespace-nowrap">
                     <span class="text-slate-300">ฟอนต์:</span>
                     <select id="opt-fontsize" onchange="rerenderPrint()" class="bg-transparent font-bold text-emeraldgov-300 outline-none">
                         <option value="14" class="text-black">14pt</option>
@@ -906,13 +914,15 @@
                         <option value="17" class="text-black">17pt</option>
                     </select>
                 </div>
-                <button onclick="exportWordDoc()" class="px-3.5 py-2 bg-blue-600 hover:bg-blue-500 text-white font-bold rounded-xl flex items-center gap-1.5 transition-colors">
-                    <i class="fa-solid fa-file-word"></i> โหลด Word (.doc)
+                <button onclick="exportWordDoc()" class="px-2.5 py-1.5 bg-blue-600 hover:bg-blue-500 text-white font-bold rounded-lg flex items-center gap-1.5 transition-colors whitespace-nowrap">
+                    <i class="fa-solid fa-file-word"></i> โหลด Word
                 </button>
-                <button onclick="triggerNativePrint()" class="px-4 py-2 bg-emeraldgov-600 hover:bg-emeraldgov-500 text-white font-bold rounded-xl flex items-center gap-1.5 shadow transition-colors">
-                    <i class="fa-solid fa-print"></i> สั่งพิมพ์ / บันทึก PDF
+                <button onclick="triggerNativePrint()" class="px-3 py-1.5 bg-emeraldgov-600 hover:bg-emeraldgov-500 text-white font-bold rounded-lg flex items-center gap-1.5 shadow transition-colors whitespace-nowrap">
+                    <i class="fa-solid fa-print"></i> พิมพ์ / PDF
                 </button>
-                <button onclick="closeModal('modal-print')" class="px-3 py-2 bg-navy-700 hover:bg-navy-600 text-slate-200 font-bold rounded-xl">ปิด</button>
+                <button onclick="closeModal('modal-print')" class="px-2.5 py-1.5 bg-rose-600/90 hover:bg-rose-500 text-white font-bold rounded-lg flex items-center gap-1 whitespace-nowrap" title="ปิดหน้าต่าง">
+                    <i class="fa-solid fa-xmark"></i> ปิด
+                </button>
             </div>
         </div>
 
@@ -1027,6 +1037,7 @@
         ];
 
         const DEFAULT_VERSIONS = [
+            { id: 'v201', version: 'v2.0.1', date: '16 ธ.ค. 2569', notes: 'จัดระเบียบหน้าพิมพ์เอกสาร A4 (อ.๑/ด.๒): แก้บั๊ก text-indent ดันตัวหนังสือในเส้นประชิดขวา ปรับความกว้างเส้นประให้สมดุล และปรับแถบเครื่องมือ Print Preview ให้แสดงครบทุกปุ่มไม่ล้นขอบจอ' },
             { id: 'v200', version: 'v2.0.0', date: '16 ธ.ค. 2569', notes: 'Clean Rebuild ฉบับสมบูรณ์สำหรับ GitHub Pages: จัดหน้าสารบรรณ อ.๑/ด.๒, เลขไทยเริ่มต้น, บันทึกโลโก้ถาวร (localStorage + IndexedDB), พิมพ์ A4 และโหลด Word (.doc)' },
             { id: 'v130', version: 'v1.3.0', date: '16 ธ.ค. 2569', notes: 'ปรับช่องกรอกที่อยู่ 4 คอลัมน์เต็มความกว้าง และจัดระยะขอบกระดาษตามระเบียบงานสารบรรณ' },
             { id: 'v120', version: 'v1.2.0', date: '16 ธ.ค. 2569', notes: 'เพิ่มระบบจัดการเวอร์ชั่น (Changelog) และเครดิตผู้จัดทำ สมานชัย ปินใจ ผู้ช่วยนายช่างโยธา' },
@@ -1193,6 +1204,11 @@
                 d2List = rawD2 ? JSON.parse(rawD2) : JSON.parse(JSON.stringify(SAMPLE_D2));
                 signatories = rawSig ? JSON.parse(rawSig) : JSON.parse(JSON.stringify(DEFAULT_SIGNATORIES));
                 versions = rawVer ? JSON.parse(rawVer) : JSON.parse(JSON.stringify(DEFAULT_VERSIONS));
+
+                // Ensure v2.0.1 changelog entry is registered after upgrade
+                if (!versions.some(v => v.version === 'v2.0.1')) {
+                    versions.unshift(DEFAULT_VERSIONS[0]);
+                }
 
                 // Load logos from IndexedDB first, fallback to localStorage
                 const dbGaruda = await LogoDB.get('garuda') || localStorage.getItem(STORAGE_KEYS.GARUDA);
@@ -1808,13 +1824,13 @@
             }).join(' ');
 
             const buildRow = (num, b) => `
-                <div class="pl-6">
-                    ${f(num)} ชนิด <span class="doc-fill" style="min-width:110px;">${f(b.type)}</span>
-                    จำนวน <span class="doc-fill" style="min-width:35px;">${f(b.count)}</span> หลัง
-                    เพื่อใช้เป็น <span class="doc-fill" style="min-width:105px;">${f(b.use)}</span>
-                    พื้นที่อาคาร/ความยาว <span class="doc-fill" style="min-width:55px;">${f(b.area)}</span> ตารางเมตร
-                    โดยมีที่จอดรถ ที่กลับรถ และทางเข้าออกของรถ จำนวน <span class="doc-fill" style="min-width:30px;">${f(b.park)}</span> คัน
-                    พื้นที่ <span class="doc-fill" style="min-width:45px;">${f(b.parkArea)}</span> ตารางเมตร
+                <div class="pl-6 saraban-justify">
+                    ${f(num)} <span class="doc-pair">ชนิด <span class="doc-fill" style="min-width:95px;">${f(b.type)}</span></span>
+                    <span class="doc-pair">จำนวน <span class="doc-fill" style="min-width:30px;">${f(b.count)}</span> หลัง</span>
+                    <span class="doc-pair">เพื่อใช้เป็น <span class="doc-fill" style="min-width:95px;">${f(b.use)}</span></span>
+                    <span class="doc-pair">พื้นที่อาคาร/ความยาว <span class="doc-fill" style="min-width:50px;">${f(b.area)}</span> ตารางเมตร</span>
+                    โดยมีที่จอดรถ ที่กลับรถ และทางเข้าออกของรถ <span class="doc-pair">จำนวน <span class="doc-fill" style="min-width:28px;">${f(b.park)}</span> คัน</span>
+                    <span class="doc-pair">พื้นที่ <span class="doc-fill" style="min-width:42px;">${f(b.parkArea)}</span> ตารางเมตร</span>
                 </div>`;
 
             const page1 = `
@@ -1822,6 +1838,30 @@
                 <div style="text-align:right; font-weight:bold; margin-bottom:-18px;">แบบ อ.๑</div>
                 <div style="text-align:center; margin-bottom:6px;">
                     <img src="${logos.garuda}" alt="ตราครุฑ" style="height:2.4cm; display:inline-block; object-fit:contain;">
+                </div>
+                <div style="text-align:center; font-weight:bold; font-size:1.12em;">
+                    ใบอนุญาตก่อสร้างอาคาร ดัดแปลงอาคาร หรือรื้อถอนอาคาร
+                </div>
+                <div style="text-align:center; margin-bottom:10px;">
+                    เลขที่ <span class="doc-fill" style="min-width:55px;">${f(p.no)}</span> / <span class="doc-fill" style="min-width:55px;">${f(p.year)}</span>
+                </div>
+
+                <div class="saraban-indent saraban-justify" style="margin-bottom:6px;">
+                    อนุญาตให้ <span class="doc-fill" style="min-width:165px;">${f(p.owner)}</span> เจ้าของอาคาร <span class="doc-pair">อยู่บ้านเลขที่ <span class="doc-fill" style="min-width:45px;">${f(p.ownerHouse)}</span></span>
+                    <span class="doc-pair">ตรอก/ซอย <span class="doc-fill" style="min-width:95px;">${f(p.ownerSoi)}</span></span> <span class="doc-pair">ถนน <span class="doc-fill" style="min-width:55px;">${f(p.ownerRoad)}</span></span>
+                    <span class="doc-pair">หมู่ที่ <span class="doc-fill" style="min-width:34px;">${f(p.ownerMoo)}</span></span> <span class="doc-pair">ตำบล/แขวง <span class="doc-fill" style="min-width:80px;">${f(p.ownerTambon)}</span></span>
+                    <span class="doc-pair">อำเภอ/เขต <span class="doc-fill" style="min-width:90px;">${f(p.ownerAmphoe)}</span></span> <span class="doc-pair">จังหวัด <span class="doc-fill" style="min-width:100px;">${f(p.ownerProvince)}</span></span>
+                    <span class="doc-pair">รหัสไปรษณีย์ <span class="doc-fill" style="min-width:55px;">${f(p.ownerZip)}</span></span>
+                </div>
+
+                <div class="saraban-indent saraban-justify" style="margin-bottom:6px;">
+                    <strong>ข้อ ๑.</strong> <span class="doc-pair">ทำการ <span class="doc-fill" style="min-width:75px;">${f(p.action)}</span></span>
+                    <span class="doc-pair">ที่บ้านเลขที่ <span class="doc-fill" style="min-width:42px;">${f(p.siteHouse)}</span></span> <span class="doc-pair">ตรอก/ซอย <span class="doc-fill" style="min-width:50px;">${f(p.siteSoi)}</span></span>
+                    <span class="doc-pair">ถนน <span class="doc-fill" style="min-width:50px;">${f(p.siteRoad)}</span></span> <span class="doc-pair">หมู่ที่ <span class="doc-fill" style="min-width:34px;">${f(p.siteMoo)}</span></span>
+                    <span class="doc-pair">ตำบล <span class="doc-fill" style="min-width:65px;">${f(p.siteTambon)}</span></span> <span class="doc-pair">อำเภอ <span class="doc-fill" style="min-width:90px;">${f(p.siteAmphoe)}</span></span>
+                    <span class="doc-pair">จังหวัด <span class="doc-fill" style="min-width:75px;">${f(p.siteProvince)}</span></span> <span class="doc-pair">รหัสไปรษณีย์ <span class="doc-fill" style="min-width:55px;">${f(p.siteZip)}</span></span>
+                    ในที่ดิน ${deedOpts} <span class="doc-pair">เลขที่ <span class="doc-fill" style="min-width:75px;">${f(p.deedNo)}</span></span>
+                    <span class="doc-pair">เป็นที่ดินของ <span class="doc-fill" style="min-width:155px;">${f(p.landOwner)}</span></span>
                 </div>
                 <div style="text-align:center; font-weight:bold; font-size:1.12em;">
                     ใบอนุญาตก่อสร้างอาคาร ดัดแปลงอาคาร หรือรื้อถอนอาคาร
@@ -1949,17 +1989,17 @@
                 </div>
 
                 <div class="saraban-indent saraban-justify" style="margin-bottom:10px;">
-                    เจ้าพนักงานท้องถิ่นได้รับแจ้งจาก <span class="doc-fill" style="min-width:185px;">${f(p.applicant)}</span>
-                    ว่ามีความประสงค์จะทำการ${isKhud ? 'ขุดดินลึก' : 'ถมดินสูง'} <span class="doc-fill" style="min-width:55px;">${f(p.depth)}</span> เมตร
-                    พื้นที่${isKhud ? 'ดินขุด' : 'ถมดิน'} <span class="doc-fill" style="min-width:95px;">${f(Number(p.area || 0).toLocaleString())}</span> ตารางเมตร
-                    ในโฉนดที่ดิน เลขที่ <span class="doc-fill" style="min-width:110px;">${f(p.deedNo)}</span>
-                    หรือเอกสารสิทธิ์ในที่ดิน <span class="doc-fill" style="min-width:75px;">${f(p.otherDeed || '-')}</span>
-                    หมู่ที่ <span class="doc-fill" style="min-width:45px;">${f(p.moo)}</span> ตำบล/แขวง <span class="doc-fill" style="min-width:85px;">ห้วยสัก</span>
-                    อำเภอ/เขต <span class="doc-fill" style="min-width:105px;">เมืองเชียงราย</span> จังหวัด <span class="doc-fill" style="min-width:85px;">เชียงราย</span>
-                    ซึ่งอยู่ในเขต <span class="doc-fill" style="min-width:140px;">เทศบาลตำบลห้วยสัก</span>
-                    โดย <span class="doc-fill" style="min-width:170px;">${f(p.landOwner)}</span> เป็นเจ้าของที่ดิน
-                    กำหนดแล้วเสร็จ <span class="doc-fill" style="min-width:50px;">${f(p.days)}</span> วัน
-                    มี <span class="doc-fill" style="min-width:165px;">${f(p.designer)}</span> เป็นผู้ออกแบบและคำนวณ พร้อมเอกสารหลักฐานต่างๆ แล้ว
+                    เจ้าพนักงานท้องถิ่นได้รับแจ้งจาก <span class="doc-fill" style="min-width:165px;">${f(p.applicant)}</span>
+                    <span class="doc-pair">ว่ามีความประสงค์จะทำการ${isKhud ? 'ขุดดินลึก' : 'ถมดินสูง'} <span class="doc-fill" style="min-width:48px;">${f(p.depth)}</span> เมตร</span>
+                    <span class="doc-pair">พื้นที่${isKhud ? 'ดินขุด' : 'ถมดิน'} <span class="doc-fill" style="min-width:80px;">${f(Number(p.area || 0).toLocaleString())}</span> ตารางเมตร</span>
+                    <span class="doc-pair">ในโฉนดที่ดิน เลขที่ <span class="doc-fill" style="min-width:95px;">${f(p.deedNo)}</span></span>
+                    <span class="doc-pair">หรือเอกสารสิทธิ์ในที่ดิน <span class="doc-fill" style="min-width:55px;">${f(p.otherDeed || '-')}</span></span>
+                    <span class="doc-pair">หมู่ที่ <span class="doc-fill" style="min-width:36px;">${f(p.moo)}</span></span> <span class="doc-pair">ตำบล/แขวง <span class="doc-fill" style="min-width:70px;">ห้วยสัก</span></span>
+                    <span class="doc-pair">อำเภอ/เขต <span class="doc-fill" style="min-width:90px;">เมืองเชียงราย</span></span> <span class="doc-pair">จังหวัด <span class="doc-fill" style="min-width:75px;">เชียงราย</span></span>
+                    <span class="doc-pair">ซึ่งอยู่ในเขต <span class="doc-fill" style="min-width:125px;">เทศบาลตำบลห้วยสัก</span></span>
+                    <span class="doc-pair">โดย <span class="doc-fill" style="min-width:155px;">${f(p.landOwner)}</span> เป็นเจ้าของที่ดิน</span>
+                    <span class="doc-pair">กำหนดแล้วเสร็จ <span class="doc-fill" style="min-width:42px;">${f(p.days)}</span> วัน</span>
+                    <span class="doc-pair">มี <span class="doc-fill" style="min-width:145px;">${f(p.designer)}</span></span> เป็นผู้ออกแบบและคำนวณ พร้อมเอกสารหลักฐานต่างๆ แล้ว
                 </div>
 
                 <div style="margin-bottom:10px;">
@@ -2043,7 +2083,8 @@
                 '.a4-sheet { page-break-after: always; }',
                 '.saraban-indent { text-indent: 2.5cm; }',
                 '.saraban-justify { text-align: justify; }',
-                '.doc-fill, .doc-fill-left { border-bottom: 1px dotted #000; padding: 0 5px; }',
+                '.doc-fill { display: inline-block; text-indent: 0; text-align: center; border-bottom: 1px dotted #000; padding: 0 5px; }',
+                '.doc-fill-left { display: inline-block; text-indent: 0; text-align: left; border-bottom: 1px dotted #000; padding: 0 5px; }',
                 '.strike-opt { text-decoration: line-through; }',
                 '.pl-6 { padding-left: 1.5cm; }',
                 '.pl-8 { padding-left: 2cm; }',
@@ -2171,7 +2212,7 @@
            9. VERSION CHANGELOG & EXPORT / BACKUP
         ===================================================================== */
         function syncVersionBadges() {
-            const latest = versions[0]?.version || 'v2.0.0';
+            const latest = versions[0]?.version || 'v2.0.1';
             document.querySelectorAll('.js-app-ver').forEach(el => { el.textContent = latest; });
         }
 
@@ -2244,7 +2285,7 @@
         function backupJSON() {
             const payload = {
                 app: 'ระบบใบอนุญาตก่อสร้าง (อ.๑) และขุดดิน-ถมดิน (ด.๒) ทต.ห้วยสัก',
-                version: versions[0]?.version || 'v2.0.0',
+                version: versions[0]?.version || 'v2.0.1',
                 developer: 'สมานชัย ปินใจ (ผู้ช่วยนายช่างโยธา กองช่าง ทต.ห้วยสัก)',
                 exportedAt: new Date().toISOString(),
                 o1List,
