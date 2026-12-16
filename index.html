@@ -213,7 +213,7 @@
                 <div class="mt-3 flex items-center justify-between text-xs bg-slate-800/90 px-3 py-1.5 rounded-lg border border-slate-700">
                     <span class="text-slate-300">ระบบ อ.๑ และ ด.๒</span>
                     <button onclick="openVersionModal()" class="px-2 py-0.5 rounded bg-emeraldgov-600 hover:bg-emeraldgov-500 text-white font-bold transition-colors" title="ดูประวัติเวอร์ชั่น">
-                        <span class="js-app-ver">v2.0.7</span>
+                        <span class="js-app-ver">v2.0.8</span>
                     </button>
                 </div>
             </div>
@@ -255,7 +255,7 @@
                         <i class="fa-solid fa-code-branch w-5 text-center text-emeraldgov-400"></i>
                         <span>ประวัติเวอร์ชั่น</span>
                     </span>
-                    <span class="js-app-ver px-2 py-0.5 rounded-full bg-slate-800 text-emeraldgov-300 text-xs font-bold">v2.0.7</span>
+                    <span class="js-app-ver px-2 py-0.5 rounded-full bg-slate-800 text-emeraldgov-300 text-xs font-bold">v2.0.8</span>
                 </button>
             </nav>
 
@@ -286,7 +286,7 @@
                 <div class="flex items-center gap-2 shrink-0">
                     <button onclick="openVersionModal()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emeraldgov-50 hover:bg-emeraldgov-100 text-emeraldgov-800 border border-emeraldgov-200 text-xs font-bold transition-colors">
                         <i class="fa-solid fa-tag text-emeraldgov-600"></i>
-                        <span class="js-app-ver">v2.0.7</span>
+                        <span class="js-app-ver">v2.0.8</span>
                     </button>
                 </div>
             </header>
@@ -928,7 +928,7 @@
                         <div class="flex items-center gap-4">
                             <div class="text-right">
                                 <div class="text-xs text-slate-400">เวอร์ชั่นปัจจุบัน</div>
-                                <div class="text-2xl font-extrabold text-emeraldgov-400 js-app-ver">v2.0.7</div>
+                                <div class="text-2xl font-extrabold text-emeraldgov-400 js-app-ver">v2.0.8</div>
                             </div>
                             <button onclick="openVersionModal()" class="px-4 py-2.5 bg-white text-slate-900 hover:bg-emeraldgov-50 text-xs font-bold rounded-xl shadow transition-colors">
                                 ดู Changelog
@@ -946,7 +946,7 @@
                     <span class="font-semibold text-slate-700">จัดทำโดย สมานชัย ปินใจ • ผู้ช่วยนายช่างโยธา กองช่าง ทต.ห้วยสัก</span>
                     <span>•</span>
                     <button onclick="openVersionModal()" class="px-2 py-0.5 rounded-full bg-slate-100 hover:bg-emeraldgov-100 hover:text-emeraldgov-800 font-bold text-slate-700">
-                        <span class="js-app-ver">v2.0.7</span>
+                        <span class="js-app-ver">v2.0.8</span>
                     </button>
                 </div>
             </footer>
@@ -1045,7 +1045,7 @@
         /* =====================================================================
            1. CONSTANTS, DEFAULT LOGOS (INLINE SVG) & SEED DATA
         ===================================================================== */
-        const APP_VERSION = 'v2.0.7';
+        const APP_VERSION = 'v2.0.8';
 
         const STORAGE_KEYS = {
             O1: 'huaisak_v2_o1_permits',
@@ -1090,6 +1090,7 @@
         ];
 
         const CHANGELOG_LIST = [
+            { version: 'v2.0.8', date: '16 ธ.ค. 2569', notes: 'จัดแนวข้อ ๓. ให้คำว่า "มี" เส้นประ และข้อความด้านหลังตรงกันทุกบรรทัด และปรับระยะห่าง-การจัดเรียงบล็อกลงนามผู้อนุญาตหน้า ๒ ให้สวยงามตามระเบียบงานสารบรรณ' },
             { version: 'v2.0.7', date: '16 ธ.ค. 2569', notes: 'ย้ายส่วนหมายเหตุหน้า 2 ของแบบ อ.๑ ไปชิดมุมซ้ายล่างของกระดาษ A4 ถาวร และจัดข้อ ๒.๑–๒.๓ ในหน้า 1 เป็น 2 บรรทัดสมดุล ไม่ตัดคำว่า "ตารางเมตร" แยกบรรทัด' },
             { version: 'v2.0.6', date: '16 ธ.ค. 2569', notes: 'แก้ปัญหาข้อความถูกตัดเป็นจุดไข่ปลา (...) ในข้อ ๒.๑–๒.๓ ของแบบ อ.๑ และ ด.๒ ให้แสดงครบทุกตัวอักษรด้วยช่องเส้นประขยายอัตโนมัติ, แยกทะเบียนคุม อ.๑ และ ด.๒ ชัดเจน, ตัดระบบค่าธรรมเนียมออกทั้งหมด' },
             { version: 'v2.0.5', date: '16 ธ.ค. 2569', notes: 'ตัดส่วนค่าธรรมเนียมออกทั้งหมด เหลือ 3 การ์ดสรุปสะอาดตา, แยกทะเบียนคุม อ.๑ และ ด.๒ ชัดเจนไม่รวมกัน, จัดหน้าแรกแบบ อ.๑ ด้วย Flexbox Row เต็มความกว้างกระดาษให้เรียงเป๊ะตามต้นฉบับ Word' },
@@ -1998,22 +1999,22 @@
                         <span class="doc-blank" style="flex:1;">&nbsp;</span>
                     </div>
                     <div class="doc-row">
-                        <span class="doc-lbl">ที่แนบท้ายใบอนุญาตนี้</span>
-                    </div>
-                </div>
-
-                <!-- ข้อ ๓ (2 บรรทัดเป๊ะ) -->
+                <!-- ข้อ ๓ (จัดแนวตรงกันเป๊ะด้วยตารางไร้เส้นขอบ) -->
                 <div style="margin-top:8px;">
-                    <div class="doc-row indent-1">
-                        <span class="doc-lbl">ข้อ ๓. มี</span>
-                        <span class="doc-blank-fixed" style="width:32%;">${f(p.supervisor)}</span>
-                        <span class="doc-lbl">เป็นผู้ควบคุมงาน</span>
-                    </div>
-                    <div class="doc-row indent-2">
-                        <span class="doc-lbl">มี</span>
-                        <span class="doc-blank-fixed" style="width:32%;">${f(p.designer)}</span>
-                        <span class="doc-lbl">เป็นผู้ออกแบบและคำนวณ</span>
-                    </div>
+                    <table style="border-collapse:collapse; margin-left:1.8cm; border:none;">
+                        <tr>
+                            <td style="width:1.35cm; white-space:nowrap; padding:2px 0; vertical-align:bottom;">ข้อ ๓.</td>
+                            <td style="width:0.55cm; white-space:nowrap; padding:2px 0; vertical-align:bottom;">มี</td>
+                            <td style="padding:2px 0; vertical-align:bottom;"><span class="doc-blank-fixed" style="width:6.8cm;">${f(p.supervisor)}</span></td>
+                            <td style="padding:2px 0 2px 0.25cm; white-space:nowrap; vertical-align:bottom;">เป็นผู้ควบคุมงาน</td>
+                        </tr>
+                        <tr>
+                            <td style="width:1.35cm; padding:2px 0;"></td>
+                            <td style="width:0.55cm; white-space:nowrap; padding:2px 0; vertical-align:bottom;">มี</td>
+                            <td style="padding:2px 0; vertical-align:bottom;"><span class="doc-blank-fixed" style="width:6.8cm;">${f(p.designer)}</span></td>
+                            <td style="padding:2px 0 2px 0.25cm; white-space:nowrap; vertical-align:bottom;">เป็นผู้ออกแบบและคำนวณ</td>
+                        </tr>
+                    </table>
                 </div>
             </div>`;
 
@@ -2023,31 +2024,31 @@
                 : `<div class="doc-row indent-1"><span class="doc-lbl">(๒)</span><span class="doc-blank">&nbsp;</span></div>
                    <div class="doc-row"><span class="doc-blank">&nbsp;</span></div>
                    <div class="doc-row"><span class="doc-blank">&nbsp;</span></div>
-                   <div class="doc-row"><span class="doc-blank">&nbsp;</span></div>`;
-
-            const page2 = `
-            <div class="a4-sheet" style="font-size:${fontSize}pt; page-break-before: always; break-before: page;">
-                <div>
-                    <div style="margin-top:10px; margin-bottom:24px;">
-                        <div style="margin-bottom:4px;">ข้อ ๔. ผู้ได้รับใบอนุญาตต้องปฏิบัติตามเงื่อนไข ดังต่อไปนี้</div>
-                        <div class="saraban-indent" style="margin-bottom:6px; text-align:left;">
-                            (๑) ผู้ได้รับใบอนุญาตต้องปฏิบัติตามหลักเกณฑ์ วิธีการ และเงื่อนไขตามที่กำหนดในกฎกระทรวง ซึ่งออกตามความในมาตรา ๘ (๑๑) แห่งพระราชบัญญัติควบคุมอาคาร พ.ศ.๒๕๒๒ หรือข้อบัญญัติท้องถิ่นซึ่งออกตามความในมาตรา ๙ หรือมาตรา ๑๐ แห่งพระราชบัญญัติควบคุมอาคาร พ.ศ.๒๕๒๒
-                        </div>
-                        ${cond2Html}
-                    </div>
-
-                    <div style="margin-left:2.2cm; margin-top:26px; margin-bottom:28px; line-height:1.8;">
-                        <div>ใบอนุญาตฉบับนี้ให้ใช้ได้ถึงวันที่ &nbsp;<strong>${f(expiry.day)}</strong> &nbsp;เดือน &nbsp;<strong>${f(expiry.month)}</strong> &nbsp;พ.ศ.<strong>${f(expiry.year)}</strong></div>
-                        <div style="padding-left:2.3cm;">ออกให้ ณ วันที่ &nbsp;<strong>${f(issue.day)}</strong> &nbsp;เดือน &nbsp;<strong>${f(issue.month)}</strong> &nbsp;พ.ศ.<strong>${f(issue.year)}</strong></div>
-                    </div>
-
-                    <div style="display:flex; justify-content:flex-end; margin-top:24px; margin-bottom:24px;">
-                        <div style="width:58%; text-align:center; line-height:1.65;">
-                            <div>(ลายมือชื่อ).............................................................ผู้อนุญาต</div>
-                            <div>( ${escapeHtml(sig.name)} )</div>
-                            <div>ตำแหน่ง &nbsp;&nbsp;${escapeHtml(sig.pos1)}</div>
-                            ${sig.pos2 ? `<div>${escapeHtml(sig.pos2)}</div>` : ''}
-                            <div>เจ้าพนักงานท้องถิ่นผู้อนุญาต</div>
+                    <div style="display:flex; justify-content:flex-end; margin-top:22px; margin-bottom:20px;">
+                        <div style="width:9.4cm; line-height:1.55;">
+                            <table style="border-collapse:collapse; width:100%; border:none;">
+                                <tr>
+                                    <td style="white-space:nowrap; vertical-align:bottom; padding:0;">(ลายมือชื่อ)</td>
+                                    <td style="width:5.2cm; vertical-align:bottom; padding:0 2px;"><span class="doc-blank-fixed" style="width:5.2cm;">&nbsp;</span></td>
+                                    <td style="white-space:nowrap; vertical-align:bottom; padding:0;">ผู้อนุญาต</td>
+                                </tr>
+                                <tr>
+                                    <td style="padding:2px 0 0 0;"></td>
+                                    <td style="text-align:center; white-space:nowrap; padding:2px 0 0 0;">( ${escapeHtml(sig.name)} )</td>
+                                    <td style="padding:2px 0 0 0;"></td>
+                                </tr>
+                            </table>
+                            <table style="border-collapse:collapse; margin-left:0.55cm; margin-top:2px; border:none;">
+                                <tr>
+                                    <td style="width:1.8cm; white-space:nowrap; vertical-align:top; padding:0;">ตำแหน่ง</td>
+                                    <td style="white-space:nowrap; vertical-align:top; padding:0;">${escapeHtml(sig.pos1)}</td>
+                                </tr>
+                                ${sig.pos2 ? `<tr><td style="padding:0;"></td><td style="white-space:nowrap; vertical-align:top; padding:0;">${escapeHtml(sig.pos2)}</td></tr>` : ''}
+                                <tr>
+                                    <td style="padding:0;"></td>
+                                    <td style="white-space:nowrap; vertical-align:top; padding:0;">เจ้าพนักงานท้องถิ่นผู้อนุญาต</td>
+                                </tr>
+                            </table>
                         </div>
                     </div>
                 </div>
@@ -2203,12 +2204,30 @@
                 </div>
 
                 <div style="display:flex; justify-content:flex-end; margin-top:18px;">
-                    <div style="width:58%; text-align:center; line-height:1.65;">
-                        <div>(ลายมือชื่อ).............................................................</div>
-                        <div>( ${escapeHtml(sig.name)} )</div>
-                        <div>ตำแหน่ง &nbsp;&nbsp;${escapeHtml(sig.pos1)}</div>
-                        ${sig.pos2 ? `<div>${escapeHtml(sig.pos2)}</div>` : ''}
-                        <div>เจ้าพนักงานท้องถิ่น</div>
+                    <div style="width:9.4cm; line-height:1.55;">
+                        <table style="border-collapse:collapse; width:100%; border:none;">
+                            <tr>
+                                <td style="white-space:nowrap; vertical-align:bottom; padding:0;">(ลายมือชื่อ)</td>
+                                <td style="width:5.2cm; vertical-align:bottom; padding:0 2px;"><span class="doc-blank-fixed" style="width:5.2cm;">&nbsp;</span></td>
+                                <td style="white-space:nowrap; vertical-align:bottom; padding:0;">&nbsp;</td>
+                            </tr>
+                            <tr>
+                                <td style="padding:2px 0 0 0;"></td>
+                                <td style="text-align:center; white-space:nowrap; padding:2px 0 0 0;">( ${escapeHtml(sig.name)} )</td>
+                                <td style="padding:2px 0 0 0;"></td>
+                            </tr>
+                        </table>
+                        <table style="border-collapse:collapse; margin-left:0.55cm; margin-top:2px; border:none;">
+                            <tr>
+                                <td style="width:1.8cm; white-space:nowrap; vertical-align:top; padding:0;">ตำแหน่ง</td>
+                                <td style="white-space:nowrap; vertical-align:top; padding:0;">${escapeHtml(sig.pos1)}</td>
+                            </tr>
+                            ${sig.pos2 ? `<tr><td style="padding:0;"></td><td style="white-space:nowrap; vertical-align:top; padding:0;">${escapeHtml(sig.pos2)}</td></tr>` : ''}
+                            <tr>
+                                <td style="padding:0;"></td>
+                                <td style="white-space:nowrap; vertical-align:top; padding:0;">เจ้าพนักงานท้องถิ่น</td>
+                            </tr>
+                        </table>
                     </div>
                 </div>
             </div>`;
