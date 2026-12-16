@@ -293,7 +293,7 @@
                 <div class="mt-3 flex items-center justify-between text-xs bg-slate-800/90 px-3 py-1.5 rounded-lg border border-slate-700">
                     <span class="text-slate-300">ระบบ อ.๑ • อ.๕ • ด.๒</span>
                     <button onclick="openVersionModal()" class="px-2 py-0.5 rounded bg-emeraldgov-600 hover:bg-emeraldgov-500 text-white font-bold transition-colors" title="ดูประวัติเวอร์ชั่น">
-                        <span class="js-app-ver">v2.1.10</span>
+                        <span class="js-app-ver">v2.1.11</span>
                     </button>
                 </div>
             </div>
@@ -353,7 +353,7 @@
                         <i class="fa-solid fa-code-branch w-5 text-center text-emeraldgov-400"></i>
                         <span>ประวัติเวอร์ชั่น</span>
                     </span>
-                    <span class="js-app-ver px-2 py-0.5 rounded-full bg-slate-800 text-emeraldgov-300 text-xs font-bold">v2.1.10</span>
+                    <span class="js-app-ver px-2 py-0.5 rounded-full bg-slate-800 text-emeraldgov-300 text-xs font-bold">v2.1.11</span>
                 </button>
             </nav>
 
@@ -394,7 +394,7 @@
                     </div>
                     <button onclick="openVersionModal()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emeraldgov-50 hover:bg-emeraldgov-100 text-emeraldgov-800 border border-emeraldgov-200 text-xs font-bold transition-colors">
                         <i class="fa-solid fa-tag text-emeraldgov-600"></i>
-                        <span class="js-app-ver">v2.1.10</span>
+                        <span class="js-app-ver">v2.1.11</span>
                     </button>
                 </div>
             </header>
@@ -1415,7 +1415,7 @@
                         <div class="flex items-center gap-4">
                             <div class="text-right">
                                 <div class="text-xs text-slate-400">เวอร์ชั่นปัจจุบัน</div>
-                                <div class="text-2xl font-extrabold text-emeraldgov-400 js-app-ver">v2.1.10</div>
+                                <div class="text-2xl font-extrabold text-emeraldgov-400 js-app-ver">v2.1.11</div>
                             </div>
                             <button onclick="openVersionModal()" class="px-4 py-2.5 bg-white text-slate-900 hover:bg-emeraldgov-50 text-xs font-bold rounded-xl shadow transition-colors">
                                 ดู Changelog
@@ -1433,7 +1433,7 @@
                     <span class="font-semibold text-slate-700">จัดทำโดย สมานชัย ปินใจ • ผู้ช่วยนายช่างโยธา กองช่าง ทต.ห้วยสัก</span>
                     <span>•</span>
                     <button onclick="openVersionModal()" class="px-2 py-0.5 rounded-full bg-slate-100 hover:bg-emeraldgov-100 hover:text-emeraldgov-800 font-bold text-slate-700">
-                        <span class="js-app-ver">v2.1.10</span>
+                        <span class="js-app-ver">v2.1.11</span>
                     </button>
                 </div>
             </footer>
@@ -1640,17 +1640,1635 @@
         /* =====================================================================
            1. CONSTANTS, DEFAULT LOGOS (INLINE SVG) & SEED DATA
         ===================================================================== */
-        const APP_VERSION = 'v2.1.10';
+        const APP_VERSION = 'v2.1.11';
 
         const STORAGE_KEYS = {
-// ... existing code ... -->
+            O1: 'huaisak_permit_o1_v2',
+            O5: 'huaisak_permit_o5_v2',
+            D2: 'huaisak_permit_d2_v2',
+            SIGNATORIES: 'huaisak_permit_signatories_v2',
+            TRASH: 'huaisak_permit_trash_v2',
+            GARUDA: 'huaisak_permit_garuda_logo',
+            SEAL: 'huaisak_permit_seal_logo',
+            THEME: 'huaisak_permit_theme'
+        };
+
+        const THEME_PRESETS = [
+            { id: 'emerald-navy', name: 'เขียวมรกต (มาตรฐาน)', desc: 'โทนทางการกองช่าง ทต.ห้วยสัก', sidebar: '#0f172a', accent: '#059669' },
+            { id: 'royal-blue', name: 'น้ำเงินราชการ', desc: 'โทนกรมการปกครอง สุขุมชัดเจน', sidebar: '#0c1f3f', accent: '#1d4ed8' },
+            { id: 'slate-classic', name: 'เทา-กรมท่าสุขุม', desc: 'โทนเรียบหรู สบายตา ลดแสงสะท้อน', sidebar: '#1e293b', accent: '#475569' },
+            { id: 'indigo-gov', name: 'คราม-ม่วงทางการ', desc: 'โทนทันสมัย เป็นทางการ', sidebar: '#1e1b4b', accent: '#4f46e5' },
+            { id: 'amber-warm', name: 'น้ำตาลทองอบอุ่น', desc: 'โทนอบอุ่น สบายสายตา', sidebar: '#291d14', accent: '#b45309' }
+        ];
+
+        const TAMBON_DIRECTORY = {
+            'ห้วยสัก': { amphoe: 'เมืองเชียงราย', province: 'เชียงราย', zip: '57000' },
+            'สันทราย': { amphoe: 'เมืองเชียงราย', province: 'เชียงราย', zip: '57000' },
+            'รอบเวียง': { amphoe: 'เมืองเชียงราย', province: 'เชียงราย', zip: '57000' },
+            'เวียง': { amphoe: 'เมืองเชียงราย', province: 'เชียงราย', zip: '57000' },
+            'บ้านดู่': { amphoe: 'เมืองเชียงราย', province: 'เชียงราย', zip: '57100' },
+            'นางแล': { amphoe: 'เมืองเชียงราย', province: 'เชียงราย', zip: '57100' },
+            'ท่าสุด': { amphoe: 'เมืองเชียงราย', province: 'เชียงราย', zip: '57100' },
+            'แม่ข้าวต้ม': { amphoe: 'เมืองเชียงราย', province: 'เชียงราย', zip: '57100' },
+            'ดอยลาน': { amphoe: 'เมืองเชียงราย', province: 'เชียงราย', zip: '57000' },
+            'ป่าอ้อดอนชัย': { amphoe: 'เมืองเชียงราย', province: 'เชียงราย', zip: '57000' },
+            'แม่กรณ์': { amphoe: 'เมืองเชียงราย', province: 'เชียงราย', zip: '57000' },
+            'ห้วยชมภู': { amphoe: 'เมืองเชียงราย', province: 'เชียงราย', zip: '57000' },
+            'ท่าสาย': { amphoe: 'เมืองเชียงราย', province: 'เชียงราย', zip: '57000' },
+            'ริมกก': { amphoe: 'เมืองเชียงราย', province: 'เชียงราย', zip: '57100' },
+            'แม่ยาว': { amphoe: 'เมืองเชียงราย', province: 'เชียงราย', zip: '57100' },
+            'ดอยฮาง': { amphoe: 'เมืองเชียงราย', province: 'เชียงราย', zip: '57000' }
+        };
+
+        const DEFAULT_GARUDA_SVG = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(`
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+                <circle cx="60" cy="60" r="54" fill="none" stroke="#1e293b" stroke-width="2.5" stroke-dasharray="4 3"/>
+                <path d="M60 22 L70 42 L95 40 L76 58 L86 84 L60 72 L34 84 L44 58 L25 40 L50 42 Z" fill="none" stroke="#1e293b" stroke-width="2.5"/>
+                <text x="60" y="106" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="bold" fill="#1e293b">ตราครุฑ</text>
+            </svg>
+        `.trim());
+
+        const DEFAULT_SEAL_SVG = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(`
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 140">
+                <circle cx="70" cy="70" r="64" fill="#f8fafc" stroke="#0f172a" stroke-width="3"/>
+                <circle cx="70" cy="70" r="52" fill="none" stroke="#0f172a" stroke-width="1.5"/>
+                <path d="M35 84 Q70 50 105 84 Z" fill="#cbd5e1" stroke="#0f172a" stroke-width="1.5"/>
+                <text x="70" y="34" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="bold" fill="#0f172a">เทศบาลตำบลห้วยสัก</text>
+                <text x="70" y="114" text-anchor="middle" font-family="sans-serif" font-size="10" font-weight="bold" fill="#0f172a">จังหวัดเชียงราย</text>
+            </svg>
+        `.trim());
+
         const CHANGELOG_LIST = [
-            { version: 'v2.1.10', date: '16 ธ.ค. 2569', notes: 'อัปเดตป้ายเลขเวอร์ชั่นในหน้าเว็บเป็น v2.1.10 กู้คืนการ์ดอัปโหลดตราครุฑและตราเทศบาลในหน้าตั้งค่า และลบฟังก์ชันส่งออกชุดเก่าที่ซ้ำซ้อนออกเพื่อให้ชื่อไฟล์ส่งออกแนบเลขเวอร์ชั่นล่าสุดได้ถูกต้อง' },
+            { version: 'v2.1.11', date: '16 ธ.ค. 2569', notes: 'แก้ไข SyntaxError ที่ทำให้สคริปต์หยุดทำงานและกดปุ่ม/เปลี่ยนโทนสีไม่ได้ กู้คืนฟังก์ชันระบบทะเบียนคุม อ.๑, อ.๕, ด.๒ ระบบดึงข้อมูล อ.๑ ไป อ.๕ ระบบถังขยะสำรอง-กู้คืนข้อมูล และระบบเปลี่ยนโทนสีมาตรฐานราชการให้ทำงานสมบูรณ์ 100%' },
+            { version: 'v2.1.10', date: '16 ธ.ค. 2569', notes: 'อัปเดตป้ายเลขเวอร์ชั่นในหน้าเว็บ กู้คืนการ์ดอัปโหลดตราครุฑและตราเทศบาลในหน้าตั้งค่า และลบฟังก์ชันส่งออกชุดเก่าที่ซ้ำซ้อนออกเพื่อให้ชื่อไฟล์ส่งออกแนบเลขเวอร์ชั่นล่าสุดได้ถูกต้อง' },
             { version: 'v2.1.9', date: '16 ธ.ค. 2569', notes: 'ปรับชื่อไฟล์ที่ส่งออกทั้งหมด (Word .doc, Excel .csv และไฟล์สำรอง .json) ให้แนบเลขเวอร์ชั่นล่าสุดต่อท้ายชื่อไฟล์โดยอัตโนมัติ' },
             { version: 'v2.1.8', date: '16 ธ.ค. 2569', notes: 'นำคำว่า "แดชบอร์ด" ออกจากเมนูด้านข้างและหัวข้อหน้าเว็บ เหลือเป็น "ทะเบียนคุม อ.๑ (ก่อสร้าง)" และ "ทะเบียนคุมใบอนุญาต" ให้กระชับเป็นทางการ' },
             { version: 'v2.1.7', date: '16 ธ.ค. 2569', notes: 'ปรับชื่อผู้ขออนุญาตในแบบ อ.๑ หน้า ๑ ให้แสดงเป็นตัวหนา (Bold) และจัดโครงสร้างบล็อกลงนามกับเส้นประในหน้า ๓ (การต่ออายุใบอนุญาต) ทั้ง 4 ช่องด้วยตารางไร้เส้นขอบให้ตรงแนวสมดุลและสวยงามตามระเบียบงานสารบรรณ' },
             { version: 'v2.1.6', date: '16 ธ.ค. 2569', notes: 'เพิ่มระบบเติมที่อยู่อัตโนมัติเมื่อพิมพ์ "ห้วยสัก" (และตำบลใน อ.เมืองเชียงราย) เติมอำเภอ จังหวัด และรหัสไปรษณีย์ให้อัตโนมัติ, เพิ่มรายการแนะนำอัตโนมัติในช่องชนิดอาคารและลักษณะการใช้อาคาร (แบบ อ.๑ และ อ.๕), พร้อมระบบปรับโทนสีมาตรฐานราชการ 5 โทนสี' },
-// ... existing code ... -->
+            { version: 'v2.1.5', date: '16 ธ.ค. 2569', notes: 'เพิ่มระบบไฮไลต์กรอบสีแดงและป้ายแจ้งเตือนช่องที่ยังไม่ได้กรอก พร้อมจัดเรียงรายการล่าสุดไว้ลำดับแรกเสมอ' },
+            { version: 'v2.1.4', date: '16 ธ.ค. 2569', notes: 'เพิ่มระบบถังขยะสำรองข้อมูลอัตโนมัติเมื่อลบ พร้อมปุ่มกู้คืนทันที (Undo) และส่งออกไฟล์สำรอง .json' },
+            { version: 'v2.1.1', date: '16 ธ.ค. 2569', notes: 'เพิ่มระบบแบบ อ.๕ (ใบรับรองการใช้อาคารประเภทควบคุมการใช้) พร้อมดึงข้อมูลจากแบบ อ.๑ อัตโนมัติ' },
+            { version: 'v2.0.12', date: '16 ธ.ค. 2569', notes: 'เพิ่มลายน้ำตราเทศบาลจางๆ กึ่งกลางกระดาษ A4 ทุกหน้า พร้อมปุ่มเปิด/ปิดลายน้ำ และปรับแนวบล็อกลงนามผู้อนุญาต' }
+        ];
+
+        const THAI_MONTHS = [
+            'มกราคม', 'กุมภาพันธ์', 'มีนาคม', 'เมษายน', 'พฤษภาคม', 'มิถุนายน',
+            'กรกฎาคม', 'สิงหาคม', 'กันยายน', 'ตุลาคม', 'พฤศจิกายน', 'ธันวาคม'
+        ];
+
+        const SEED_SIGNATORIES = [
+            { id: 'sig-1', name: 'นายพิเศษ อาษา', pos1: 'นายกเทศมนตรีตำบลห้วยสัก', pos2: '' },
+            { id: 'sig-2', name: 'ปลัดเทศบาลตำบลห้วยสัก', pos1: 'ปฏิบัติราชการแทน', pos2: 'นายกเทศมนตรีตำบลห้วยสัก' }
+        ];
+
+        const SEED_O1 = [
+            {
+                id: 'o1-seed-1',
+                no: '172',
+                year: '2569',
+                action: 'ก่อสร้าง',
+                status: 'อนุมัติแล้ว',
+                owner: 'นายสมศักดิ์ พัฒนาการ',
+                ownerHouse: '88',
+                ownerSoi: '-',
+                ownerRoad: '-',
+                ownerMoo: '12',
+                ownerTambon: 'ห้วยสัก',
+                ownerAmphoe: 'เมืองเชียงราย',
+                ownerProvince: 'เชียงราย',
+                ownerZip: '57000',
+                siteHouse: '-',
+                siteSoi: '-',
+                siteRoad: '-',
+                siteMoo: '12',
+                siteTambon: 'ห้วยสัก',
+                siteAmphoe: 'เมืองเชียงราย',
+                siteProvince: 'เชียงราย',
+                siteZip: '57000',
+                deedType: 'โฉนดที่ดิน',
+                deedOther: '',
+                deedNo: '24891',
+                landOwner: 'นายสมศักดิ์ พัฒนาการ',
+                b1: { type: 'ค.ส.ล. 2 ชั้น', count: '1', use: 'บ้านพักอาศัย', area: '165', park: '2', parkArea: '30' },
+                b2: { type: '-', count: '-', use: '-', area: '-', park: '-', parkArea: '-' },
+                b3: { type: '-', count: '-', use: '-', area: '-', park: '-', parkArea: '-' },
+                supervisor: '-',
+                designer: '-',
+                cond2: '',
+                issueDate: '2026-12-16',
+                expiryDate: '2027-12-16',
+                signatoryId: 'sig-1',
+                updatedAt: 1765843200000
+            }
+        ];
+
+        const SEED_O5 = [
+            {
+                id: 'o5-seed-1',
+                no: '001',
+                year: '2569',
+                holderRole: 'เจ้าของอาคาร',
+                status: 'อนุมัติแล้ว',
+                holder: 'นายสมศักดิ์ พัฒนาการ',
+                holderHouse: '88',
+                holderSoi: '-',
+                holderRoad: '-',
+                holderMoo: '12',
+                holderTambon: 'ห้วยสัก',
+                holderAmphoe: 'เมืองเชียงราย',
+                holderProvince: 'เชียงราย',
+                holderZip: '57000',
+                action: 'ก่อสร้างอาคาร',
+                refPermit: '172/2569',
+                refNotice: '-',
+                refDate: '2026-12-16',
+                b1: { type: 'ค.ส.ล. 2 ชั้น', count: '1 หลัง', use: 'อาคารพาณิชย์และสำนักงาน', area: '320 ตารางเมตร', park: '4' },
+                b2: { type: '-', count: '-', use: '-', area: '-', park: '-' },
+                b3: { type: '-', count: '-', use: '-', area: '-', park: '-' },
+                siteHouse: '-',
+                siteSoi: '-',
+                siteRoad: '-',
+                siteMoo: '12',
+                siteTambon: 'ห้วยสัก',
+                siteAmphoe: 'เมืองเชียงราย',
+                siteProvince: 'เชียงราย',
+                siteZip: '57000',
+                buildingOwner: 'นายสมศักดิ์ พัฒนาการ',
+                buildingOccupant: '-',
+                deedType: 'โฉนดที่ดิน',
+                deedOther: '',
+                deedNo: '24891',
+                landOwner: 'นายสมศักดิ์ พัฒนาการ',
+                cond2: '',
+                issueDate: '2026-12-16',
+                signatoryId: 'sig-1',
+                updatedAt: 1765843200000
+            }
+        ];
+
+        const SEED_D2 = [
+            {
+                id: 'd2-seed-1',
+                type: 'ขุดดิน',
+                no: '001',
+                year: '2569',
+                depth: '3.00',
+                applicant: 'นายสมชาย ใจดี',
+                landOwner: 'นายสมชาย ใจดี',
+                designer: 'นายบวร มณีรัตน์',
+                area: '3200',
+                deedNo: '112795',
+                otherDeed: '-',
+                moo: '5',
+                days: '180',
+                startDate: '2026-12-16',
+                endDate: '2027-06-14',
+                issueDate: '2026-12-16',
+                result: 'valid',
+                fixNote: '',
+                signatoryId: 'sig-1',
+                updatedAt: 1765843200000
+            },
+            {
+                id: 'd2-seed-2',
+                type: 'ถมดิน',
+                no: '002',
+                year: '2569',
+                depth: '2.50',
+                applicant: 'นางสาววิภาดา แสงทอง',
+                landOwner: 'นางสาววิภาดา แสงทอง',
+                designer: '-',
+                area: '4800',
+                deedNo: '98412',
+                otherDeed: '-',
+                moo: '11',
+                days: '365',
+                startDate: '2026-12-16',
+                endDate: '2027-12-16',
+                issueDate: '2026-12-16',
+                result: 'valid',
+                fixNote: '',
+                signatoryId: 'sig-1',
+                updatedAt: 1765843200001
+            }
+        ];
+
+        /* =====================================================================
+           2. APPLICATION STATE & HELPERS
+        ===================================================================== */
+        let o1List = [];
+        let o5List = [];
+        let d2List = [];
+        let signatories = [];
+        let trashList = [];
+        let logos = { garuda: DEFAULT_GARUDA_SVG, seal: DEFAULT_SEAL_SVG };
+        let activeRegistryTab = 'o1';
+        let currentPrintCtx = { kind: null, id: null };
+        let toastTimer = null;
+
+        function escapeHtml(str) {
+            return String(str ?? '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function toThaiNum(val) {
+            const map = ['๐', '๑', '๒', '๓', '๔', '๕', '๖', '๗', '๘', '๙'];
+            return String(val ?? '').replace(/[0-9]/g, d => map[Number(d)]);
+        }
+
+        function fmtNum(val, useThai = true) {
+            const s = (val === null || val === undefined || String(val).trim() === '') ? '-' : String(val);
+            return useThai ? toThaiNum(s) : s;
+        }
+
+        function todayISO() {
+            const d = new Date();
+            const pad = n => String(n).padStart(2, '0');
+            return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+        }
+
+        function addYearsISO(isoStr, years) {
+            if (!isoStr) return '';
+            const parts = isoStr.split('-').map(Number);
+            if (parts.length !== 3 || parts.some(isNaN)) return '';
+            const d = new Date(parts[0] + years, parts[1] - 1, parts[2]);
+            const pad = n => String(n).padStart(2, '0');
+            return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+        }
+
+        function currentThaiYear() {
+            return String(new Date().getFullYear() + 543);
+        }
+
+        function formatThaiDateParts(isoStr) {
+            if (!isoStr) return { day: '-', month: '-', year: '-', full: '-' };
+            const parts = String(isoStr).split('-').map(Number);
+            if (parts.length !== 3 || parts.some(isNaN)) {
+                return { day: '-', month: '-', year: '-', full: String(isoStr) };
+            }
+            const day = String(parts[2]);
+            const month = THAI_MONTHS[parts[1] - 1] || '-';
+            const year = String(parts[0] + 543);
+            return { day, month, year, full: `${day} ${month} ${year}` };
+        }
+
+        function getSignatory(sigId) {
+            return signatories.find(s => s.id === sigId) || signatories[0] || SEED_SIGNATORIES[0];
+        }
+
+        function getWatermarkHtml(enabled) {
+            if (!enabled) return '';
+            return `<div class="a4-watermark"><img src="${logos.seal}" alt="ลายน้ำตราเทศบาล"></div>`;
+        }
+
+        function sortRecordsLatestFirst(list) {
+            return [...list].sort((a, b) => {
+                const ta = Number(a.updatedAt || 0);
+                const tb = Number(b.updatedAt || 0);
+                if (tb !== ta) return tb - ta;
+                const ya = parseInt(a.year, 10) || 0;
+                const yb = parseInt(b.year, 10) || 0;
+                if (yb !== ya) return yb - ya;
+                const na = parseInt(String(a.no || '').replace(/\D/g, ''), 10) || 0;
+                const nb = parseInt(String(b.no || '').replace(/\D/g, ''), 10) || 0;
+                return nb - na;
+            });
+        }
+
+        function showToast(message, isError = false, actionLabel = '', actionCallback = null) {
+            const toast = document.getElementById('toast');
+            const icon = document.getElementById('toast-icon');
+            const text = document.getElementById('toast-text');
+            const actionBtn = document.getElementById('toast-action-btn');
+            if (!toast) return;
+
+            text.textContent = message;
+            icon.className = isError
+                ? 'fa-solid fa-circle-exclamation text-rose-400'
+                : 'fa-solid fa-circle-check text-emeraldgov-400';
+
+            if (actionLabel && typeof actionCallback === 'function') {
+                actionBtn.textContent = actionLabel;
+                actionBtn.classList.remove('hidden');
+                actionBtn.onclick = () => {
+                    toast.classList.add('hidden');
+                    toast.classList.remove('flex');
+                    actionCallback();
+                };
+            } else {
+                actionBtn.classList.add('hidden');
+                actionBtn.onclick = null;
+            }
+
+            toast.classList.remove('hidden');
+            toast.classList.add('flex');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('hidden');
+                toast.classList.remove('flex');
+            }, actionLabel ? 6500 : 3400);
+        }
+
+        function closeModal(id) {
+            const m = document.getElementById(id);
+            if (!m) return;
+            m.classList.add('hidden');
+            m.classList.remove('flex');
+        }
+
+        function toggleSidebar(open) {
+            const sb = document.getElementById('sidebar');
+            const bd = document.getElementById('sidebar-backdrop');
+            if (!sb || !bd) return;
+            if (open) {
+                sb.classList.remove('-translate-x-full');
+                bd.classList.remove('hidden');
+            } else {
+                sb.classList.add('-translate-x-full');
+                bd.classList.add('hidden');
+            }
+        }
+
+        /* =====================================================================
+           3. STORAGE (LOCALSTORAGE WITH LEGACY KEY FALLBACK)
+        ===================================================================== */
+        function readJsonKey(primaryKey, fallbackHints = []) {
+            try {
+                const raw = localStorage.getItem(primaryKey);
+                if (raw) return JSON.parse(raw);
+                for (const hint of fallbackHints) {
+                    const altKey = Object.keys(localStorage).find(k => k.toLowerCase().includes(hint));
+                    if (altKey) {
+                        const altRaw = localStorage.getItem(altKey);
+                        if (altRaw) {
+                            const parsed = JSON.parse(altRaw);
+                            if (Array.isArray(parsed)) return parsed;
+                        }
+                    }
+                }
+            } catch (e) {}
+            return null;
+        }
+
+        function loadAllData() {
+            const loadedO1 = readJsonKey(STORAGE_KEYS.O1, ['huaisak_o1', 'permit_o1']);
+            const loadedO5 = readJsonKey(STORAGE_KEYS.O5, ['huaisak_o5', 'permit_o5']);
+            const loadedD2 = readJsonKey(STORAGE_KEYS.D2, ['huaisak_d2', 'permit_d2']);
+            const loadedSigs = readJsonKey(STORAGE_KEYS.SIGNATORIES, ['signator']);
+            const loadedTrash = readJsonKey(STORAGE_KEYS.TRASH, ['trash']);
+
+            o1List = Array.isArray(loadedO1) ? loadedO1 : JSON.parse(JSON.stringify(SEED_O1));
+            o5List = Array.isArray(loadedO5) ? loadedO5 : JSON.parse(JSON.stringify(SEED_O5));
+            d2List = Array.isArray(loadedD2) ? loadedD2 : JSON.parse(JSON.stringify(SEED_D2));
+            signatories = (Array.isArray(loadedSigs) && loadedSigs.length > 0)
+                ? loadedSigs
+                : JSON.parse(JSON.stringify(SEED_SIGNATORIES));
+            trashList = Array.isArray(loadedTrash) ? loadedTrash : [];
+
+            const savedGaruda = localStorage.getItem(STORAGE_KEYS.GARUDA);
+            const savedSeal = localStorage.getItem(STORAGE_KEYS.SEAL);
+            logos.garuda = savedGaruda || DEFAULT_GARUDA_SVG;
+            logos.seal = savedSeal || DEFAULT_SEAL_SVG;
+            updateTrashBadges();
+        }
+
+        function persistData() {
+            try {
+                localStorage.setItem(STORAGE_KEYS.O1, JSON.stringify(o1List));
+                localStorage.setItem(STORAGE_KEYS.O5, JSON.stringify(o5List));
+                localStorage.setItem(STORAGE_KEYS.D2, JSON.stringify(d2List));
+                localStorage.setItem(STORAGE_KEYS.SIGNATORIES, JSON.stringify(signatories));
+                localStorage.setItem(STORAGE_KEYS.TRASH, JSON.stringify(trashList));
+            } catch (e) {
+                showToast('พื้นที่จัดเก็บในเบราว์เซอร์เต็ม กรุณาสำรองไฟล์ JSON', true);
+            }
+            updateTrashBadges();
+        }
+
+        function populateSelects() {
+            const mooOptions = Array.from({ length: 30 }, (_, i) => {
+                const n = i + 1;
+                return `<option value="${n}">หมู่ที่ ${n}</option>`;
+            }).join('');
+            document.querySelectorAll('.js-moo-select').forEach(sel => {
+                const prev = sel.value;
+                sel.innerHTML = mooOptions;
+                if (prev) sel.value = prev;
+            });
+
+            const sigOptions = signatories.map(s =>
+                `<option value="${escapeHtml(s.id)}">${escapeHtml(s.name)} (${escapeHtml(s.pos1)})</option>`
+            ).join('');
+            document.querySelectorAll('.js-signatory-select').forEach(sel => {
+                const prev = sel.value;
+                sel.innerHTML = sigOptions;
+                if (prev && signatories.some(s => s.id === prev)) sel.value = prev;
+            });
+
+            populateO1ImportSelect();
+        }
+
+        function populateO1ImportSelect() {
+            const sel = document.getElementById('o5-import-o1-select');
+            if (!sel) return;
+            const sorted = sortRecordsLatestFirst(o1List);
+            if (sorted.length === 0) {
+                sel.innerHTML = '<option value="">-- ยังไม่มีข้อมูลใบอนุญาต อ.๑ --</option>';
+                return;
+            }
+            sel.innerHTML = '<option value="">-- เลือกใบอนุญาต อ.๑ ที่ต้องการดึงข้อมูล --</option>' +
+                sorted.map(p => `<option value="${escapeHtml(p.id)}">อ.๑ เลขที่ ${escapeHtml(p.no)}/${escapeHtml(p.year)} • ${escapeHtml(p.owner)} (หมู่ ${escapeHtml(p.siteMoo)})</option>`).join('');
+        }
+
+        /* =====================================================================
+           4. NAVIGATION & TABS
+        ===================================================================== */
+        function setActiveNavButton(navId) {
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('bg-emeraldgov-600', 'text-white');
+                btn.classList.add('text-slate-300', 'hover:bg-slate-800', 'hover:text-white');
+            });
+            const activeBtn = document.getElementById(navId);
+            if (activeBtn) {
+                activeBtn.classList.remove('text-slate-300', 'hover:bg-slate-800', 'hover:text-white');
+                activeBtn.classList.add('bg-emeraldgov-600', 'text-white');
+            }
+        }
+
+        function switchTab(viewName) {
+            const views = ['view-dashboard', 'view-form-o1', 'view-form-o5', 'view-form-d2', 'view-settings'];
+            views.forEach(vid => {
+                const el = document.getElementById(vid);
+                if (el) el.classList.add('hidden');
+            });
+
+            const target = document.getElementById('view-' + viewName);
+            if (target) target.classList.remove('hidden');
+
+            const titleEl = document.getElementById('page-title');
+            const titleMap = {
+                'dashboard': 'ทะเบียนคุมใบอนุญาต',
+                'form-o1': 'ออกใบอนุญาตก่อสร้างอาคาร (แบบ อ.๑)',
+                'form-o5': 'ออกใบรับรองการใช้อาคาร (แบบ อ.๕)',
+                'form-d2': 'ออกใบรับแจ้งการขุดดินหรือถมดิน (แบบ ด.๒)',
+                'settings': 'ตั้งค่าตราประทับ โทนสี และผู้ลงนาม'
+            };
+            if (titleEl && titleMap[viewName]) {
+                titleEl.textContent = titleMap[viewName];
+            }
+
+            if (viewName === 'settings') {
+                setActiveNavButton('nav-settings');
+                renderSettingsUI();
+            } else if (viewName === 'form-o1') {
+                setActiveNavButton('nav-form-o1');
+            } else if (viewName === 'form-o5') {
+                setActiveNavButton('nav-form-o5');
+                populateO1ImportSelect();
+            } else if (viewName === 'form-d2') {
+                setActiveNavButton('nav-form-d2');
+            } else {
+                setActiveNavButton('nav-reg-' + activeRegistryTab);
+            }
+
+            toggleSidebar(false);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function openRegistryFromSidebar(kind) {
+            activeRegistryTab = kind;
+            switchTab('dashboard');
+            switchRegistryTab(kind);
+        }
+
+        function switchRegistryTab(kind) {
+            activeRegistryTab = kind;
+            const panels = {
+                o1: document.getElementById('panel-registry-o1'),
+                o5: document.getElementById('panel-registry-o5'),
+                d2: document.getElementById('panel-registry-d2')
+            };
+            Object.entries(panels).forEach(([k, el]) => {
+                if (!el) return;
+                if (k === kind) el.classList.remove('hidden');
+                else el.classList.add('hidden');
+            });
+
+            const tabConfigs = {
+                o1: {
+                    btn: document.getElementById('tab-btn-o1'),
+                    badge: document.getElementById('tab-count-o1'),
+                    activeBtn: 'bg-blue-700 text-white shadow-sm',
+                    inactiveBtn: 'bg-white text-slate-700 border border-slate-300 hover:bg-blue-50 hover:border-blue-300',
+                    activeBadge: 'bg-white/20 text-white',
+                    inactiveBadge: 'bg-blue-100 text-blue-800'
+                },
+                o5: {
+                    btn: document.getElementById('tab-btn-o5'),
+                    badge: document.getElementById('tab-count-o5'),
+                    activeBtn: 'bg-indigo-700 text-white shadow-sm',
+                    inactiveBtn: 'bg-white text-slate-700 border border-slate-300 hover:bg-indigo-50 hover:border-indigo-300',
+                    activeBadge: 'bg-white/20 text-white',
+                    inactiveBadge: 'bg-indigo-100 text-indigo-800'
+                },
+                d2: {
+                    btn: document.getElementById('tab-btn-d2'),
+                    badge: document.getElementById('tab-count-d2'),
+                    activeBtn: 'bg-amber-600 text-white shadow-sm',
+                    inactiveBtn: 'bg-white text-slate-700 border border-slate-300 hover:bg-amber-50 hover:border-amber-300',
+                    activeBadge: 'bg-white/20 text-white',
+                    inactiveBadge: 'bg-amber-100 text-amber-800'
+                }
+            };
+
+            Object.entries(tabConfigs).forEach(([k, cfg]) => {
+                if (!cfg.btn) return;
+                const isActive = k === kind;
+                cfg.btn.className = `px-4 py-3 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center gap-2 transition-all ${isActive ? cfg.activeBtn : cfg.inactiveBtn}`;
+                if (cfg.badge) {
+                    cfg.badge.className = `px-2 py-0.5 rounded-full text-xs ${isActive ? cfg.activeBadge : cfg.inactiveBadge}`;
+                }
+            });
+
+            setActiveNavButton('nav-reg-' + kind);
+        }
+
+        /* =====================================================================
+           5. DASHBOARD STATS & REGISTRY TABLES
+        ===================================================================== */
+        function renderDashboardStats() {
+            const setTxt = (id, val) => {
+                const el = document.getElementById(id);
+                if (el) el.textContent = val;
+            };
+
+            const digCount = d2List.filter(x => x.type === 'ขุดดิน').length;
+            const fillCount = d2List.filter(x => x.type === 'ถมดิน').length;
+            const approvedCount =
+                o1List.filter(x => x.status === 'อนุมัติแล้ว').length +
+                o5List.filter(x => x.status === 'อนุมัติแล้ว').length +
+                d2List.filter(x => x.result === 'valid').length;
+            const totalCount = o1List.length + o5List.length + d2List.length;
+            const pendingCount = Math.max(0, totalCount - approvedCount);
+
+            setTxt('stat-o1', o1List.length);
+            setTxt('stat-o5', o5List.length);
+            setTxt('stat-d2-total', d2List.length);
+            setTxt('stat-d2-sub', `ขุดดิน ${digCount} รายการ • ถมดิน ${fillCount} รายการ`);
+            setTxt('stat-approved', approvedCount);
+            setTxt('stat-pending-sub', `รอดำเนินการ ${pendingCount} รายการ`);
+
+            setTxt('tab-count-o1', o1List.length);
+            setTxt('tab-count-o5', o5List.length);
+            setTxt('tab-count-d2', d2List.length);
+            updateTrashBadges();
+        }
+
+        function renderO1Table() {
+            const tbody = document.getElementById('tbody-o1');
+            if (!tbody) return;
+            const q = (document.getElementById('search-o1')?.value || '').trim().toLowerCase();
+            const st = document.getElementById('status-o1')?.value || 'ALL';
+
+            const filtered = sortRecordsLatestFirst(o1List).filter(p => {
+                if (st !== 'ALL' && p.status !== st) return false;
+                if (!q) return true;
+                const hay = `${p.no}/${p.year} ${p.owner} ${p.landOwner} ${p.deedNo} ${p.siteMoo} ${p.b1?.type || ''} ${p.b1?.use || ''}`.toLowerCase();
+                return hay.includes(q);
+            });
+
+            if (filtered.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="6" class="py-10 text-center text-slate-400 text-sm">ไม่พบรายการใบอนุญาต อ.๑</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = filtered.map(p => {
+                const isOk = p.status === 'อนุมัติแล้ว';
+                const badgeCls = isOk ? 'bg-emeraldgov-100 text-emeraldgov-800' : 'bg-amber-100 text-amber-800';
+                const issueStr = formatThaiDateParts(p.issueDate).full;
+                const expStr = formatThaiDateParts(p.expiryDate).full;
+                return `
+                    <tr class="hover:bg-slate-50/80 transition-colors">
+                        <td class="py-3.5 px-4 align-top whitespace-nowrap">
+                            <span class="inline-block px-2 py-0.5 rounded bg-blue-100 text-blue-800 text-[11px] font-bold mb-1">แบบ อ.๑ • ${escapeHtml(p.action || 'ก่อสร้าง')}</span>
+                            <div class="font-extrabold text-slate-900">เลขที่ ${escapeHtml(p.no)}/${escapeHtml(p.year)}</div>
+                        </td>
+                        <td class="py-3.5 px-4 align-top">
+                            <div class="font-bold text-slate-900">${escapeHtml(p.owner)}</div>
+                            <div class="text-xs text-slate-500">ที่ดินของ ${escapeHtml(p.landOwner || p.owner)}</div>
+                        </td>
+                        <td class="py-3.5 px-4 align-top">
+                            <div class="font-semibold text-slate-800">${escapeHtml(p.b1?.type || '-')} (${escapeHtml(p.b1?.use || '-')})</div>
+                            <div class="text-xs text-slate-500">พื้นที่ ${escapeHtml(p.b1?.area || '-')} ตร.ม. • หมู่ที่ ${escapeHtml(p.siteMoo)} ต.${escapeHtml(p.siteTambon || 'ห้วยสัก')} • ${escapeHtml(p.deedType)} ${escapeHtml(p.deedNo)}</div>
+                        </td>
+                        <td class="py-3.5 px-4 align-top whitespace-nowrap text-xs text-slate-600">
+                            <div>ออก: <span class="font-semibold text-slate-800">${escapeHtml(issueStr)}</span></div>
+                            <div>สิ้นอายุ: ${escapeHtml(expStr)}</div>
+                        </td>
+                        <td class="py-3.5 px-4 align-top text-center">
+                            <span class="inline-block px-2.5 py-1 rounded-full text-xs font-bold ${badgeCls}">${escapeHtml(p.status)}</span>
+                        </td>
+                        <td class="py-3.5 px-4 align-top text-right whitespace-nowrap">
+                            <div class="inline-flex items-center gap-1.5">
+                                <button onclick="openPrintModal('O1', '${p.id}')" class="px-2.5 py-1.5 rounded-lg bg-emeraldgov-600 hover:bg-emeraldgov-700 text-white text-xs font-bold transition-colors" title="พิมพ์เอกสาร A4">
+                                    <i class="fa-solid fa-print mr-1"></i>พิมพ์ A4
+                                </button>
+                                <button onclick="openO5FromO1('${p.id}')" class="px-2.5 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition-colors" title="ดึงข้อมูลไปออกใบรับรอง อ.๕">
+                                    <i class="fa-solid fa-certificate mr-1"></i>ออก อ.๕
+                                </button>
+                                <button onclick="editO1('${p.id}')" class="p-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs" title="แก้ไข">
+                                    <i class="fa-solid fa-pen"></i>
+                                </button>
+                                <button onclick="askDelete('O1', '${p.id}')" class="p-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs" title="ลบและสำรองข้อมูล">
+                                    <i class="fa-solid fa-trash"></i>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>`;
+            }).join('');
+        }
+
+        function renderO5Table() {
+            const tbody = document.getElementById('tbody-o5');
+            if (!tbody) return;
+            const q = (document.getElementById('search-o5')?.value || '').trim().toLowerCase();
+            const st = document.getElementById('status-o5')?.value || 'ALL';
+
+            const filtered = sortRecordsLatestFirst(o5List).filter(p => {
+                if (st !== 'ALL' && p.status !== st) return false;
+                if (!q) return true;
+                const hay = `${p.no}/${p.year} ${p.holder} ${p.landOwner} ${p.refPermit} ${p.deedNo} ${p.siteMoo} ${p.b1?.type || ''}`.toLowerCase();
+                return hay.includes(q);
+            });
+
+            if (filtered.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="6" class="py-10 text-center text-slate-400 text-sm">ไม่พบรายการใบรับรอง อ.๕</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = filtered.map(p => {
+                const isOk = p.status === 'อนุมัติแล้ว';
+                const badgeCls = isOk ? 'bg-emeraldgov-100 text-emeraldgov-800' : 'bg-amber-100 text-amber-800';
+                const issueStr = formatThaiDateParts(p.issueDate).full;
+                return `
+                    <tr class="hover:bg-slate-50/80 transition-colors">
+                        <td class="py-3.5 px-4 align-top whitespace-nowrap">
+                            <span class="inline-block px-2 py-0.5 rounded bg-indigo-100 text-indigo-800 text-[11px] font-bold mb-1">แบบ อ.๕</span>
+                            <div class="font-extrabold text-slate-900">เลขที่ ${escapeHtml(p.no)}/${escapeHtml(p.year)}</div>
+                        </td>
+                        <td class="py-3.5 px-4 align-top">
+                            <div class="font-bold text-slate-900">${escapeHtml(p.holder)}</div>
+                            <div class="text-xs text-slate-500">${escapeHtml(p.holderRole)} • ที่ดินของ ${escapeHtml(p.landOwner || p.holder)}</div>
+                        </td>
+                        <td class="py-3.5 px-4 align-top">
+                            <div class="font-semibold text-slate-800">${escapeHtml(p.action)} ${escapeHtml(p.b1?.type || '')} (${escapeHtml(p.b1?.use || '-')})</div>
+                            <div class="text-xs text-slate-500">อ้างอิง อ.๑ เลขที่ ${escapeHtml(p.refPermit || '-')} • หมู่ที่ ${escapeHtml(p.siteMoo)} ต.${escapeHtml(p.siteTambon || 'ห้วยสัก')} • ${escapeHtml(p.deedType)} ${escapeHtml(p.deedNo)}</div>
+                        </td>
+                        <td class="py-3.5 px-4 align-top whitespace-nowrap text-xs font-semibold text-slate-800">
+                            ${escapeHtml(issueStr)}
+                        </td>
+                        <td class="py-3.5 px-4 align-top text-center">
+                            <span class="inline-block px-2.5 py-1 rounded-full text-xs font-bold ${badgeCls}">${escapeHtml(p.status)}</span>
+                        </td>
+                        <td class="py-3.5 px-4 align-top text-right whitespace-nowrap">
+                            <div class="inline-flex items-center gap-1.5">
+                                <button onclick="openPrintModal('O5', '${p.id}')" class="px-2.5 py-1.5 rounded-lg bg-emeraldgov-600 hover:bg-emeraldgov-700 text-white text-xs font-bold transition-colors" title="พิมพ์เอกสาร A4">
+                                    <i class="fa-solid fa-print mr-1"></i>พิมพ์ A4
+                                </button>
+                                <button onclick="editO5('${p.id}')" class="p-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs" title="แก้ไข">
+                                    <i class="fa-solid fa-pen"></i>
+                                </button>
+                                <button onclick="askDelete('O5', '${p.id}')" class="p-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs" title="ลบและสำรองข้อมูล">
+                                    <i class="fa-solid fa-trash"></i>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>`;
+            }).join('');
+        }
+
+        function renderD2Table() {
+            const tbody = document.getElementById('tbody-d2');
+            if (!tbody) return;
+            const q = (document.getElementById('search-d2')?.value || '').trim().toLowerCase();
+            const wt = document.getElementById('worktype-d2')?.value || 'ALL';
+            const st = document.getElementById('status-d2')?.value || 'ALL';
+
+            const filtered = sortRecordsLatestFirst(d2List).filter(p => {
+                if (wt !== 'ALL' && p.type !== wt) return false;
+                const statusText = p.result === 'valid' ? 'อนุมัติแล้ว' : 'รอดำเนินการ';
+                if (st !== 'ALL' && statusText !== st) return false;
+                if (!q) return true;
+                const hay = `${p.no}/${p.year} ${p.type} ${p.applicant} ${p.landOwner} ${p.deedNo} ${p.moo}`.toLowerCase();
+                return hay.includes(q);
+            });
+
+            if (filtered.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="6" class="py-10 text-center text-slate-400 text-sm">ไม่พบรายการใบรับแจ้ง ด.๒</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = filtered.map(p => {
+                const isOk = p.result === 'valid';
+                const statusText = isOk ? 'อนุมัติแล้ว' : 'รอดำเนินการ';
+                const badgeCls = isOk ? 'bg-emeraldgov-100 text-emeraldgov-800' : 'bg-amber-100 text-amber-800';
+                const typeBadge = p.type === 'ขุดดิน' ? 'bg-orange-100 text-orange-800' : 'bg-amber-100 text-amber-800';
+                const depthWord = p.type === 'ขุดดิน' ? 'ลึก' : 'สูง';
+                return `
+                    <tr class="hover:bg-slate-50/80 transition-colors">
+                        <td class="py-3.5 px-4 align-top whitespace-nowrap">
+                            <span class="inline-block px-2 py-0.5 rounded text-[11px] font-bold mb-1 ${typeBadge}">แบบ ด.๒ • ${escapeHtml(p.type)}</span>
+                            <div class="font-extrabold text-slate-900">เลขที่ ${escapeHtml(p.no)}/${escapeHtml(p.year)}</div>
+                        </td>
+                        <td class="py-3.5 px-4 align-top">
+                            <div class="font-bold text-slate-900">${escapeHtml(p.applicant)}</div>
+                            <div class="text-xs text-slate-500">เจ้าของที่ดิน: ${escapeHtml(p.landOwner)}</div>
+                        </td>
+                        <td class="py-3.5 px-4 align-top">
+                            <div class="font-semibold text-slate-800">${depthWord} ${escapeHtml(p.depth)} ม. • พื้นที่ ${escapeHtml(Number(p.area || 0).toLocaleString())} ตร.ม.</div>
+                            <div class="text-xs text-slate-500">หมู่ที่ ${escapeHtml(p.moo)} ต.ห้วยสัก • โฉนดเลขที่ ${escapeHtml(p.deedNo)}</div>
+                        </td>
+                        <td class="py-3.5 px-4 align-top whitespace-nowrap text-xs text-slate-600">
+                            <div>เริ่ม: <span class="font-semibold text-slate-800">${escapeHtml(formatThaiDateParts(p.startDate).full)}</span></div>
+                            <div>ถึง: ${escapeHtml(formatThaiDateParts(p.endDate).full)}</div>
+                        </td>
+                        <td class="py-3.5 px-4 align-top text-center">
+                            <span class="inline-block px-2.5 py-1 rounded-full text-xs font-bold ${badgeCls}">${statusText}</span>
+                        </td>
+                        <td class="py-3.5 px-4 align-top text-right whitespace-nowrap">
+                            <div class="inline-flex items-center gap-1.5">
+                                <button onclick="openPrintModal('D2', '${p.id}')" class="px-2.5 py-1.5 rounded-lg bg-emeraldgov-600 hover:bg-emeraldgov-700 text-white text-xs font-bold transition-colors" title="พิมพ์เอกสาร A4">
+                                    <i class="fa-solid fa-print mr-1"></i>พิมพ์ A4
+                                </button>
+                                <button onclick="editD2('${p.id}')" class="p-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs" title="แก้ไข">
+                                    <i class="fa-solid fa-pen"></i>
+                                </button>
+                                <button onclick="askDelete('D2', '${p.id}')" class="p-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs" title="ลบและสำรองข้อมูล">
+                                    <i class="fa-solid fa-trash"></i>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>`;
+            }).join('');
+        }
+
+        /* =====================================================================
+           6. FORM VALIDATION, CRUD (O.1, O.5, D.2) & TRASH BACKUP
+        ===================================================================== */
+        function clearFormHighlights(formEl) {
+            if (!formEl) return;
+            formEl.querySelectorAll('.field-invalid').forEach(el => el.classList.remove('field-invalid'));
+            formEl.querySelectorAll('.field-error-badge').forEach(el => el.remove());
+        }
+
+        function validateFormWithHighlight(formEl) {
+            clearFormHighlights(formEl);
+            const requiredFields = Array.from(formEl.querySelectorAll('[required]'));
+            const missingLabels = [];
+            let firstInvalid = null;
+
+            requiredFields.forEach(field => {
+                if (String(field.value || '').trim() === '') {
+                    field.classList.add('field-invalid');
+                    const badge = document.createElement('span');
+                    badge.className = 'field-error-badge';
+                    badge.innerHTML = '<i class="fa-solid fa-triangle-exclamation mr-1"></i>กรุณากรอกข้อมูลช่องนี้';
+                    field.insertAdjacentElement('afterend', badge);
+
+                    const labelEl = field.closest('div')?.querySelector('label');
+                    const lblText = labelEl ? labelEl.textContent.replace(/\*/g, '').trim() : field.id;
+                    missingLabels.push(lblText);
+                    if (!firstInvalid) firstInvalid = field;
+                }
+            });
+
+            if (firstInvalid) {
+                firstInvalid.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                setTimeout(() => firstInvalid.focus(), 250);
+                const summary = missingLabels.slice(0, 3).join(', ') + (missingLabels.length > 3 ? ` และอีก ${missingLabels.length - 3} ช่อง` : '');
+                showToast(`กรุณากรอกข้อมูลให้ครบ: ${summary}`, true);
+                return false;
+            }
+            return true;
+        }
+
+        function nextDocNo(list, yearStr) {
+            const sameYear = list.filter(x => String(x.year) === String(yearStr));
+            let maxNo = 0;
+            sameYear.forEach(x => {
+                const n = parseInt(String(x.no || '').replace(/\D/g, ''), 10);
+                if (!isNaN(n) && n > maxNo) maxNo = n;
+            });
+            return String(maxNo + 1).padStart(3, '0');
+        }
+
+        /* --- O.1 CRUD --- */
+        function autoCalcO1Expiry() {
+            const issue = document.getElementById('o1-issue-date')?.value;
+            const expEl = document.getElementById('o1-expiry-date');
+            if (issue && expEl) expEl.value = addYearsISO(issue, 1);
+        }
+
+        function startNewO1() {
+            const form = document.getElementById('form-o1');
+            form.reset();
+            clearFormHighlights(form);
+            document.getElementById('o1-id').value = '';
+            document.getElementById('o1-form-heading').textContent = 'แบบฟอร์มออกใบอนุญาตก่อสร้างอาคาร (แบบ อ.๑)';
+            const yr = currentThaiYear();
+            document.getElementById('o1-year').value = yr;
+            document.getElementById('o1-no').value = nextDocNo(o1List, yr);
+            document.getElementById('o1-site-tambon').value = 'ห้วยสัก';
+            document.getElementById('o1-site-amphoe').value = 'เมืองเชียงราย';
+            document.getElementById('o1-site-province').value = 'เชียงราย';
+            document.getElementById('o1-site-zip').value = '57000';
+            document.getElementById('o1-issue-date').value = todayISO();
+            autoCalcO1Expiry();
+            populateSelects();
+            switchTab('form-o1');
+        }
+
+        function editO1(id) {
+            const p = o1List.find(x => x.id === id);
+            if (!p) return;
+            const form = document.getElementById('form-o1');
+            clearFormHighlights(form);
+            populateSelects();
+
+            const setVal = (eid, v) => { const el = document.getElementById(eid); if (el) el.value = v ?? ''; };
+            document.getElementById('o1-form-heading').textContent = `แก้ไขใบอนุญาต อ.๑ เลขที่ ${p.no}/${p.year}`;
+            setVal('o1-id', p.id);
+            setVal('o1-no', p.no);
+            setVal('o1-year', p.year);
+            setVal('o1-action', p.action || 'ก่อสร้าง');
+            setVal('o1-status', p.status || 'อนุมัติแล้ว');
+            setVal('o1-owner', p.owner);
+            setVal('o1-owner-house', p.ownerHouse);
+            setVal('o1-owner-soi', p.ownerSoi);
+            setVal('o1-owner-road', p.ownerRoad);
+            setVal('o1-owner-moo', p.ownerMoo);
+            setVal('o1-owner-tambon', p.ownerTambon);
+            setVal('o1-owner-amphoe', p.ownerAmphoe);
+            setVal('o1-owner-province', p.ownerProvince);
+            setVal('o1-owner-zip', p.ownerZip);
+
+            setVal('o1-site-house', p.siteHouse);
+            setVal('o1-site-soi', p.siteSoi);
+            setVal('o1-site-road', p.siteRoad);
+            setVal('o1-site-moo', p.siteMoo || '1');
+            setVal('o1-site-tambon', p.siteTambon || 'ห้วยสัก');
+            setVal('o1-site-amphoe', p.siteAmphoe || 'เมืองเชียงราย');
+            setVal('o1-site-province', p.siteProvince || 'เชียงราย');
+            setVal('o1-site-zip', p.siteZip || '57000');
+            setVal('o1-deed-type', p.deedType || 'โฉนดที่ดิน');
+            setVal('o1-deed-other', p.deedOther || '');
+            setVal('o1-deed-no', p.deedNo);
+            setVal('o1-land-owner', p.landOwner);
+
+            ['1', '2', '3'].forEach(n => {
+                const b = p['b' + n] || {};
+                setVal(`o1-b${n}-type`, b.type ?? (n === '1' ? '' : '-'));
+                setVal(`o1-b${n}-count`, b.count ?? (n === '1' ? '1' : '-'));
+                setVal(`o1-b${n}-use`, b.use ?? (n === '1' ? '' : '-'));
+                setVal(`o1-b${n}-area`, b.area ?? (n === '1' ? '' : '-'));
+                setVal(`o1-b${n}-park`, b.park ?? '-');
+                setVal(`o1-b${n}-park-area`, b.parkArea ?? '-');
+            });
+
+            setVal('o1-supervisor', p.supervisor || '-');
+            setVal('o1-designer', p.designer || '-');
+            setVal('o1-cond2', p.cond2 || '');
+            setVal('o1-issue-date', p.issueDate);
+            setVal('o1-expiry-date', p.expiryDate);
+            setVal('o1-signatory', p.signatoryId || signatories[0]?.id);
+            switchTab('form-o1');
+        }
+
+        function saveO1(e) {
+            e.preventDefault();
+            const form = document.getElementById('form-o1');
+            if (!validateFormWithHighlight(form)) return;
+
+            const v = eid => (document.getElementById(eid)?.value || '').trim();
+            const existingId = v('o1-id');
+            const record = {
+                id: existingId || ('o1-' + Date.now()),
+                no: v('o1-no'),
+                year: v('o1-year'),
+                action: v('o1-action') || 'ก่อสร้าง',
+                status: v('o1-status') || 'อนุมัติแล้ว',
+                owner: v('o1-owner'),
+                ownerHouse: v('o1-owner-house') || '-',
+                ownerSoi: v('o1-owner-soi') || '-',
+                ownerRoad: v('o1-owner-road') || '-',
+                ownerMoo: v('o1-owner-moo') || '-',
+                ownerTambon: v('o1-owner-tambon') || '-',
+                ownerAmphoe: v('o1-owner-amphoe') || '-',
+                ownerProvince: v('o1-owner-province') || '-',
+                ownerZip: v('o1-owner-zip') || '-',
+                siteHouse: v('o1-site-house') || '-',
+                siteSoi: v('o1-site-soi') || '-',
+                siteRoad: v('o1-site-road') || '-',
+                siteMoo: v('o1-site-moo') || '1',
+                siteTambon: v('o1-site-tambon') || 'ห้วยสัก',
+                siteAmphoe: v('o1-site-amphoe') || 'เมืองเชียงราย',
+                siteProvince: v('o1-site-province') || 'เชียงราย',
+                siteZip: v('o1-site-zip') || '57000',
+                deedType: v('o1-deed-type') || 'โฉนดที่ดิน',
+                deedOther: v('o1-deed-other'),
+                deedNo: v('o1-deed-no'),
+                landOwner: v('o1-land-owner') || v('o1-owner'),
+                b1: { type: v('o1-b1-type'), count: v('o1-b1-count') || '1', use: v('o1-b1-use') || '-', area: v('o1-b1-area') || '-', park: v('o1-b1-park') || '-', parkArea: v('o1-b1-park-area') || '-' },
+                b2: { type: v('o1-b2-type') || '-', count: v('o1-b2-count') || '-', use: v('o1-b2-use') || '-', area: v('o1-b2-area') || '-', park: v('o1-b2-park') || '-', parkArea: v('o1-b2-park-area') || '-' },
+                b3: { type: v('o1-b3-type') || '-', count: v('o1-b3-count') || '-', use: v('o1-b3-use') || '-', area: v('o1-b3-area') || '-', park: v('o1-b3-park') || '-', parkArea: v('o1-b3-park-area') || '-' },
+                supervisor: v('o1-supervisor') || '-',
+                designer: v('o1-designer') || '-',
+                cond2: v('o1-cond2'),
+                issueDate: v('o1-issue-date'),
+                expiryDate: v('o1-expiry-date'),
+                signatoryId: v('o1-signatory') || signatories[0]?.id,
+                updatedAt: Date.now()
+            };
+
+            const idx = o1List.findIndex(x => x.id === record.id);
+            if (idx >= 0) o1List[idx] = record;
+            else o1List.unshift(record);
+
+            persistData();
+            populateSelects();
+            renderDashboardStats();
+            renderO1Table();
+            openRegistryFromSidebar('o1');
+            showToast(`บันทึกใบอนุญาต อ.๑ เลขที่ ${record.no}/${record.year} เรียบร้อยแล้ว`);
+        }
+
+        /* --- O.5 CRUD & IMPORT FROM O.1 --- */
+        function startNewO5() {
+            const form = document.getElementById('form-o5');
+            form.reset();
+            clearFormHighlights(form);
+            document.getElementById('o5-id').value = '';
+            document.getElementById('o5-form-heading').textContent = 'แบบฟอร์มใบรับรองการก่อสร้าง ดัดแปลง หรือเคลื่อนย้ายอาคาร (แบบ อ.๕)';
+            const yr = currentThaiYear();
+            document.getElementById('o5-year').value = yr;
+            document.getElementById('o5-no').value = nextDocNo(o5List, yr);
+            document.getElementById('o5-site-tambon').value = 'ห้วยสัก';
+            document.getElementById('o5-site-amphoe').value = 'เมืองเชียงราย';
+            document.getElementById('o5-site-province').value = 'เชียงราย';
+            document.getElementById('o5-site-zip').value = '57000';
+            document.getElementById('o5-issue-date').value = todayISO();
+            populateSelects();
+            switchTab('form-o5');
+        }
+
+        function applyO1DataToO5Form(o1) {
+            if (!o1) return;
+            const setVal = (eid, val) => { const el = document.getElementById(eid); if (el) el.value = val ?? ''; };
+            setVal('o5-holder', o1.owner);
+            setVal('o5-holder-house', o1.ownerHouse);
+            setVal('o5-holder-soi', o1.ownerSoi);
+            setVal('o5-holder-road', o1.ownerRoad);
+            setVal('o5-holder-moo', o1.ownerMoo);
+            setVal('o5-holder-tambon', o1.ownerTambon);
+            setVal('o5-holder-amphoe', o1.ownerAmphoe);
+            setVal('o5-holder-province', o1.ownerProvince);
+            setVal('o5-holder-zip', o1.ownerZip);
+
+            setVal('o5-action', `${o1.action || 'ก่อสร้าง'}อาคาร`);
+            setVal('o5-ref-permit', `${o1.no}/${o1.year}`);
+            setVal('o5-ref-date', o1.issueDate || '');
+
+            ['1', '2', '3'].forEach(n => {
+                const b = o1['b' + n] || {};
+                const hasVal = b.type && b.type !== '-';
+                setVal(`o5-b${n}-type`, b.type || '-');
+                setVal(`o5-b${n}-count`, hasVal && b.count && !String(b.count).includes('หลัง') ? `${b.count} หลัง` : (b.count || '-'));
+                setVal(`o5-b${n}-use`, b.use || '-');
+                setVal(`o5-b${n}-area`, hasVal && b.area && b.area !== '-' && !String(b.area).includes('ตารางเมตร') ? `${b.area} ตารางเมตร` : (b.area || '-'));
+                setVal(`o5-b${n}-park`, b.park || '-');
+            });
+
+            setVal('o5-site-house', o1.siteHouse || '-');
+            setVal('o5-site-soi', o1.siteSoi || '-');
+            setVal('o5-site-road', o1.siteRoad || '-');
+            setVal('o5-site-moo', o1.siteMoo || '1');
+            setVal('o5-site-tambon', o1.siteTambon || 'ห้วยสัก');
+            setVal('o5-site-amphoe', o1.siteAmphoe || 'เมืองเชียงราย');
+            setVal('o5-site-province', o1.siteProvince || 'เชียงราย');
+            setVal('o5-site-zip', o1.siteZip || '57000');
+            setVal('o5-building-owner', o1.owner);
+            setVal('o5-building-occupant', '-');
+
+            const deedMap = { 'น.ส.3': 'น.ส. 3', 'น.ส.3 ก.': 'น.ส. 3 ก.', 'ส.ค.1': 'ส.ค. 1' };
+            setVal('o5-deed-type', deedMap[o1.deedType] || o1.deedType || 'โฉนดที่ดิน');
+            setVal('o5-deed-other', o1.deedOther || '');
+            setVal('o5-deed-no', o1.deedNo || '');
+            setVal('o5-land-owner', o1.landOwner || o1.owner);
+            if (o1.signatoryId) setVal('o5-signatory', o1.signatoryId);
+            clearFormHighlights(document.getElementById('form-o5'));
+        }
+
+        function importO1ToO5() {
+            const selId = document.getElementById('o5-import-o1-select')?.value;
+            if (!selId) {
+                showToast('กรุณาเลือกใบอนุญาต อ.๑ ที่ต้องการดึงข้อมูลก่อน', true);
+                return;
+            }
+            const o1 = o1List.find(x => x.id === selId);
+            if (!o1) return;
+            applyO1DataToO5Form(o1);
+            showToast(`ดึงข้อมูลจาก อ.๑ เลขที่ ${o1.no}/${o1.year} มาใส่ฟอร์ม อ.๕ เรียบร้อยแล้ว`);
+        }
+
+        function openO5FromO1(o1Id) {
+            const o1 = o1List.find(x => x.id === o1Id);
+            if (!o1) return;
+            startNewO5();
+            const sel = document.getElementById('o5-import-o1-select');
+            if (sel) sel.value = o1.id;
+            applyO1DataToO5Form(o1);
+            showToast(`ดึงข้อมูลจาก อ.๑ เลขที่ ${o1.no}/${o1.year} มาเปิดฟอร์ม อ.๕ แล้ว`);
+        }
+
+        function editO5(id) {
+            const p = o5List.find(x => x.id === id);
+            if (!p) return;
+            const form = document.getElementById('form-o5');
+            clearFormHighlights(form);
+            populateSelects();
+
+            const setVal = (eid, v) => { const el = document.getElementById(eid); if (el) el.value = v ?? ''; };
+            document.getElementById('o5-form-heading').textContent = `แก้ไขใบรับรอง อ.๕ เลขที่ ${p.no}/${p.year}`;
+            setVal('o5-id', p.id);
+            setVal('o5-no', p.no);
+            setVal('o5-year', p.year);
+            setVal('o5-holder-role', p.holderRole || 'เจ้าของอาคาร');
+            setVal('o5-status', p.status || 'อนุมัติแล้ว');
+            setVal('o5-holder', p.holder);
+            setVal('o5-holder-house', p.holderHouse);
+            setVal('o5-holder-soi', p.holderSoi);
+            setVal('o5-holder-road', p.holderRoad);
+            setVal('o5-holder-moo', p.holderMoo);
+            setVal('o5-holder-tambon', p.holderTambon);
+            setVal('o5-holder-amphoe', p.holderAmphoe);
+            setVal('o5-holder-province', p.holderProvince);
+            setVal('o5-holder-zip', p.holderZip);
+            setVal('o5-action', p.action);
+            setVal('o5-ref-permit', p.refPermit);
+            setVal('o5-ref-notice', p.refNotice);
+            setVal('o5-ref-date', p.refDate);
+
+            ['1', '2', '3'].forEach(n => {
+                const b = p['b' + n] || {};
+                setVal(`o5-b${n}-type`, b.type ?? (n === '1' ? '' : '-'));
+                setVal(`o5-b${n}-count`, b.count ?? (n === '1' ? '1 หลัง' : '-'));
+                setVal(`o5-b${n}-use`, b.use ?? (n === '1' ? '' : '-'));
+                setVal(`o5-b${n}-area`, b.area ?? (n === '1' ? '' : '-'));
+                setVal(`o5-b${n}-park`, b.park ?? '-');
+            });
+
+            setVal('o5-site-house', p.siteHouse);
+            setVal('o5-site-soi', p.siteSoi);
+            setVal('o5-site-road', p.siteRoad);
+            setVal('o5-site-moo', p.siteMoo || '1');
+            setVal('o5-site-tambon', p.siteTambon || 'ห้วยสัก');
+            setVal('o5-site-amphoe', p.siteAmphoe || 'เมืองเชียงราย');
+            setVal('o5-site-province', p.siteProvince || 'เชียงราย');
+            setVal('o5-site-zip', p.siteZip || '57000');
+            setVal('o5-building-owner', p.buildingOwner);
+            setVal('o5-building-occupant', p.buildingOccupant || '-');
+            setVal('o5-deed-type', p.deedType || 'โฉนดที่ดิน');
+            setVal('o5-deed-other', p.deedOther || '');
+            setVal('o5-deed-no', p.deedNo);
+            setVal('o5-land-owner', p.landOwner);
+            setVal('o5-cond2', p.cond2 || '');
+            setVal('o5-issue-date', p.issueDate);
+            setVal('o5-signatory', p.signatoryId || signatories[0]?.id);
+            switchTab('form-o5');
+        }
+
+        function saveO5(e) {
+            e.preventDefault();
+            const form = document.getElementById('form-o5');
+            if (!validateFormWithHighlight(form)) return;
+
+            const v = eid => (document.getElementById(eid)?.value || '').trim();
+            const existingId = v('o5-id');
+            const record = {
+                id: existingId || ('o5-' + Date.now()),
+                no: v('o5-no'),
+                year: v('o5-year'),
+                holderRole: v('o5-holder-role') || 'เจ้าของอาคาร',
+                status: v('o5-status') || 'อนุมัติแล้ว',
+                holder: v('o5-holder'),
+                holderHouse: v('o5-holder-house') || '-',
+                holderSoi: v('o5-holder-soi') || '-',
+                holderRoad: v('o5-holder-road') || '-',
+                holderMoo: v('o5-holder-moo') || '-',
+                holderTambon: v('o5-holder-tambon') || '-',
+                holderAmphoe: v('o5-holder-amphoe') || '-',
+                holderProvince: v('o5-holder-province') || '-',
+                holderZip: v('o5-holder-zip') || '-',
+                action: v('o5-action') || 'ก่อสร้างอาคาร',
+                refPermit: v('o5-ref-permit') || '-',
+                refNotice: v('o5-ref-notice') || '-',
+                refDate: v('o5-ref-date'),
+                b1: { type: v('o5-b1-type'), count: v('o5-b1-count') || '1 หลัง', use: v('o5-b1-use') || '-', area: v('o5-b1-area') || '-', park: v('o5-b1-park') || '-' },
+                b2: { type: v('o5-b2-type') || '-', count: v('o5-b2-count') || '-', use: v('o5-b2-use') || '-', area: v('o5-b2-area') || '-', park: v('o5-b2-park') || '-' },
+                b3: { type: v('o5-b3-type') || '-', count: v('o5-b3-count') || '-', use: v('o5-b3-use') || '-', area: v('o5-b3-area') || '-', park: v('o5-b3-park') || '-' },
+                siteHouse: v('o5-site-house') || '-',
+                siteSoi: v('o5-site-soi') || '-',
+                siteRoad: v('o5-site-road') || '-',
+                siteMoo: v('o5-site-moo') || '1',
+                siteTambon: v('o5-site-tambon') || 'ห้วยสัก',
+                siteAmphoe: v('o5-site-amphoe') || 'เมืองเชียงราย',
+                siteProvince: v('o5-site-province') || 'เชียงราย',
+                siteZip: v('o5-site-zip') || '57000',
+                buildingOwner: v('o5-building-owner') || v('o5-holder'),
+                buildingOccupant: v('o5-building-occupant') || '-',
+                deedType: v('o5-deed-type') || 'โฉนดที่ดิน',
+                deedOther: v('o5-deed-other'),
+                deedNo: v('o5-deed-no'),
+                landOwner: v('o5-land-owner') || v('o5-holder'),
+                cond2: v('o5-cond2'),
+                issueDate: v('o5-issue-date'),
+                signatoryId: v('o5-signatory') || signatories[0]?.id,
+                updatedAt: Date.now()
+            };
+
+            const idx = o5List.findIndex(x => x.id === record.id);
+            if (idx >= 0) o5List[idx] = record;
+            else o5List.unshift(record);
+
+            persistData();
+            renderDashboardStats();
+            renderO5Table();
+            openRegistryFromSidebar('o5');
+            showToast(`บันทึกใบรับรอง อ.๕ เลขที่ ${record.no}/${record.year} เรียบร้อยแล้ว`);
+        }
+
+        /* --- D.2 CRUD --- */
+        function updateD2DepthLabel() {
+            const t = document.getElementById('d2-type')?.value;
+            const lbl = document.getElementById('d2-depth-label');
+            if (lbl) lbl.textContent = t === 'ถมดิน' ? 'ความสูงถมดิน (เมตร) *' : 'ความลึกขุดดิน (เมตร) *';
+        }
+
+        function updateD2AreaThai() {
+            const sqm = parseFloat(document.getElementById('d2-area')?.value) || 0;
+            const totalSqw = sqm / 4;
+            const rai = Math.floor(totalSqw / 400);
+            const rem1 = totalSqw - rai * 400;
+            const ngan = Math.floor(rem1 / 100);
+            const sqw = Math.round((rem1 - ngan * 100) * 10) / 10;
+            const el = document.getElementById('d2-area-rai-text');
+            if (el) el.textContent = `≈ ${rai} ไร่ ${ngan} งาน ${sqw} ตารางวา`;
+        }
+
+        function toggleD2FixNote() {
+            const checked = document.querySelector('input[name="d2-result"]:checked')?.value;
+            const wrap = document.getElementById('d2-fix-note-wrap');
+            if (!wrap) return;
+            if (checked === 'invalid') wrap.classList.remove('hidden');
+            else wrap.classList.add('hidden');
+        }
+
+        function startNewD2() {
+            const form = document.getElementById('form-d2');
+            form.reset();
+            clearFormHighlights(form);
+            document.getElementById('d2-id').value = '';
+            document.getElementById('d2-form-heading').textContent = 'แบบฟอร์มออกใบรับแจ้งการขุดดินหรือถมดิน (แบบ ด.๒)';
+            const yr = currentThaiYear();
+            document.getElementById('d2-year').value = yr;
+            document.getElementById('d2-no').value = nextDocNo(d2List, yr);
+            const tISO = todayISO();
+            document.getElementById('d2-start-date').value = tISO;
+            document.getElementById('d2-end-date').value = addYearsISO(tISO, 1);
+            document.getElementById('d2-issue-date').value = tISO;
+            populateSelects();
+            updateD2DepthLabel();
+            updateD2AreaThai();
+            toggleD2FixNote();
+            switchTab('form-d2');
+        }
+
+        function editD2(id) {
+            const p = d2List.find(x => x.id === id);
+            if (!p) return;
+            const form = document.getElementById('form-d2');
+            clearFormHighlights(form);
+            populateSelects();
+
+            const setVal = (eid, v) => { const el = document.getElementById(eid); if (el) el.value = v ?? ''; };
+            document.getElementById('d2-form-heading').textContent = `แก้ไขใบรับแจ้ง ด.๒ เลขที่ ${p.no}/${p.year}`;
+            setVal('d2-id', p.id);
+            setVal('d2-type', p.type || 'ขุดดิน');
+            setVal('d2-no', p.no);
+            setVal('d2-year', p.year);
+            setVal('d2-depth', p.depth);
+            setVal('d2-applicant', p.applicant);
+            setVal('d2-land-owner', p.landOwner);
+            setVal('d2-designer', p.designer || '');
+            setVal('d2-area', p.area);
+            setVal('d2-deed-no', p.deedNo);
+            setVal('d2-other-deed', p.otherDeed || '-');
+            setVal('d2-moo', p.moo || '1');
+            setVal('d2-days', p.days || '365');
+            setVal('d2-start-date', p.startDate);
+            setVal('d2-end-date', p.endDate);
+            setVal('d2-issue-date', p.issueDate);
+            setVal('d2-fix-note', p.fixNote || '');
+            setVal('d2-signatory', p.signatoryId || signatories[0]?.id);
+
+            const rad = document.querySelector(`input[name="d2-result"][value="${p.result === 'invalid' ? 'invalid' : 'valid'}"]`);
+            if (rad) rad.checked = true;
+
+            updateD2DepthLabel();
+            updateD2AreaThai();
+            toggleD2FixNote();
+            switchTab('form-d2');
+        }
+
+        function saveD2(e) {
+            e.preventDefault();
+            const form = document.getElementById('form-d2');
+            if (!validateFormWithHighlight(form)) return;
+
+            const v = eid => (document.getElementById(eid)?.value || '').trim();
+            const existingId = v('d2-id');
+            const resultVal = document.querySelector('input[name="d2-result"]:checked')?.value || 'valid';
+            const record = {
+                id: existingId || ('d2-' + Date.now()),
+                type: v('d2-type') || 'ขุดดิน',
+                no: v('d2-no'),
+                year: v('d2-year'),
+                depth: v('d2-depth'),
+                applicant: v('d2-applicant'),
+                landOwner: v('d2-land-owner') || v('d2-applicant'),
+                designer: v('d2-designer') || '-',
+                area: v('d2-area'),
+                deedNo: v('d2-deed-no'),
+                otherDeed: v('d2-other-deed') || '-',
+                moo: v('d2-moo') || '1',
+                days: v('d2-days') || '365',
+                startDate: v('d2-start-date'),
+                endDate: v('d2-end-date'),
+                issueDate: v('d2-issue-date'),
+                result: resultVal,
+                fixNote: resultVal === 'invalid' ? v('d2-fix-note') : '',
+                signatoryId: v('d2-signatory') || signatories[0]?.id,
+                updatedAt: Date.now()
+            };
+
+            const idx = d2List.findIndex(x => x.id === record.id);
+            if (idx >= 0) d2List[idx] = record;
+            else d2List.unshift(record);
+
+            persistData();
+            renderDashboardStats();
+            renderD2Table();
+            openRegistryFromSidebar('d2');
+            showToast(`บันทึกใบรับแจ้ง ด.๒ เลขที่ ${record.no}/${record.year} เรียบร้อยแล้ว`);
+        }
+
+        /* --- DELETE + AUTO-BACKUP TRASH + RESTORE --- */
+        function updateTrashBadges() {
+            const n = trashList.length;
+            const sb = document.getElementById('sidebar-trash-count');
+            const tb = document.getElementById('toolbar-trash-count');
+            if (sb) sb.textContent = n;
+            if (tb) tb.textContent = n;
+        }
+
+        function askDelete(kind, id) {
+            let rec = null;
+            let label = '';
+            if (kind === 'O1') {
+                rec = o1List.find(x => x.id === id);
+                label = rec ? `ใบอนุญาต อ.๑ เลขที่ ${rec.no}/${rec.year} (${rec.owner})` : '';
+            } else if (kind === 'O5') {
+                rec = o5List.find(x => x.id === id);
+                label = rec ? `ใบรับรอง อ.๕ เลขที่ ${rec.no}/${rec.year} (${rec.holder})` : '';
+            } else if (kind === 'D2') {
+                rec = d2List.find(x => x.id === id);
+                label = rec ? `ใบรับแจ้ง ด.๒ เลขที่ ${rec.no}/${rec.year} (${rec.applicant})` : '';
+            }
+            if (!rec) return;
+
+            document.getElementById('confirm-msg').textContent = `ต้องการลบรายการ "${label}" ออกจากทะเบียนคุมใช่หรือไม่?`;
+            const chk = document.getElementById('confirm-download-backup');
+            if (chk) chk.checked = false;
+
+            const yesBtn = document.getElementById('confirm-yes-btn');
+            yesBtn.onclick = () => {
+                const wantDownload = chk ? chk.checked : false;
+                closeModal('modal-confirm');
+                moveToTrashAndDelete(kind, id, wantDownload);
+            };
+
+            const m = document.getElementById('modal-confirm');
+            m.classList.remove('hidden');
+            m.classList.add('flex');
+        }
+
+        function moveToTrashAndDelete(kind, id, wantDownload = false) {
+            let removed = null;
+            let docNo = '';
+            let title = '';
+
+            if (kind === 'O1') {
+                const idx = o1List.findIndex(x => x.id === id);
+                if (idx >= 0) {
+                    removed = o1List.splice(idx, 1)[0];
+                    docNo = `${removed.no}/${removed.year}`;
+                    title = removed.owner;
+                }
+            } else if (kind === 'O5') {
+                const idx = o5List.findIndex(x => x.id === id);
+                if (idx >= 0) {
+                    removed = o5List.splice(idx, 1)[0];
+                    docNo = `${removed.no}/${removed.year}`;
+                    title = removed.holder;
+                }
+            } else if (kind === 'D2') {
+                const idx = d2List.findIndex(x => x.id === id);
+                if (idx >= 0) {
+                    removed = d2List.splice(idx, 1)[0];
+                    docNo = `${removed.no}/${removed.year}`;
+                    title = removed.applicant;
+                }
+            }
+            if (!removed) return;
+
+            const trashEntry = {
+                trashId: 'tr-' + Date.now() + '-' + Math.floor(Math.random() * 1000),
+                backupType: 'deleted_record_backup',
+                version: APP_VERSION,
+                kind,
+                docNo,
+                title,
+                deletedAt: new Date().toISOString(),
+                record: JSON.parse(JSON.stringify(removed))
+            };
+            trashList.unshift(trashEntry);
+
+            if (wantDownload) {
+                downloadTrashEntryFile(trashEntry);
+            }
+
+            persistData();
+            populateSelects();
+            renderDashboardStats();
+            renderO1Table();
+            renderO5Table();
+            renderD2Table();
+            showToast(`ย้ายรายการเลขที่ ${docNo} ไปยังถังขยะสำรองแล้ว`, false, 'กู้คืนทันที', () => restoreFromTrash(trashEntry.trashId));
+        }
+
+        function downloadTrashEntryFile(entry) {
+            const blob = new Blob([JSON.stringify(entry, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            const safeDoc = String(entry.docNo || 'item').replace(/[^a-zA-Z0-9ก-๙_-]+/g, '-');
+            a.download = `backup_deleted_${entry.kind}_${safeDoc}_${APP_VERSION}.json`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+
+        function openTrashModal() {
+            renderTrashModal();
+            const m = document.getElementById('modal-trash');
+            m.classList.remove('hidden');
+            m.classList.add('flex');
+        }
+
+        function renderTrashModal() {
+            const sumEl = document.getElementById('trash-summary-text');
+            const box = document.getElementById('trash-list-container');
+            if (sumEl) sumEl.textContent = `มีข้อมูลสำรอง ${trashList.length} รายการ`;
+            if (!box) return;
+
+            if (trashList.length === 0) {
+                box.innerHTML = `<div class="py-12 text-center text-slate-400 text-sm"><i class="fa-solid fa-box-open text-3xl mb-2 block"></i>ไม่มีข้อมูลในถังขยะสำรอง</div>`;
+                return;
+            }
+
+            const kindMap = { O1: 'แบบ อ.๑', O5: 'แบบ อ.๕', D2: 'แบบ ด.๒' };
+            box.innerHTML = trashList.map(item => {
+                const dt = new Date(item.deletedAt);
+                const dtStr = isNaN(dt.getTime()) ? '-' : dt.toLocaleString('th-TH');
+                return `
+                    <div class="bg-white rounded-xl border border-slate-200 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div class="min-w-0">
+                            <div class="flex items-center gap-2 mb-1">
+                                <span class="px-2 py-0.5 rounded bg-rose-100 text-rose-800 text-[11px] font-bold">${escapeHtml(kindMap[item.kind] || item.kind)}</span>
+                                <span class="font-extrabold text-slate-900 text-sm">เลขที่ ${escapeHtml(item.docNo)}</span>
+                            </div>
+                            <div class="text-sm font-semibold text-slate-700 truncate">${escapeHtml(item.title)}</div>
+                            <div class="text-xs text-slate-400">ลบเมื่อ: ${escapeHtml(dtStr)}</div>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-1.5 shrink-0">
+                            <button onclick="restoreFromTrash('${item.trashId}')" class="px-3 py-1.5 rounded-lg bg-emeraldgov-600 hover:bg-emeraldgov-700 text-white text-xs font-bold">
+                                <i class="fa-solid fa-rotate-left mr-1"></i>กู้คืนเข้าทะเบียน
+                            </button>
+                            <button onclick="downloadSingleTrashJSON('${item.trashId}')" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold" title="ดาวน์โหลด JSON รายการนี้">
+                                <i class="fa-solid fa-download"></i>
+                            </button>
+                            <button onclick="deleteTrashPermanent('${item.trashId}')" class="px-2.5 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-bold" title="ลบถาวร">
+                                <i class="fa-solid fa-xmark"></i>
+                            </button>
+                        </div>
+                    </div>`;
+            }).join('');
+        }
+
+        function restoreFromTrash(trashId) {
+            const idx = trashList.findIndex(x => x.trashId === trashId);
+            if (idx < 0) return;
+            const entry = trashList.splice(idx, 1)[0];
+            const rec = JSON.parse(JSON.stringify(entry.record));
+            rec.updatedAt = Date.now();
+
+            if (entry.kind === 'O1') {
+                if (o1List.some(x => x.id === rec.id)) rec.id = 'o1-' + Date.now();
+                o1List.unshift(rec);
+            } else if (entry.kind === 'O5') {
+                if (o5List.some(x => x.id === rec.id)) rec.id = 'o5-' + Date.now();
+                o5List.unshift(rec);
+            } else if (entry.kind === 'D2') {
+                if (d2List.some(x => x.id === rec.id)) rec.id = 'd2-' + Date.now();
+                d2List.unshift(rec);
+            }
+
+            persistData();
+            populateSelects();
+            renderDashboardStats();
+            renderO1Table();
+            renderO5Table();
+            renderD2Table();
+            renderTrashModal();
+            showToast(`กู้คืนรายการเลขที่ ${entry.docNo} กลับเข้าทะเบียนคุมเรียบร้อยแล้ว`);
+        }
+
+        function downloadSingleTrashJSON(trashId) {
+            const entry = trashList.find(x => x.trashId === trashId);
+            if (!entry) return;
+            downloadTrashEntryFile(entry);
+            showToast(`ดาวน์โหลดไฟล์สำรองเลขที่ ${entry.docNo} แล้ว`);
+        }
+
+        function exportAllTrashJSON() {
+            if (trashList.length === 0) {
+                showToast('ไม่มีข้อมูลในถังขยะสำรอง', true);
+                return;
+            }
+            const payload = { version: APP_VERSION, exportedAt: new Date().toISOString(), trashList };
+            const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `huaisak_trash_backup_${APP_VERSION}_${todayISO()}.json`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            showToast(`ส่งออกข้อมูลถังขยะสำรอง (${APP_VERSION}) เรียบร้อยแล้ว`);
+        }
+
+        function deleteTrashPermanent(trashId) {
+            trashList = trashList.filter(x => x.trashId !== trashId);
+            persistData();
+            renderTrashModal();
+            showToast('ลบข้อมูลออกจากถังขยะถาวรแล้ว');
+        }
+
+        function clearAllTrash() {
+            if (trashList.length === 0) return;
+            trashList = [];
+            persistData();
+            renderTrashModal();
+            showToast('ล้างถังขยะสำรองทั้งหมดเรียบร้อยแล้ว');
+        }
+
+        /* =====================================================================
+           7. OFFICIAL A4 PRINT ENGINE (แบบ อ.๑, แบบ อ.๕, แบบ ด.๒)
+        ===================================================================== */
+        function openPrintModal(kind, id) {
+            currentPrintCtx = { kind, id };
+            const pagesWrap = document.getElementById('opt-pages-wrap');
+            const allLbl = document.getElementById('opt-pages-all-lbl');
+            const pagesSel = document.getElementById('opt-pages-mode');
+            if (pagesSel) pagesSel.value = 'all';
+
+            if (kind === 'O1') {
+                if (pagesWrap) pagesWrap.classList.remove('hidden');
+                if (allLbl) allLbl.textContent = 'ครบ 4 หน้า';
+            } else if (kind === 'O5') {
+                if (pagesWrap) pagesWrap.classList.remove('hidden');
+                if (allLbl) allLbl.textContent = 'ครบ 3 หน้า';
+            } else {
+                if (pagesWrap) pagesWrap.classList.add('hidden');
+            }
+
+            rerenderPrint();
+            const m = document.getElementById('modal-print');
+            m.classList.remove('hidden');
+            m.classList.add('flex');
+        }
+
+        function rerenderPrint() {
+            const { kind, id } = currentPrintCtx;
+            if (!kind || !id) return;
+
+            const useThai = document.getElementById('opt-thai-num')?.checked ?? true;
+            const useWatermark = document.getElementById('opt-watermark')?.checked ?? true;
+            const includeAll = (document.getElementById('opt-pages-mode')?.value || 'all') === 'all';
+            const fontSize = document.getElementById('opt-fontsize')?.value || '16';
+
+            const container = document.getElementById('print-sheets-container');
+            const titleEl = document.getElementById('print-modal-title');
+            if (!container) return;
+
+            if (kind === 'O1') {
+                const p = o1List.find(x => x.id === id);
+                if (!p) return;
+                if (titleEl) titleEl.textContent = `ใบอนุญาตก่อสร้าง_อ1_${p.no}_${p.year}_${p.owner}`;
+                container.innerHTML = buildOfficialO1(p, useThai, includeAll, fontSize, useWatermark);
+            } else if (kind === 'O5') {
+                const p = o5List.find(x => x.id === id);
+                if (!p) return;
+                if (titleEl) titleEl.textContent = `ใบรับรองอาคาร_อ5_${p.no}_${p.year}_${p.holder}`;
+                container.innerHTML = buildOfficialO5(p, useThai, includeAll, fontSize, useWatermark);
+            } else if (kind === 'D2') {
+                const p = d2List.find(x => x.id === id);
+                if (!p) return;
+                if (titleEl) titleEl.textContent = `ใบรับแจ้ง_ด2_${p.no}_${p.year}_${p.applicant}`;
+                container.innerHTML = buildOfficialD2(p, useThai, fontSize, useWatermark);
+            }
+        }
+
+        function buildOfficialO1(p, useThai, includeAll4, fontSize, useWatermark = true) {
+            const f = v => escapeHtml(fmtNum(v, useThai));
+            const sig = getSignatory(p.signatoryId);
+            const issue = formatThaiDateParts(p.issueDate);
+            const expiry = formatThaiDateParts(p.expiryDate);
+            const wm = getWatermarkHtml(useWatermark);
+
+            const deedOptions = ['โฉนดที่ดิน', 'น.ส.3', 'น.ส.3 ก.', 'ส.ค.1', 'อื่น ๆ'];
+            const deedChecks = deedOptions.map(opt => {
+                const checked = p.deedType === opt;
+                return `<span class="doc-lbl"><span class="chk-box">${checked ? '☑' : '☐'}</span> ${f(opt)}</span>`;
+            }).join('');
+
+            const buildO1BldRows = (num, b) => `
+                <div style="margin-bottom:3px;">
+                    <div class="doc-row" style="padding-left:1.5cm; margin-bottom:2px;">
+                        <span class="doc-lbl">${f(num)} ชนิด</span>
+                        <span class="doc-blank" style="flex:1.15; min-width:85px; font-weight:bold;">${f(b?.type)}</span>
+                        <span class="doc-lbl">จำนวน</span>
+                        <span class="doc-blank" style="flex:0.45; min-width:35px; font-weight:bold;">${f(b?.count)}</span>
+                        <span class="doc-lbl">หลัง เพื่อใช้เป็น</span>
+                        <span class="doc-blank" style="flex:1.15; min-width:90px; font-weight:bold;">${f(b?.use)}</span>
+                    </div>
+                    <div class="doc-row" style="margin-bottom:2px;">
+                        <span class="doc-lbl nowrap">พื้นที่อาคาร/ความยาว</span>
+                        <span class="doc-blank" style="flex:0.65; min-width:50px; font-weight:bold;">${f(b?.area)}</span>
+                        <span class="doc-lbl nowrap">ตร.ม. โดยมีที่จอดรถฯ จำนวน</span>
+                        <span class="doc-blank" style="flex:0.35; min-width:28px;">${f(b?.park)}</span>
+                        <span class="doc-lbl nowrap">คัน พื้นที่</span>
+                        <span class="doc-blank" style="flex:0.45; min-width:35px;">${f(b?.parkArea)}</span>
+                        <span class="doc-lbl nowrap">ตร.ม.</span>
+                    </div>
+                </div>`;
+
+            /* ==================== PAGE 1 (แบบ อ.๑) ==================== */
+            const page1 = `
+            <div class="a4-sheet" style="font-size:${fontSize}pt;">
+                ${wm}
+                <div style="text-align:right; font-weight:bold; margin-bottom:2px;">แบบ อ. ๑</div>
+                <div style="text-align:center; margin-bottom:4px;">
+                    <img src="${logos.garuda}" alt="ตราครุฑ" style="height:2.5cm; display:inline-block; object-fit:contain;">
+                </div>
+                <div style="text-align:center; font-weight:bold; font-size:1.08em; margin-bottom:10px;">
+                    ใบอนุญาตก่อสร้างอาคาร ดัดแปลงอาคาร หรือรื้อถอนอาคาร
+                </div>
+
+                <!-- เลขที่ -->
+                <div class="doc-row" style="margin-bottom:10px;">
+                    <span class="doc-lbl">เลขที่</span>
+                    <span class="doc-blank-fixed" style="width:76px; font-weight:bold;">${f(p.no)}</span>
+                    <span class="doc-lbl">/</span>
+                    <span class="doc-blank-fixed" style="width:68px; font-weight:bold;">${f(p.year)}</span>
+                </div>
+
                 <!-- ย่อหน้าผู้ขออนุญาต (3 บรรทัดเป๊ะ) -->
                 <div style="margin-bottom:8px;">
                     <div class="doc-row indent-1">
@@ -1659,7 +3277,180 @@
                         <span class="doc-lbl">เจ้าของอาคาร อยู่บ้านเลขที่</span>
                         <span class="doc-blank" style="flex:0.6;">${f(p.ownerHouse)}</span>
                     </div>
-// ... existing code ... -->
+                    <div class="doc-row">
+                        <span class="doc-lbl">ตรอก/ซอย</span>
+                        <span class="doc-blank" style="flex:0.85;">${f(p.ownerSoi)}</span>
+                        <span class="doc-lbl">ถนน</span>
+                        <span class="doc-blank" style="flex:0.85;">${f(p.ownerRoad)}</span>
+                        <span class="doc-lbl">หมู่ที่</span>
+                        <span class="doc-blank" style="flex:0.45;">${f(p.ownerMoo)}</span>
+                        <span class="doc-lbl">ตำบล/แขวง</span>
+                        <span class="doc-blank" style="flex:1;">${f(p.ownerTambon)}</span>
+                    </div>
+                    <div class="doc-row">
+                        <span class="doc-lbl">อำเภอ/เขต</span>
+                        <span class="doc-blank" style="flex:1.1;">${f(p.ownerAmphoe)}</span>
+                        <span class="doc-lbl">จังหวัด</span>
+                        <span class="doc-blank" style="flex:1;">${f(p.ownerProvince)}</span>
+                        <span class="doc-lbl">รหัสไปรษณีย์</span>
+                        <span class="doc-blank" style="flex:0.7;">${f(p.ownerZip)}</span>
+                    </div>
+                    <div class="doc-row">
+                        <span class="doc-lbl">ทำการ</span>
+                        <span class="doc-blank" style="flex:0.8; font-weight:bold;">${f(p.action)}</span>
+                        <span class="doc-lbl">อาคาร ดังต่อไปนี้</span>
+                        <span style="flex:1.2;"></span>
+                    </div>
+                </div>
+
+                <!-- ข้อ ๑ สถานที่ทำการก่อสร้าง -->
+                <div style="margin-bottom:6px;">
+                    <div class="doc-row indent-1">
+                        <span class="doc-lbl">ข้อ ๑ ที่บ้านเลขที่</span>
+                        <span class="doc-blank" style="flex:0.55;">${f(p.siteHouse)}</span>
+                        <span class="doc-lbl">ตรอก/ซอย</span>
+                        <span class="doc-blank" style="flex:0.85;">${f(p.siteSoi)}</span>
+                        <span class="doc-lbl">ถนน</span>
+                        <span class="doc-blank" style="flex:0.85;">${f(p.siteRoad)}</span>
+                        <span class="doc-lbl">หมู่ที่</span>
+                        <span class="doc-blank" style="flex:0.45; font-weight:bold;">${f(p.siteMoo)}</span>
+                    </div>
+                    <div class="doc-row">
+                        <span class="doc-lbl">ตำบล/แขวง</span>
+                        <span class="doc-blank" style="flex:1;">${f(p.siteTambon)}</span>
+                        <span class="doc-lbl">อำเภอ/เขต</span>
+                        <span class="doc-blank" style="flex:1.1;">${f(p.siteAmphoe)}</span>
+                        <span class="doc-lbl">จังหวัด</span>
+                        <span class="doc-blank" style="flex:1;">${f(p.siteProvince)}</span>
+                        <span class="doc-lbl">รหัสไปรษณีย์</span>
+                        <span class="doc-blank" style="flex:0.7;">${f(p.siteZip)}</span>
+                    </div>
+                    <div class="doc-row">
+                        <span class="doc-lbl">ในที่ดิน</span>
+                        ${deedChecks}
+                        <span class="doc-blank" style="flex:0.5;">${p.deedOther ? f(p.deedOther) : '&nbsp;'}</span>
+                        <span class="doc-lbl">เลขที่</span>
+                        <span class="doc-blank" style="flex:1.05; font-weight:bold;">${f(p.deedNo)}</span>
+                    </div>
+                    <div class="doc-row">
+                        <span class="doc-lbl">เป็นที่ดินของ</span>
+                        <span class="doc-blank" style="flex:1; font-weight:bold;">${f(p.landOwner)}</span>
+                    </div>
+                </div>
+
+                <!-- ข้อ ๒ รายละเอียดอาคาร -->
+                <div style="margin-bottom:6px;">
+                    <div class="doc-row indent-1">
+                        <span class="doc-lbl">ข้อ ๒ เป็นอาคาร</span>
+                    </div>
+                    ${buildO1BldRows('๒.๑', p.b1)}
+                    ${buildO1BldRows('๒.๒', p.b2)}
+                    ${buildO1BldRows('๒.๓', p.b3)}
+                    <div class="doc-row">
+                        <span class="doc-lbl">ตามแผนผังบริเวณ แบบแปลน รายการประกอบแบบแปลน และรายการคำนวณที่แนบท้ายใบอนุญาตนี้</span>
+                    </div>
+                </div>
+
+                <!-- ข้อ ๓ ผู้ควบคุมงาน / ผู้ออกแบบ -->
+                <div style="margin-bottom:6px;">
+                    <div class="doc-row indent-1">
+                        <span class="doc-lbl">ข้อ ๓ โดยมี</span>
+                        <span class="doc-blank" style="flex:1;">${f(p.supervisor)}</span>
+                        <span class="doc-lbl">เป็นผู้ควบคุมงาน</span>
+                    </div>
+                    <div class="doc-row">
+                        <span class="doc-lbl">และ</span>
+                        <span class="doc-blank" style="flex:1;">${f(p.designer)}</span>
+                        <span class="doc-lbl">เป็นผู้ออกแบบและคำนวณ</span>
+                    </div>
+                </div>
+
+                <!-- ข้อ ๔ เงื่อนไข (๑) -->
+                <div style="margin-top:4px;">
+                    <div class="doc-row indent-1">
+                        <span class="doc-lbl">ข้อ ๔ ผู้ได้รับใบอนุญาตต้องปฏิบัติตามเงื่อนไข ดังต่อไปนี้</span>
+                    </div>
+                    <div class="saraban-indent" style="line-height:1.45; text-align:left;">
+                        (๑) ผู้ได้รับใบอนุญาตต้องปฏิบัติตามหลักเกณฑ์ วิธีการ และเงื่อนไขตามที่กำหนดในกฎกระทรวง และหรือข้อบัญญัติท้องถิ่นซึ่งออกตามความในพระราชบัญญัติควบคุมอาคาร พ.ศ. ๒๕๒๒
+                    </div>
+                </div>
+            </div>`;
+
+            /* ==================== PAGE 2 (แบบ อ.๑) ==================== */
+            const cond2Html = p.cond2
+                ? `<div class="doc-row indent-1"><span class="doc-lbl">(๒)</span><span class="doc-blank" style="text-align:left;">${f(p.cond2)}</span></div>`
+                : `<div class="doc-row indent-1"><span class="doc-lbl">(๒)</span><span class="doc-blank">&nbsp;</span></div>
+                   <div class="doc-row"><span class="doc-blank">&nbsp;</span></div>
+                   <div class="doc-row"><span class="doc-blank">&nbsp;</span></div>
+                   <div class="doc-row"><span class="doc-blank">&nbsp;</span></div>`;
+
+            const page2 = `
+            <div class="a4-sheet" style="font-size:${fontSize}pt; page-break-before: always; break-before: page;">
+                ${wm}
+                <div>
+                    <div style="text-align:center; margin-bottom:22px;">${f('2')}</div>
+
+                    <div style="margin-bottom:24px;">
+                        ${cond2Html}
+                    </div>
+
+                    <div class="doc-row indent-1" style="margin-bottom:14px;">
+                        <span class="doc-lbl">ใบอนุญาตฉบับนี้ให้ใช้ได้จนถึงวันที่</span>
+                        <span class="doc-blank" style="flex:0.45; font-weight:bold;">${f(expiry.day)}</span>
+                        <span class="doc-lbl">เดือน</span>
+                        <span class="doc-blank" style="flex:1.1; font-weight:bold;">${f(expiry.month)}</span>
+                        <span class="doc-lbl">พ.ศ.</span>
+                        <span class="doc-blank" style="flex:0.6; font-weight:bold;">${f(expiry.year)}</span>
+                    </div>
+
+                    <div class="doc-row" style="padding-left:6.0cm; margin-bottom:28px;">
+                        <span class="doc-lbl">ออกให้ ณ วันที่</span>
+                        <span class="doc-blank" style="flex:0.45; font-weight:bold;">${f(issue.day)}</span>
+                        <span class="doc-lbl">เดือน</span>
+                        <span class="doc-blank" style="flex:1.1; font-weight:bold;">${f(issue.month)}</span>
+                        <span class="doc-lbl">พ.ศ.</span>
+                        <span class="doc-blank" style="flex:0.6; font-weight:bold;">${f(issue.year)}</span>
+                    </div>
+
+                    <div style="display:flex; justify-content:flex-end; margin-top:20px; margin-bottom:20px; padding-right:0.3cm;">
+                        <table style="border-collapse:collapse; width:auto; border:none; line-height:1.42;">
+                            <tr>
+                                <td style="text-align:right; white-space:nowrap; vertical-align:bottom; padding:0 3px 0 0;">(ลายมือชื่อ)</td>
+                                <td style="width:5.4cm; vertical-align:bottom; padding:0;"><span class="doc-blank-fixed" style="width:5.4cm; display:block;">&nbsp;</span></td>
+                                <td style="text-align:left; white-space:nowrap; vertical-align:bottom; padding:0 0 0 3px;">ผู้อนุญาต</td>
+                            </tr>
+                            <tr>
+                                <td style="padding:3px 0 0 0;"></td>
+                                <td style="text-align:center; white-space:nowrap; padding:3px 0 0 0;">( ${escapeHtml(sig.name)} )</td>
+                                <td style="padding:3px 0 0 0;"></td>
+                            </tr>
+                            <tr>
+                                <td style="text-align:right; white-space:nowrap; vertical-align:top; padding:2px 6px 0 0;">ตำแหน่ง</td>
+                                <td style="text-align:center; white-space:nowrap; vertical-align:top; padding:2px 0 0 0;">${escapeHtml(sig.pos1)}</td>
+                                <td style="padding:2px 0 0 0;"></td>
+                            </tr>
+                            ${sig.pos2 ? `<tr>
+                                <td style="padding:0;"></td>
+                                <td style="text-align:center; white-space:nowrap; vertical-align:top; padding:0;">${escapeHtml(sig.pos2)}</td>
+                                <td style="padding:0;"></td>
+                            </tr>` : ''}
+                            <tr>
+                                <td style="padding:0;"></td>
+                                <td style="text-align:center; white-space:nowrap; vertical-align:top; padding:0;">เจ้าพนักงานท้องถิ่นผู้อนุญาต</td>
+                                <td style="padding:0;"></td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+
+                <div style="margin-top:auto; align-self:flex-start; text-align:left; padding-top:12mm; line-height:1.65;">
+                    <div><strong>หมายเหตุ</strong> ๑. ข้อความใดที่ไม่ต้องการให้ขีดฆ่า</div>
+                    <div style="padding-left:1.55cm;">๒. ใส่เครื่องหมาย ✓ ในช่อง <span class="chk-box">☐</span> หน้าข้อความที่ต้องการ</div>
+                </div>
+            </div>`;
+
+            if (!includeAll4) return page1 + page2;
+
             /* ==================== PAGE 3 ==================== */
             const renewCell = `
                 <div class="renewal-cell-plain">
