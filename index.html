@@ -183,7 +183,7 @@
                 <div class="mt-3 flex items-center justify-between text-xs bg-navy-800/90 px-3 py-1.5 rounded-lg border border-navy-700">
                     <span class="text-slate-300">ระบบ อ.๑ และ ด.๒</span>
                     <button onclick="openVersionModal()" class="px-2 py-0.5 rounded bg-emeraldgov-600 hover:bg-emeraldgov-500 text-white font-bold transition-colors" title="ดูประวัติเวอร์ชั่น">
-                        <span class="js-app-ver">v2.0.2</span>
+                        <span class="js-app-ver">v2.0.3</span>
                     </button>
                 </div>
             </div>
@@ -211,7 +211,7 @@
                             <i class="fa-solid fa-code-branch w-5 text-center text-emeraldgov-400"></i>
                             <span>ประวัติเวอร์ชั่น</span>
                         </span>
-                        <span class="js-app-ver px-2 py-0.5 rounded-full bg-navy-800 text-emeraldgov-300 text-xs font-bold">v2.0.2</span>
+                        <span class="js-app-ver px-2 py-0.5 rounded-full bg-navy-800 text-emeraldgov-300 text-xs font-bold">v2.0.3</span>
                     </button>
                 </div>
             </nav>
@@ -243,7 +243,7 @@
                 <div class="flex items-center gap-2 shrink-0">
                     <button onclick="openVersionModal()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emeraldgov-50 hover:bg-emeraldgov-100 text-emeraldgov-800 border border-emeraldgov-200 text-xs font-bold transition-colors">
                         <i class="fa-solid fa-tag text-emeraldgov-600"></i>
-                        <span class="js-app-ver">v2.0.2</span>
+                        <span class="js-app-ver">v2.0.3</span>
                     </button>
                 </div>
             </header>
@@ -864,7 +864,7 @@
                         <div class="flex items-center gap-4">
                             <div class="text-right">
                                 <div class="text-xs text-slate-400">เวอร์ชั่นปัจจุบัน</div>
-                                <div class="text-2xl font-extrabold text-emeraldgov-400 js-app-ver">v2.0.2</div>
+                                <div class="text-2xl font-extrabold text-emeraldgov-400 js-app-ver">v2.0.3</div>
                             </div>
                             <button onclick="openVersionModal()" class="px-4 py-2.5 bg-white text-navy-900 hover:bg-emeraldgov-50 text-xs font-bold rounded-xl shadow transition-colors">
                                 ดู Changelog
@@ -884,7 +884,7 @@
                     <span>ผู้ช่วยนายช่างโยธา กองช่าง ทต.ห้วยสัก</span>
                     <span>•</span>
                     <button onclick="openVersionModal()" class="px-2 py-0.5 rounded-full bg-slate-100 hover:bg-emeraldgov-100 hover:text-emeraldgov-800 font-bold text-slate-700">
-                        <span class="js-app-ver">v2.0.2</span>
+                        <span class="js-app-ver">v2.0.3</span>
                     </button>
                 </div>
             </footer>
@@ -1040,6 +1040,7 @@
         ];
 
         const DEFAULT_VERSIONS = [
+            { id: 'v203', version: 'v2.0.3', date: '16 ธ.ค. 2569', notes: 'แก้ไขบั๊กข้อความหัวเอกสารและข้อ ๑ แสดงซ้ำ 2 รอบในหน้าพิมพ์แบบ อ.๑ และตรวจสอบความถูกต้องหน้าพิมพ์แบบ ด.๒' },
             { id: 'v202', version: 'v2.0.2', date: '16 ธ.ค. 2569', notes: 'จัดระเบียบหน้าพิมพ์เอกสาร อ.๑ และ ด.๒ ใหม่ตามต้นฉบับ Word ยกเลิกการยืดช่องไฟ จัดข้อความกึ่งกลางเส้นประ และเพิ่มเส้นประครบทุกช่องในข้อ ๒–๓' },
             { id: 'v201', version: 'v2.0.1', date: '16 ธ.ค. 2569', notes: 'จัดระเบียบหน้าพิมพ์เอกสาร A4 (อ.๑/ด.๒): แก้บั๊ก text-indent ดันตัวหนังสือในเส้นประชิดขวา ปรับความกว้างเส้นประให้สมดุล และปรับแถบเครื่องมือ Print Preview ให้แสดงครบทุกปุ่มไม่ล้นขอบจอ' },
             { id: 'v200', version: 'v2.0.0', date: '16 ธ.ค. 2569', notes: 'Clean Rebuild ฉบับสมบูรณ์สำหรับ GitHub Pages: จัดหน้าสารบรรณ อ.๑/ด.๒, เลขไทยเริ่มต้น, บันทึกโลโก้ถาวร (localStorage + IndexedDB), พิมพ์ A4 และโหลด Word (.doc)' },
@@ -1209,8 +1210,8 @@
                 signatories = rawSig ? JSON.parse(rawSig) : JSON.parse(JSON.stringify(DEFAULT_SIGNATORIES));
                 versions = rawVer ? JSON.parse(rawVer) : JSON.parse(JSON.stringify(DEFAULT_VERSIONS));
 
-                // Ensure v2.0.2 changelog entry is registered after upgrade
-                if (!versions.some(v => v.version === 'v2.0.2')) {
+                // Ensure v2.0.3 changelog entry is registered after upgrade
+                if (!versions.some(v => v.version === 'v2.0.3')) {
                     versions.unshift(DEFAULT_VERSIONS[0]);
                 }
 
@@ -2201,7 +2202,7 @@
            9. VERSION CHANGELOG & EXPORT / BACKUP
         ===================================================================== */
         function syncVersionBadges() {
-            const latest = versions[0]?.version || 'v2.0.2';
+            const latest = versions[0]?.version || 'v2.0.3';
             document.querySelectorAll('.js-app-ver').forEach(el => { el.textContent = latest; });
         }
 
@@ -2274,7 +2275,7 @@
         function backupJSON() {
             const payload = {
                 app: 'ระบบใบอนุญาตก่อสร้าง (อ.๑) และขุดดิน-ถมดิน (ด.๒) ทต.ห้วยสัก',
-                version: versions[0]?.version || 'v2.0.2',
+                version: versions[0]?.version || 'v2.0.3',
                 developer: 'สมานชัย ปินใจ (ผู้ช่วยนายช่างโยธา กองช่าง ทต.ห้วยสัก)',
                 exportedAt: new Date().toISOString(),
                 o1List,
