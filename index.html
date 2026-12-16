@@ -870,6 +870,289 @@
                                 </div>
                             </div>
 
+                            <!-- เลขที่ใบรับรอง & สถานะ -->
+                            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 mb-1">เลขที่ใบรับรอง *</label>
+                                    <input type="text" id="o5-no" required placeholder="เช่น 001" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 mb-1">ปี พ.ศ. *</label>
+                                    <input type="text" id="o5-year" required placeholder="เช่น 2569" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 mb-1">สถานะผู้ได้รับใบรับรอง</label>
+                                    <select id="o5-holder-role" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm bg-white">
+                                        <option value="เจ้าของอาคาร">เจ้าของอาคาร</option>
+                                        <option value="ผู้ครอบครองอาคาร">ผู้ครอบครองอาคาร</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 mb-1">สถานะเอกสาร</label>
+                                    <select id="o5-status" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm bg-white">
+                                        <option value="อนุมัติแล้ว">อนุมัติแล้ว</option>
+                                        <option value="รอดำเนินการ">รอดำเนินการ</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <!-- ข้อมูลผู้ได้รับใบรับรอง & อ้างอิงใบอนุญาต -->
+                            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-4">
+                                <div class="text-sm font-bold text-slate-900">ข้อมูลผู้ได้รับใบรับรอง และการอ้างอิงใบอนุญาต</div>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+                                    <div class="lg:col-span-2">
+                                        <label class="block text-xs font-bold text-slate-700 mb-1">ชื่อ-สกุล ผู้ได้รับใบรับรอง *</label>
+                                        <input type="text" id="o5-holder" required placeholder="นาย/นาง/นางสาว..." class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm bg-white">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-bold text-slate-700 mb-1">บ้านเลขที่</label>
+                                        <input type="text" id="o5-holder-house" placeholder="-" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm bg-white">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-bold text-slate-700 mb-1">ตรอก/ซอย</label>
+                                        <input type="text" id="o5-holder-soi" placeholder="-" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm bg-white">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-bold text-slate-700 mb-1">ถนน / หมู่ที่</label>
+                                        <div class="grid grid-cols-2 gap-2">
+                                            <input type="text" id="o5-holder-road" placeholder="ถนน" class="w-full px-2.5 py-2 rounded-xl border border-slate-300 text-sm bg-white">
+                                            <input type="text" id="o5-holder-moo" placeholder="หมู่" class="w-full px-2.5 py-2 rounded-xl border border-slate-300 text-sm bg-white">
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                                    <div>
+                                        <label class="block text-xs font-bold text-slate-700 mb-1">ตำบล / แขวง</label>
+                                        <input type="text" id="o5-holder-tambon" placeholder="ห้วยสัก" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm bg-white">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-bold text-slate-700 mb-1">อำเภอ / เขต</label>
+                                        <input type="text" id="o5-holder-amphoe" placeholder="เมืองเชียงราย" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm bg-white">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-bold text-slate-700 mb-1">จังหวัด</label>
+                                        <input type="text" id="o5-holder-province" placeholder="เชียงราย" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm bg-white">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-bold text-slate-700 mb-1">รหัสไปรษณีย์</label>
+                                        <input type="text" id="o5-holder-zip" placeholder="57000" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm bg-white">
+                                    </div>
+                                </div>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                                    <div>
+                                        <label class="block text-xs font-bold text-slate-700 mb-1">ได้ทำการ *</label>
+                                        <input type="text" id="o5-action" required value="ก่อสร้างอาคาร" placeholder="ก่อสร้างอาคาร / ดัดแปลงอาคาร" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm bg-white">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-bold text-slate-700 mb-1">ในใบอนุญาตเลขที่ (อ.๑)</label>
+                                        <input type="text" id="o5-ref-permit" placeholder="เช่น 172/2565" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm bg-white">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-bold text-slate-700 mb-1">ใบรับแจ้งเลขที่ (ถ้ามี)</label>
+                                        <input type="text" id="o5-ref-notice" value="-" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm bg-white">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-bold text-slate-700 mb-1">ลงวันที่ (วันที่ออกใบอนุญาต)</label>
+                                        <input type="date" id="o5-ref-date" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm bg-white">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- ข้อ ๑ รายละเอียดอาคาร (๑)-(๓) -->
+                            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-3">
+                                <div class="text-sm font-bold text-slate-900">ข้อ ๑. รายละเอียดอาคาร (ข้อ (๑) – (๓))</div>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-2.5 p-3 bg-white rounded-xl border border-slate-200">
+                                    <div class="lg:col-span-2">
+                                        <label class="block text-[11px] font-bold text-slate-600 mb-1">(๑) ชนิดอาคาร *</label>
+                                        <input type="text" id="o5-b1-type" required placeholder="เช่น ค.ส.ล. 2 ชั้น" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-sm">
+                                    </div>
+                                    <div>
+                                        <label class="block text-[11px] font-bold text-slate-600 mb-1">จำนวน</label>
+                                        <input type="text" id="o5-b1-count" value="1 หลัง" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-sm">
+                                    </div>
+                                    <div>
+                                        <label class="block text-[11px] font-bold text-slate-600 mb-1">เพื่อใช้เป็น</label>
+                                        <input type="text" id="o5-b1-use" placeholder="อาคารพาณิชย์" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-sm">
+                                    </div>
+                                    <div>
+                                        <label class="block text-[11px] font-bold text-slate-600 mb-1">พื้นที่อาคาร/ความยาว</label>
+                                        <input type="text" id="o5-b1-area" placeholder="320 ตารางเมตร" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-sm">
+                                    </div>
+                                    <div>
+                                        <label class="block text-[11px] font-bold text-slate-600 mb-1">ที่จอดรถ (คัน)</label>
+                                        <input type="text" id="o5-b1-park" value="-" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-sm">
+                                    </div>
+                                </div>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-2.5 p-3 bg-white rounded-xl border border-slate-200">
+                                    <div class="lg:col-span-2">
+                                        <label class="block text-[11px] font-bold text-slate-600 mb-1">(๒) ชนิดอาคาร (ถ้ามี)</label>
+                                        <input type="text" id="o5-b2-type" value="-" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-sm">
+                                    </div>
+                                    <div>
+                                        <label class="block text-[11px] font-bold text-slate-600 mb-1">จำนวน</label>
+                                        <input type="text" id="o5-b2-count" value="-" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-sm">
+                                    </div>
+                                    <div>
+                                        <label class="block text-[11px] font-bold text-slate-600 mb-1">เพื่อใช้เป็น</label>
+                                        <input type="text" id="o5-b2-use" value="-" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-sm">
+                                    </div>
+                                    <div>
+                                        <label class="block text-[11px] font-bold text-slate-600 mb-1">พื้นที่อาคาร/ความยาว</label>
+                                        <input type="text" id="o5-b2-area" value="-" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-sm">
+                                    </div>
+                                    <div>
+                                        <label class="block text-[11px] font-bold text-slate-600 mb-1">ที่จอดรถ (คัน)</label>
+                                        <input type="text" id="o5-b2-park" value="-" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-sm">
+                                    </div>
+                                </div>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-2.5 p-3 bg-white rounded-xl border border-slate-200">
+                                    <div class="lg:col-span-2">
+                                        <label class="block text-[11px] font-bold text-slate-600 mb-1">(๓) ชนิดอาคาร (ถ้ามี)</label>
+                                        <input type="text" id="o5-b3-type" value="-" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-sm">
+                                    </div>
+                                    <div>
+                                        <label class="block text-[11px] font-bold text-slate-600 mb-1">จำนวน</label>
+                                        <input type="text" id="o5-b3-count" value="-" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-sm">
+                                    </div>
+                                    <div>
+                                        <label class="block text-[11px] font-bold text-slate-600 mb-1">เพื่อใช้เป็น</label>
+                                        <input type="text" id="o5-b3-use" value="-" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-sm">
+                                    </div>
+                                    <div>
+                                        <label class="block text-[11px] font-bold text-slate-600 mb-1">พื้นที่อาคาร/ความยาว</label>
+                                        <input type="text" id="o5-b3-area" value="-" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-sm">
+                                    </div>
+                                    <div>
+                                        <label class="block text-[11px] font-bold text-slate-600 mb-1">ที่จอดรถ (คัน)</label>
+                                        <input type="text" id="o5-b3-park" value="-" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-sm">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- สถานที่ตั้งอาคารและเอกสารสิทธิ์ -->
+                            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-4">
+                                <div class="text-sm font-bold text-slate-900">สถานที่ตั้งอาคาร เจ้าของอาคาร และเอกสารสิทธิ์ที่ดิน</div>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                                    <div>
+                                        <label class="block text-xs font-bold text-slate-700 mb-1">บ้านเลขที่</label>
+                                        <input type="text" id="o5-site-house" value="-" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm bg-white">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-bold text-slate-700 mb-1">ตรอก/ซอย</label>
+                                        <input type="text" id="o5-site-soi" value="-" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm bg-white">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-bold text-slate-700 mb-1">ถนน</label>
+                                        <input type="text" id="o5-site-road" value="-" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm bg-white">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-bold text-slate-700 mb-1">หมู่ที่ (ต.ห้วยสัก 1-30)</label>
+                                        <select id="o5-site-moo" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm bg-white js-moo-select"></select>
+                                    </div>
+                                </div>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                                    <div>
+                                        <label class="block text-xs font-bold text-slate-700 mb-1">ตำบล / แขวง</label>
+                                        <input type="text" id="o5-site-tambon" value="ห้วยสัก" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm bg-white">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-bold text-slate-700 mb-1">อำเภอ / เขต</label>
+                                        <input type="text" id="o5-site-amphoe" value="เมืองเชียงราย" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm bg-white">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-bold text-slate-700 mb-1">จังหวัด</label>
+                                        <input type="text" id="o5-site-province" value="เชียงราย" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm bg-white">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-bold text-slate-700 mb-1">รหัสไปรษณีย์</label>
+                                        <input type="text" id="o5-site-zip" value="57000" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm bg-white">
+                                    </div>
+                                </div>
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                                    <div>
+                                        <label class="block text-xs font-bold text-slate-700 mb-1">โดยมี ... เป็นเจ้าของอาคาร</label>
+                                        <div class="flex gap-1.5">
+                                            <input type="text" id="o5-building-owner" placeholder="ชื่อเจ้าของอาคาร" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white">
+                                            <button type="button" onclick="document.getElementById('o5-building-owner').value = document.getElementById('o5-holder').value" class="px-2.5 py-2 bg-slate-200 hover:bg-slate-300 text-slate-700 rounded-xl text-xs font-bold shrink-0">ใช้ชื่อเดิม</button>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-bold text-slate-700 mb-1">หรือ ... เป็นผู้ครอบครองอาคาร</label>
+                                        <input type="text" id="o5-building-occupant" value="-" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm bg-white">
+                                    </div>
+                                </div>
+                                <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
+                                    <div>
+                                        <label class="block text-xs font-bold text-slate-700 mb-1">ประเภทเอกสารสิทธิ์</label>
+                                        <select id="o5-deed-type" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm bg-white">
+                                            <option value="โฉนดที่ดิน">โฉนดที่ดิน</option>
+                                            <option value="น.ส. 3">น.ส. 3</option>
+                                            <option value="น.ส. 3 ก.">น.ส. 3 ก.</option>
+                                            <option value="ส.ค. 1">ส.ค. 1</option>
+                                            <option value="อื่น ๆ">อื่น ๆ</option>
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-bold text-slate-700 mb-1">ระบุอื่น ๆ (ถ้าเลือกอื่น ๆ)</label>
+                                        <input type="text" id="o5-deed-other" placeholder="-" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm bg-white">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-bold text-slate-700 mb-1">เลขที่เอกสารสิทธิ์ *</label>
+                                        <input type="text" id="o5-deed-no" required placeholder="เช่น 24891" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm bg-white">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-bold text-slate-700 mb-1">เป็นที่ดินของ (เจ้าของที่ดิน)</label>
+                                        <div class="flex gap-1.5">
+                                            <input type="text" id="o5-land-owner" placeholder="ชื่อเจ้าของที่ดิน" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white">
+                                            <button type="button" onclick="document.getElementById('o5-land-owner').value = document.getElementById('o5-holder').value" class="px-2.5 py-2 bg-slate-200 hover:bg-slate-300 text-slate-700 rounded-xl text-xs font-bold shrink-0">ใช้ชื่อเดิม</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- ข้อ ๒ (๒) เงื่อนไขเพิ่มเติม & วันที่ออกใบรับรอง -->
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">ข้อ ๒ (๒) เงื่อนไขเพิ่มเติม (ถ้ามี)</label>
+                                <textarea id="o5-cond2" rows="2" placeholder="ระบุเงื่อนไขเพิ่มเติม หรือเว้นว่างไว้เพื่อพิมพ์เส้นประเปล่า 4 บรรทัด..." class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm"></textarea>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 mb-1">ออกให้ ณ วันที่ *</label>
+                                    <input type="date" id="o5-issue-date" required class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 mb-1">ผู้ลงนามอนุญาต</label>
+                                    <select id="o5-signatory" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm bg-white js-signatory-select"></select>
+                                </div>
+                            </div>
+
+                            <div class="flex flex-wrap items-center justify-end gap-3 pt-4 border-t border-slate-200">
+                                <button type="button" onclick="openRegistryFromSidebar('o5')" class="px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-bold">ยกเลิก</button>
+                                <button type="submit" class="px-6 py-2.5 rounded-xl bg-indigo-700 hover:bg-indigo-800 text-white text-sm font-bold shadow flex items-center gap-2">
+                                    <i class="fa-solid fa-floppy-disk"></i> บันทึกใบรับรอง อ.๕
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </section>
+
+                <!-- ==================== TAB 3: FORM ด.๒ (ขุดดิน-ถมดิน) ==================== -->
+                <section id="view-form-d2" class="hidden space-y-5">
+                    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6">
+                        <div class="flex flex-wrap items-center justify-between gap-3 pb-4 mb-5 border-b border-slate-200">
+                            <div>
+                                <h2 id="d2-form-heading" class="text-lg font-bold text-slate-900">แบบฟอร์มออกใบรับแจ้งการขุดดินหรือถมดิน (แบบ ด.๒)</h2>
+                                <p class="text-xs text-slate-500">ตามพระราชบัญญัติการขุดดินและถมดิน พ.ศ. ๒๕๔๓</p>
+                            </div>
+                            <button onclick="openRegistryFromSidebar('d2')" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">
+                                <i class="fa-solid fa-arrow-left mr-1"></i> กลับทะเบียน ด.๒
+                            </button>
+                        </div>
+
+                        <form id="form-d2" onsubmit="saveD2(event)" class="space-y-6">
+                            <input type="hidden" id="d2-id">
+
                             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                                 <div>
                                     <label class="block text-xs font-bold text-slate-700 mb-1">ประเภทงาน *</label>
@@ -1170,7 +1453,7 @@
         /* =====================================================================
            1. CONSTANTS, DEFAULT LOGOS (INLINE SVG) & SEED DATA
         ===================================================================== */
-        const APP_VERSION = 'v2.1.1';
+        const APP_VERSION = 'v2.1.2';
 
         const STORAGE_KEYS = {
             O1: 'huaisak_v2_o1_permits',
@@ -1216,6 +1499,7 @@
         ];
 
         const CHANGELOG_LIST = [
+            { version: 'v2.1.2', date: '16 ธ.ค. 2569', notes: 'แก้ไขโครงสร้างฟอร์มแบบ อ.๕ และส่วนหัวแบบ ด.๒ (view-form-d2) ที่หลุดหายไป ทำให้กดปุ่ม อ.๑, อ.๕, ด.๒ และเมนูทั้งหมดกลับมาใช้งานได้ปกติ 100%' },
             { version: 'v2.1.1', date: '16 ธ.ค. 2569', notes: 'เพิ่มฟีเจอร์ดึงข้อมูลจากใบอนุญาต อ.๑ มาใส่ในแบบฟอร์ม อ.๕ อัตโนมัติ (ทั้งจากช่องเลือกในหน้าฟอร์ม อ.๕ และปุ่มลัด "ออก อ.๕" ในทะเบียนคุม อ.๑) คัดลอกชื่อ ที่อยู่ อาคาร เอกสารสิทธิ์ และเลขที่อ้างอิงให้ครบถ้วน' },
             { version: 'v2.1.0', date: '16 ธ.ค. 2569', notes: 'เพิ่มระบบแบบ อ.๕ (ใบรับรองการก่อสร้าง การดัดแปลง หรือการเคลื่อนย้ายอาคารประเภทควบคุมการใช้) ครบชุด: ทะเบียนคุมแยกอิสระ ฟอร์มบันทึกข้อมูล ส่งออก Excel (CSV) สำรอง JSON และพิมพ์เอกสารราชการ A4 ครบ 3 หน้าตรงตามต้นฉบับ พร้อมลายน้ำและเลขไทย' },
             { version: 'v2.0.13', date: '16 ธ.ค. 2569', notes: 'ซ่อม Syntax Error ในฟังก์ชัน buildOfficialO1 (กู้คืนตัวแปรกล่องติ๊กเอกสารสิทธิ์และปีกกาปิดฟังก์ชัน) ทำให้ปุ่มพิมพ์ A4 และระบบทั้งหมดกลับมาใช้งานได้ปกติ 100%' },
@@ -1505,7 +1789,8 @@
             };
 
             tabs.forEach(t => {
-                document.getElementById('view-' + t).classList.toggle('hidden', t !== tab);
+                const el = document.getElementById('view-' + t);
+                if (el) el.classList.toggle('hidden', t !== tab);
             });
 
             if (tab === 'form-o1') setSidebarActive('nav-form-o1');
