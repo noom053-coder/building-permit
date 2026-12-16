@@ -213,7 +213,7 @@
                 <div class="mt-3 flex items-center justify-between text-xs bg-slate-800/90 px-3 py-1.5 rounded-lg border border-slate-700">
                     <span class="text-slate-300">ระบบ อ.๑ และ ด.๒</span>
                     <button onclick="openVersionModal()" class="px-2 py-0.5 rounded bg-emeraldgov-600 hover:bg-emeraldgov-500 text-white font-bold transition-colors" title="ดูประวัติเวอร์ชั่น">
-                        <span class="js-app-ver">v2.0.9</span>
+                        <span class="js-app-ver">v2.0.11</span>
                     </button>
                 </div>
             </div>
@@ -255,7 +255,7 @@
                         <i class="fa-solid fa-code-branch w-5 text-center text-emeraldgov-400"></i>
                         <span>ประวัติเวอร์ชั่น</span>
                     </span>
-                    <span class="js-app-ver px-2 py-0.5 rounded-full bg-slate-800 text-emeraldgov-300 text-xs font-bold">v2.0.9</span>
+                    <span class="js-app-ver px-2 py-0.5 rounded-full bg-slate-800 text-emeraldgov-300 text-xs font-bold">v2.0.11</span>
                 </button>
             </nav>
 
@@ -286,7 +286,7 @@
                 <div class="flex items-center gap-2 shrink-0">
                     <button onclick="openVersionModal()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emeraldgov-50 hover:bg-emeraldgov-100 text-emeraldgov-800 border border-emeraldgov-200 text-xs font-bold transition-colors">
                         <i class="fa-solid fa-tag text-emeraldgov-600"></i>
-                        <span class="js-app-ver">v2.0.9</span>
+                        <span class="js-app-ver">v2.0.11</span>
                     </button>
                 </div>
             </header>
@@ -928,7 +928,7 @@
                         <div class="flex items-center gap-4">
                             <div class="text-right">
                                 <div class="text-xs text-slate-400">เวอร์ชั่นปัจจุบัน</div>
-                                <div class="text-2xl font-extrabold text-emeraldgov-400 js-app-ver">v2.0.9</div>
+                                <div class="text-2xl font-extrabold text-emeraldgov-400 js-app-ver">v2.0.11</div>
                             </div>
                             <button onclick="openVersionModal()" class="px-4 py-2.5 bg-white text-slate-900 hover:bg-emeraldgov-50 text-xs font-bold rounded-xl shadow transition-colors">
                                 ดู Changelog
@@ -946,7 +946,7 @@
                     <span class="font-semibold text-slate-700">จัดทำโดย สมานชัย ปินใจ • ผู้ช่วยนายช่างโยธา กองช่าง ทต.ห้วยสัก</span>
                     <span>•</span>
                     <button onclick="openVersionModal()" class="px-2 py-0.5 rounded-full bg-slate-100 hover:bg-emeraldgov-100 hover:text-emeraldgov-800 font-bold text-slate-700">
-                        <span class="js-app-ver">v2.0.9</span>
+                        <span class="js-app-ver">v2.0.11</span>
                     </button>
                 </div>
             </footer>
@@ -1045,7 +1045,7 @@
         /* =====================================================================
            1. CONSTANTS, DEFAULT LOGOS (INLINE SVG) & SEED DATA
         ===================================================================== */
-        const APP_VERSION = 'v2.0.9';
+        const APP_VERSION = 'v2.0.11';
 
         const STORAGE_KEYS = {
             O1: 'huaisak_v2_o1_permits',
@@ -1090,6 +1090,8 @@
         ];
 
         const CHANGELOG_LIST = [
+            { version: 'v2.0.11', date: '16 ธ.ค. 2569', notes: 'จัดตำแหน่งบล็อกลงนามผู้อนุญาตในแบบ อ.๑ และ ด.๒ ด้วยตาราง 3 คอลัมน์ชุดเดียว ให้ (ลายมือชื่อ) ชิดเส้นประพอดี และจัดชื่อ-ตำแหน่งกึ่งกลางแนวเดียวกันอย่างกระชับ' },
+            { version: 'v2.0.10', date: '16 ธ.ค. 2569', notes: 'แก้ไขปัญหาระบบไม่โหลดข้อมูลและกดปุ่มไม่ได้ เพิ่มการตรวจสอบข้อมูลใน localStorage และระบบป้องกัน Error ตอนเริ่มต้นโปรแกรม' },
             { version: 'v2.0.9', date: '16 ธ.ค. 2569', notes: 'แก้ไข Error โครงสร้างโค้ดหน้า 1 (ท้ายข้อ ๒) และหน้า 2 (ข้อ ๔) ของแบบ อ.๑ ที่ขาดหายไป ทำให้กลับมาแสดงตัวอย่าง พิมพ์ A4 และส่งออก Word (.doc) ได้สมบูรณ์ 100%' },
             { version: 'v2.0.8', date: '16 ธ.ค. 2569', notes: 'จัดแนวข้อ ๓. ให้คำว่า "มี" เส้นประ และข้อความด้านหลังตรงกันทุกบรรทัด และปรับระยะห่าง-การจัดเรียงบล็อกลงนามผู้อนุญาตหน้า ๒ ให้สวยงามตามระเบียบงานสารบรรณ' },
             { version: 'v2.0.7', date: '16 ธ.ค. 2569', notes: 'ย้ายส่วนหมายเหตุหน้า 2 ของแบบ อ.๑ ไปชิดมุมซ้ายล่างของกระดาษ A4 ถาวร และจัดข้อ ๒.๑–๒.๓ ในหน้า 1 เป็น 2 บรรทัดสมดุล ไม่ตัดคำว่า "ตารางเมตร" แยกบรรทัด' },
@@ -1202,15 +1204,20 @@
                 const rawD2 = localStorage.getItem(STORAGE_KEYS.D2);
                 const rawSig = localStorage.getItem(STORAGE_KEYS.SIGS);
 
-                o1List = rawO1 ? JSON.parse(rawO1) : JSON.parse(JSON.stringify(SAMPLE_O1));
-                d2List = rawD2 ? JSON.parse(rawD2) : JSON.parse(JSON.stringify(SAMPLE_D2));
-                signatories = rawSig ? JSON.parse(rawSig) : JSON.parse(JSON.stringify(DEFAULT_SIGNATORIES));
+                const parsedO1 = rawO1 ? JSON.parse(rawO1) : null;
+                const parsedD2 = rawD2 ? JSON.parse(rawD2) : null;
+                const parsedSig = rawSig ? JSON.parse(rawSig) : null;
+
+                o1List = Array.isArray(parsedO1) ? parsedO1 : JSON.parse(JSON.stringify(SAMPLE_O1));
+                d2List = Array.isArray(parsedD2) ? parsedD2 : JSON.parse(JSON.stringify(SAMPLE_D2));
+                signatories = (Array.isArray(parsedSig) && parsedSig.length > 0) ? parsedSig : JSON.parse(JSON.stringify(DEFAULT_SIGNATORIES));
 
                 const savedGaruda = localStorage.getItem(STORAGE_KEYS.GARUDA);
                 const savedSeal = localStorage.getItem(STORAGE_KEYS.SEAL);
                 if (savedGaruda) logos.garuda = savedGaruda;
                 if (savedSeal) logos.seal = savedSeal;
             } catch (err) {
+                console.warn('Resetting corrupted storage to defaults:', err);
                 o1List = JSON.parse(JSON.stringify(SAMPLE_O1));
                 d2List = JSON.parse(JSON.stringify(SAMPLE_D2));
                 signatories = JSON.parse(JSON.stringify(DEFAULT_SIGNATORIES));
@@ -2049,32 +2056,34 @@
                         <div style="padding-left:2.35cm;">ออกให้ ณ วันที่ &nbsp;<strong>${f(issue.day)}</strong> &nbsp;เดือน &nbsp;<strong>${f(issue.month)}</strong> &nbsp;พ.ศ.<strong>${f(issue.year)}</strong></div>
                     </div>
 
-                    <div style="display:flex; justify-content:flex-end; margin-top:22px; margin-bottom:20px;">
-                        <div style="width:9.4cm; line-height:1.55;">
-                            <table style="border-collapse:collapse; width:100%; border:none;">
-                                <tr>
-                                    <td style="white-space:nowrap; vertical-align:bottom; padding:0;">(ลายมือชื่อ)</td>
-                                    <td style="width:5.2cm; vertical-align:bottom; padding:0 2px;"><span class="doc-blank-fixed" style="width:5.2cm;">&nbsp;</span></td>
-                                    <td style="white-space:nowrap; vertical-align:bottom; padding:0;">ผู้อนุญาต</td>
-                                </tr>
-                                <tr>
-                                    <td style="padding:2px 0 0 0;"></td>
-                                    <td style="text-align:center; white-space:nowrap; padding:2px 0 0 0;">( ${escapeHtml(sig.name)} )</td>
-                                    <td style="padding:2px 0 0 0;"></td>
-                                </tr>
-                            </table>
-                            <table style="border-collapse:collapse; margin-left:0.55cm; margin-top:2px; border:none;">
-                                <tr>
-                                    <td style="width:1.8cm; white-space:nowrap; vertical-align:top; padding:0;">ตำแหน่ง</td>
-                                    <td style="white-space:nowrap; vertical-align:top; padding:0;">${escapeHtml(sig.pos1)}</td>
-                                </tr>
-                                ${sig.pos2 ? `<tr><td style="padding:0;"></td><td style="white-space:nowrap; vertical-align:top; padding:0;">${escapeHtml(sig.pos2)}</td></tr>` : ''}
-                                <tr>
-                                    <td style="padding:0;"></td>
-                                    <td style="white-space:nowrap; vertical-align:top; padding:0;">เจ้าพนักงานท้องถิ่นผู้อนุญาต</td>
-                                </tr>
-                            </table>
-                        </div>
+                    <div style="display:flex; justify-content:flex-end; margin-top:20px; margin-bottom:20px; padding-right:0.3cm;">
+                        <table style="border-collapse:collapse; width:auto; border:none; line-height:1.42;">
+                            <tr>
+                                <td style="text-align:right; white-space:nowrap; vertical-align:bottom; padding:0 3px 0 0;">(ลายมือชื่อ)</td>
+                                <td style="width:5.4cm; vertical-align:bottom; padding:0;"><span class="doc-blank-fixed" style="width:5.4cm; display:block;">&nbsp;</span></td>
+                                <td style="text-align:left; white-space:nowrap; vertical-align:bottom; padding:0 0 0 3px;">ผู้อนุญาต</td>
+                            </tr>
+                            <tr>
+                                <td style="padding:3px 0 0 0;"></td>
+                                <td style="text-align:center; white-space:nowrap; padding:3px 0 0 0;">( ${escapeHtml(sig.name)} )</td>
+                                <td style="padding:3px 0 0 0;"></td>
+                            </tr>
+                            <tr>
+                                <td style="text-align:right; white-space:nowrap; vertical-align:top; padding:2px 6px 0 0;">ตำแหน่ง</td>
+                                <td style="text-align:center; white-space:nowrap; vertical-align:top; padding:2px 0 0 0;">${escapeHtml(sig.pos1)}</td>
+                                <td style="padding:2px 0 0 0;"></td>
+                            </tr>
+                            ${sig.pos2 ? `<tr>
+                                <td style="padding:0;"></td>
+                                <td style="text-align:center; white-space:nowrap; vertical-align:top; padding:0;">${escapeHtml(sig.pos2)}</td>
+                                <td style="padding:0;"></td>
+                            </tr>` : ''}
+                            <tr>
+                                <td style="padding:0;"></td>
+                                <td style="text-align:center; white-space:nowrap; vertical-align:top; padding:0;">เจ้าพนักงานท้องถิ่นผู้อนุญาต</td>
+                                <td style="padding:0;"></td>
+                            </tr>
+                        </table>
                     </div>
                 </div>
 
@@ -2228,32 +2237,34 @@
                     ออกให้ ณ วันที่ &nbsp;<strong>${f(issue.day)}</strong> &nbsp;เดือน &nbsp;<strong>${f(issue.month)}</strong> &nbsp;พ.ศ.<strong>${f(issue.year)}</strong>
                 </div>
 
-                <div style="display:flex; justify-content:flex-end; margin-top:18px;">
-                    <div style="width:9.4cm; line-height:1.55;">
-                        <table style="border-collapse:collapse; width:100%; border:none;">
-                            <tr>
-                                <td style="white-space:nowrap; vertical-align:bottom; padding:0;">(ลายมือชื่อ)</td>
-                                <td style="width:5.2cm; vertical-align:bottom; padding:0 2px;"><span class="doc-blank-fixed" style="width:5.2cm;">&nbsp;</span></td>
-                                <td style="white-space:nowrap; vertical-align:bottom; padding:0;">&nbsp;</td>
-                            </tr>
-                            <tr>
-                                <td style="padding:2px 0 0 0;"></td>
-                                <td style="text-align:center; white-space:nowrap; padding:2px 0 0 0;">( ${escapeHtml(sig.name)} )</td>
-                                <td style="padding:2px 0 0 0;"></td>
-                            </tr>
-                        </table>
-                        <table style="border-collapse:collapse; margin-left:0.55cm; margin-top:2px; border:none;">
-                            <tr>
-                                <td style="width:1.8cm; white-space:nowrap; vertical-align:top; padding:0;">ตำแหน่ง</td>
-                                <td style="white-space:nowrap; vertical-align:top; padding:0;">${escapeHtml(sig.pos1)}</td>
-                            </tr>
-                            ${sig.pos2 ? `<tr><td style="padding:0;"></td><td style="white-space:nowrap; vertical-align:top; padding:0;">${escapeHtml(sig.pos2)}</td></tr>` : ''}
-                            <tr>
-                                <td style="padding:0;"></td>
-                                <td style="white-space:nowrap; vertical-align:top; padding:0;">เจ้าพนักงานท้องถิ่น</td>
-                            </tr>
-                        </table>
-                    </div>
+                <div style="display:flex; justify-content:flex-end; margin-top:18px; padding-right:0.3cm;">
+                    <table style="border-collapse:collapse; width:auto; border:none; line-height:1.42;">
+                        <tr>
+                            <td style="text-align:right; white-space:nowrap; vertical-align:bottom; padding:0 3px 0 0;">(ลายมือชื่อ)</td>
+                            <td style="width:5.4cm; vertical-align:bottom; padding:0;"><span class="doc-blank-fixed" style="width:5.4cm; display:block;">&nbsp;</span></td>
+                            <td style="text-align:left; white-space:nowrap; vertical-align:bottom; padding:0 0 0 3px;">&nbsp;</td>
+                        </tr>
+                        <tr>
+                            <td style="padding:3px 0 0 0;"></td>
+                            <td style="text-align:center; white-space:nowrap; padding:3px 0 0 0;">( ${escapeHtml(sig.name)} )</td>
+                            <td style="padding:3px 0 0 0;"></td>
+                        </tr>
+                        <tr>
+                            <td style="text-align:right; white-space:nowrap; vertical-align:top; padding:2px 6px 0 0;">ตำแหน่ง</td>
+                            <td style="text-align:center; white-space:nowrap; vertical-align:top; padding:2px 0 0 0;">${escapeHtml(sig.pos1)}</td>
+                            <td style="padding:2px 0 0 0;"></td>
+                        </tr>
+                        ${sig.pos2 ? `<tr>
+                            <td style="padding:0;"></td>
+                            <td style="text-align:center; white-space:nowrap; vertical-align:top; padding:0;">${escapeHtml(sig.pos2)}</td>
+                            <td style="padding:0;"></td>
+                        </tr>` : ''}
+                        <tr>
+                            <td style="padding:0;"></td>
+                            <td style="text-align:center; white-space:nowrap; vertical-align:top; padding:0;">เจ้าพนักงานท้องถิ่น</td>
+                            <td style="padding:0;"></td>
+                        </tr>
+                    </table>
                 </div>
             </div>`;
         }
@@ -2458,17 +2469,28 @@
         /* =====================================================================
            10. INITIALIZATION
         ===================================================================== */
-        window.addEventListener('DOMContentLoaded', () => {
-            document.querySelectorAll('.js-app-ver').forEach(el => {
-                el.textContent = APP_VERSION;
-            });
-            loadAllData();
-            populateSelects();
-            renderDashboardStats();
-            renderO1Table();
-            renderD2Table();
-            renderSettingsUI();
-        });
+        function initApp() {
+            try {
+                document.querySelectorAll('.js-app-ver').forEach(el => {
+                    el.textContent = APP_VERSION;
+                });
+                loadAllData();
+                populateSelects();
+                renderDashboardStats();
+                renderO1Table();
+                renderD2Table();
+                renderSettingsUI();
+            } catch (err) {
+                console.error('Initialization error:', err);
+                showToast('เกิดข้อผิดพลาดในการโหลดข้อมูล กรุณารีเฟรชหน้าเว็บ', true);
+            }
+        }
+
+        if (document.readyState === 'loading') {
+            window.addEventListener('DOMContentLoaded', initApp);
+        } else {
+            initApp();
+        }
     </script>
 </body>
 </html>
