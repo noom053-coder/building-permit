@@ -1,0 +1,326 @@
+<!-- ... existing code ... -->
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+<!-- ... existing code ... -->
+            <div class="flex items-center gap-2">
+                <button onclick="openVersionModal()" class="px-2.5 py-1 rounded-full bg-emeraldgov-700/90 border border-emeraldgov-500/50 text-[11px] font-bold text-emeraldgov-50 flex items-center gap-1">
+                    <span class="js-app-ver">v1.3.2</span>
+                </button>
+                <button onclick="toggleSidebar()" class="p-2 rounded-lg hover:bg-navy-700 focus:outline-none">
+<!-- ... existing code ... -->
+                    <button onclick="openVersionModal()" class="px-2 py-0.5 rounded-md bg-emeraldgov-600 hover:bg-emeraldgov-500 text-white font-bold text-[11px] shrink-0 transition-colors" title="คลิกเพื่อดูประวัติเวอร์ชั่น">
+                        <span class="js-app-ver">v1.3.2</span>
+                    </button>
+                </div>
+            </div>
+<!-- ... existing code ... -->
+                    <span class="flex items-center gap-3">
+                        <i class="fa-solid fa-code-branch w-5 text-center text-emeraldgov-400"></i>
+                        <span>ประวัติเวอร์ชั่น (Changelog)</span>
+                    </span>
+                    <span class="js-app-ver px-2 py-0.5 rounded-full bg-navy-900 text-emeraldgov-300 text-[11px] font-bold">v1.3.2</span>
+                </button>
+            </nav>
+
+            <div class="p-4 border-t border-navy-700/80 text-xs text-slate-400 space-y-1">
+                <div class="flex items-center justify-between">
+                    <span>บันทึกข้อมูลอัตโนมัติ</span>
+                    <span id="storage-mode-badge" class="text-emerald-400 font-medium"><i class="fa-solid fa-circle text-[7px] mr-1"></i>กำลังเชื่อมต่อ...</span>
+                </div>
+                <p class="text-[11px] text-slate-300 font-medium">จัดทำโดย สมานชัย ปินใจ</p>
+                <p class="text-[11px] text-slate-400">ผู้ช่วยนายช่างโยธา กองช่าง ทต.ห้วยสัก • <span class="js-app-ver">v1.3.2</span></p>
+            </div>
+        </aside>
+<!-- ... existing code ... -->
+                <button onclick="openVersionModal()" class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emeraldgov-50 hover:bg-emeraldgov-100 text-emeraldgov-800 border border-emeraldgov-200 font-bold transition-colors" title="คลิกเพื่อดูและบันทึกประวัติเวอร์ชั่น">
+                    <i class="fa-solid fa-tag text-emeraldgov-600"></i>
+                    <span class="js-app-ver">v1.3.2</span>
+                    <span class="text-[11px] font-normal text-emeraldgov-700">(อัปเดต <span class="js-app-ver-date">16 ธ.ค. 2569</span>)</span>
+                </button>
+            </div>
+<!-- ... existing code ... -->
+                    <div class="flex flex-col sm:items-end gap-2 shrink-0 border-t md:border-t-0 pt-3 md:pt-0 border-white/15">
+                        <div class="text-xs text-slate-300">เวอร์ชั่นปัจจุบัน</div>
+                        <div class="text-2xl font-extrabold text-emeraldgov-300 js-app-ver">v1.3.2</div>
+                        <button onclick="openVersionModal()" class="px-4 py-2 bg-white text-navy-900 hover:bg-emeraldgov-50 text-xs font-bold rounded-xl shadow transition-colors">
+<!-- ... existing code ... -->
+                    <span class="text-slate-300">|</span>
+                    <button onclick="openVersionModal()" class="px-2.5 py-0.5 rounded-full bg-slate-200/70 hover:bg-emeraldgov-100 hover:text-emeraldgov-800 font-bold text-slate-700 transition-colors">
+                        <span class="js-app-ver">v1.3.2</span> (<span class="js-app-ver-date">16 ธ.ค. 2569</span>)
+                    </button>
+                </div>
+            </footer>
+<!-- ... existing code ... -->
+                <div class="p-4 rounded-xl bg-emeraldgov-50 border border-emeraldgov-200 flex flex-wrap items-center justify-between gap-3">
+                    <div>
+                        <div class="text-xs font-semibold text-emeraldgov-700">เวอร์ชั่นที่กำลังใช้งาน</div>
+                        <div class="text-xl font-extrabold text-navy-900 mt-0.5"><span class="js-app-ver">v1.3.2</span> <span class="text-xs font-normal text-slate-500">(อัปเดตล่าสุด <span class="js-app-ver-date">16 ธ.ค. 2569</span>)</span></div>
+                    </div>
+<!-- ... existing code ... -->
+                        <select id="print-opt-fontsize" onchange="rerenderCurrentPrint()" class="bg-transparent font-bold outline-none text-emeraldgov-100">
+                            <option value="14" class="text-black">14pt</option>
+                            <option value="14.5" class="text-black">14.5pt</option>
+                            <option value="15" class="text-black">15pt</option>
+                            <option value="15.5" class="text-black">15.5pt</option>
+                            <option value="16" class="text-black" selected>16pt</option>
+                            <option value="17" class="text-black">17pt</option>
+                        </select>
+                    </div>
+                    <button id="btn-export-pdf" onclick="exportPrintPDF()" class="px-3.5 py-2 bg-rose-600 hover:bg-rose-500 text-white font-bold rounded-xl shadow flex items-center gap-1.5 transition-colors">
+                        <i class="fa-solid fa-file-pdf"></i> บันทึก PDF
+                    </button>
+                    <button onclick="exportPrintWord()" class="px-3.5 py-2 bg-blue-600 hover:bg-blue-500 text-white font-bold rounded-xl shadow flex items-center gap-1.5 transition-colors">
+                        <i class="fa-solid fa-file-word"></i> โหลด Word
+                    </button>
+                    <button onclick="printDocument()" class="px-3.5 py-2 bg-emeraldgov-600 hover:bg-emeraldgov-500 text-white font-bold rounded-xl shadow flex items-center gap-1.5 transition-colors">
+                        <i class="fa-solid fa-print"></i> สั่งพิมพ์
+                    </button>
+                    <button onclick="closeModal('modal-print')" class="px-3 py-2 bg-navy-700 hover:bg-navy-600 text-slate-200 rounded-xl">ปิด</button>
+                </div>
+            </div>
+<!-- ... existing code ... -->
+        const APP_META = {
+            defaultVersion: 'v1.3.2',
+            defaultDate: '16 ธ.ค. 2569',
+            developer: 'สมานชัย ปินใจ',
+            role: 'ผู้ช่วยนายช่างโยธา กองช่าง เทศบาลตำบลห้วยสัก',
+            organization: 'เทศบาลตำบลห้วยสัก อำเภอเมืองเชียงราย จังหวัดเชียงราย'
+        };
+
+        const DEFAULT_CHANGELOG = [
+            {
+                id: 'ver-132',
+                version: 'v1.3.2',
+                date: '16 ธ.ค. 2569',
+                author: 'สมานชัย ปินใจ',
+                isCurrent: true,
+                notes: 'เพิ่มปุ่มบันทึกไฟล์ PDF โดยตรง (html2pdf) และปุ่มดาวน์โหลดไฟล์ Word (.doc) ในหน้าพิมพ์ A4 พร้อมแก้ระบบส่งออก/ดาวน์โหลดให้ใช้งานได้เสถียรแม้ในโหมด Preview'
+            },
+            {
+                id: 'ver-131',
+                version: 'v1.3.1',
+                date: '16 ธ.ค. 2569',
+                author: 'สมานชัย ปินใจ',
+                isCurrent: false,
+                notes: 'ตั้งค่าแสดงตัวเลขไทย (๐-๙) เป็นค่าเริ่มต้นทั้งหมดในเอกสารพิมพ์ อ.๑ และ ด.๒ พร้อมยกระดับระบบบันทึกโลโก้และข้อมูลเป็นระบบฐานข้อมูลคลาวด์ + IndexedDB แก้ปัญหาโลโก้หายเมื่อรีโหลดหน้า'
+            },
+<!-- ... existing code ... -->
+                const vh = window.CloudStore ? await window.CloudStore.load(KEYS.VERSIONS) : null;
+                if (Array.isArray(vh) && vh.length > 0) {
+                    const parsedVh = vh;
+                    // Upgrade hooks
+                    if (!parsedVh.some(v => v.id === 'ver-131')) {
+                        parsedVh.unshift(DEFAULT_CHANGELOG[1]);
+                        agencySettings.thaiNumerals = true;
+                    }
+                    if (!parsedVh.some(v => v.id === 'ver-132')) {
+                        parsedVh.unshift(DEFAULT_CHANGELOG[0]);
+                    }
+                    versionHistory = parsedVh;
+                } else {
+<!-- ... existing code ... -->
+        function renderVersionTimeline() {
+            const container = document.getElementById('version-timeline');
+            container.innerHTML = versionHistory.map((item, idx) => {
+                const isLatest = idx === 0;
+                const isDefault = ['ver-132', 'ver-131', 'ver-130', 'ver-121', 'ver-120', 'ver-110', 'ver-100'].includes(item.id);
+                return `
+<!-- ... existing code ... -->
+                document.getElementById('print-title').textContent = `ตัวอย่างก่อนพิมพ์: แบบ ด.2 (${p.type}) เลขที่ ${p.no}/${p.year}`;
+                container.innerHTML = buildOfficialD2HTML(p, showPage2, useThai, fontSize);
+            }
+        }
+
+        function getCurrentDocFilename() {
+            if (!currentPrintCtx) return 'เอกสาร_ทต_ห้วยสัก';
+            if (currentPrintCtx.kind === 'O1') {
+                const p = buildingPermits.find(x => x.id === currentPrintCtx.id);
+                return p ? `ใบอนุญาต_อ1_${p.no}_${p.year}` : 'ใบอนุญาต_อ1';
+            } else {
+                const p = earthworkPermits.find(x => x.id === currentPrintCtx.id);
+                return p ? `ใบรับแจ้ง_ด2_${p.type}_${p.no}_${p.year}` : 'ใบรับแจ้ง_ด2';
+            }
+        }
+
+        // สั่งพิมพ์เอกสาร (รองรับทั้งเบราว์เซอร์ปกติและแจ้งแนะนำหาก Preview บล็อก window.print)
+        function printDocument() {
+            try {
+                // เปิดหน้าต่างใหม่สำหรับพิมพ์โดยสร้างโครงสร้างผ่าน DOM ล้วน (ไม่มีแท็ก html/head/body ในสตริง JS)
+                const content = document.getElementById('print-sheets-container').innerHTML;
+                const printWin = window.open('', '_blank', 'width=900,height=1000');
+                if (printWin) {
+                    const doc = printWin.document;
+                    doc.title = getCurrentDocFilename();
+                    doc.head.innerHTML = '';
+
+                    const metaCharset = doc.createElement('meta');
+                    metaCharset.setAttribute('charset', 'UTF-8');
+                    doc.head.appendChild(metaCharset);
+
+                    document.querySelectorAll('style, link[rel="stylesheet"]').forEach(el => {
+                        try { doc.head.appendChild(el.cloneNode(true)); } catch (e) {}
+                    });
+
+                    const extraStyle = doc.createElement('style');
+                    extraStyle.textContent = 'body { background: #fff !important; margin: 0 !important; padding: 0 !important; } .a4-sheet { box-shadow: none !important; margin: 0 auto !important; }';
+                    doc.head.appendChild(extraStyle);
+
+                    doc.body.innerHTML = content;
+
+                    setTimeout(() => {
+                        try {
+                            printWin.focus();
+                            printWin.print();
+                        } catch (e) {}
+                    }, 500);
+                    return;
+                }
+            } catch (e) {
+                console.warn('Popup print fallback:', e);
+            }
+            // Fallback ใช้ window.print() ในหน้าปัจจุบัน
+            try {
+                window.print();
+                showToast('เปิดหน้าต่างพิมพ์แล้ว (หากไม่ขึ้นในโหมด Preview ให้กดปุ่ม "บันทึก PDF" หรือ "โหลด Word" แทน)');
+            } catch (err) {
+                showToast('โหมด Preview บล็อกการพิมพ์โดยตรง กรุณากดปุ่ม "บันทึก PDF" หรือ "โหลด Word" แทนครับ', 'error');
+            }
+        }
+
+        // โหลดไลบรารี html2pdf แบบตรวจสอบความปลอดภัยเฉพาะตอนกดใช้งาน (ป้องกัน SyntaxError หาก CDN ถูกบล็อก)
+        async function loadHtml2PdfSafely() {
+            if (window.html2pdf) return true;
+            const urls = [
+                'https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js',
+                'https://cdn.jsdelivr.net/npm/html2pdf.js@0.10.1/dist/html2pdf.bundle.min.js'
+            ];
+            for (const url of urls) {
+                try {
+                    const res = await fetch(url);
+                    if (!res.ok) continue;
+                    const code = await res.text();
+                    // ตรวจสอบว่าไฟล์ที่ได้เป็น JavaScript จริง ไม่ใช่หน้าเว็บ HTML แจ้งข้อผิดพลาด
+                    if (!code || code.trim().startsWith('<')) continue;
+                    const blob = new Blob([code], { type: 'application/javascript' });
+                    const blobUrl = URL.createObjectURL(blob);
+                    await new Promise((resolve, reject) => {
+                        const s = document.createElement('script');
+                        s.src = blobUrl;
+                        s.onload = () => { URL.revokeObjectURL(blobUrl); resolve(); };
+                        s.onerror = () => { URL.revokeObjectURL(blobUrl); reject(new Error('load failed')); };
+                        document.head.appendChild(s);
+                    });
+                    if (window.html2pdf) return true;
+                } catch (e) {
+                    console.warn('Skip PDF CDN:', url, e);
+                }
+            }
+            return false;
+        }
+
+        // ส่งออกเป็นไฟล์ PDF ขนาด A4 โดยตรงด้วย html2pdf.js
+        async function exportPrintPDF() {
+            const btn = document.getElementById('btn-export-pdf');
+            const container = document.getElementById('print-sheets-container');
+            if (!container) return;
+
+            const origHtml = btn.innerHTML;
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> กำลังสร้าง PDF...';
+
+            try {
+                const loaded = await loadHtml2PdfSafely();
+                if (!loaded || !window.html2pdf) {
+                    showToast('โหมดนี้ไม่สามารถโหลดตัวสร้าง PDF ได้ กรุณากดปุ่ม "โหลด Word" (.doc) เพื่อเปิดพิมพ์แทนครับ', 'error');
+                    return;
+                }
+
+                // สร้างสำเนาที่ถอดเงาและระยะห่างออกเพื่อให้ได้หน้า A4 พอดี
+                const clone = container.cloneNode(true);
+                clone.style.background = '#ffffff';
+                clone.querySelectorAll('.a4-sheet').forEach(sheet => {
+                    sheet.style.boxShadow = 'none';
+                    sheet.style.margin = '0';
+                });
+
+                const opt = {
+                    margin: 0,
+                    filename: `${getCurrentDocFilename()}.pdf`,
+                    image: { type: 'jpeg', quality: 0.98 },
+                    html2canvas: { scale: 2, useCORS: true, logging: false, letterRendering: true },
+                    jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' },
+                    pagebreak: { mode: ['css', 'legacy'] }
+                };
+
+                await html2pdf().set(opt).from(clone).save();
+                showToast(`บันทึกไฟล์ ${getCurrentDocFilename()}.pdf เรียบร้อยแล้ว`);
+            } catch (err) {
+                console.error('PDF Export Error:', err);
+                showToast('ไม่สามารถสร้าง PDF ในหน้านี้ได้ กรุณาลองกดปุ่ม "โหลด Word" แทนครับ', 'error');
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = origHtml;
+            }
+        }
+
+        // ส่งออกเป็นไฟล์ Word (.doc) เปิดแก้ไขและสั่งพิมพ์ใน Microsoft Word ได้ทันที
+        function exportPrintWord() {
+            const content = document.getElementById('print-sheets-container').innerHTML;
+            const fontSize = document.getElementById('print-opt-fontsize').value || 16;
+            const lt = String.fromCharCode(60);
+            const wordCss = [
+                '@page { size: A4 portrait; margin: 1.8cm 2cm 1.5cm 2.5cm; }',
+                'body { font-family: "TH Sarabun New", "TH SarabunPSK", "Sarabun", sans-serif; font-size: ' + fontSize + 'pt; line-height: 1.45; color: #000; }',
+                '.a4-sheet { width: 100%; background: #fff; }',
+                '.page-break { page-break-after: always; }',
+                '.text-center { text-align: center; }',
+                '.text-left { text-align: left; }',
+                '.font-bold { font-weight: bold; }',
+                '.font-semibold { font-weight: 600; }',
+                '.saraban-indent { text-indent: 2.5cm; }',
+                '.saraban-justify { text-align: justify; }',
+                '.doc-fill, .doc-fill-left { border-bottom: 1px dotted #000; padding: 0 6px; }',
+                '.strike-opt { text-decoration: line-through; }',
+                '.pl-6 { padding-left: 1.5cm; }',
+                '.pl-8 { padding-left: 2cm; }',
+                '.grid { width: 100%; }'
+            ].join('\n');
+
+            // ประกอบแท็กเอกสาร Word โดยไม่ให้มีแท็ก head/body/html ตรง ๆ ในสคริปต์ (ป้องกันระบบ Preview แทรกสคริปต์ผิดตำแหน่ง)
+            const wordHtml = [
+                lt + "html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>",
+                lt + 'head>',
+                lt + 'meta charset="utf-8">',
+                lt + 'title>' + getCurrentDocFilename() + lt + '/title>',
+                lt + 'style>' + wordCss + lt + '/style>',
+                lt + '/head>',
+                lt + 'body>' + content + lt + '/body>',
+                lt + '/html>'
+            ].join('\n');
+
+            const blob = new Blob(['\uFEFF', wordHtml], { type: 'application/msword;charset=utf-8' });
+            downloadBlob(blob, `${getCurrentDocFilename()}.doc`);
+            showToast(`ดาวน์โหลดไฟล์ ${getCurrentDocFilename()}.doc เรียบร้อยแล้ว`);
+        }
+
+        // Exact Official A4 Template 1: แบบ อ.๑ (Thai Saraban Standard)
+<!-- ... existing code ... -->
+        // Export CSV & JSON
+        function downloadBlob(blob, filename) {
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = filename;
+            a.style.display = 'none';
+            document.body.appendChild(a);
+            a.click();
+            setTimeout(() => {
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+            }, 5000);
+        }
+
+        function exportO1CSV() {
+<!-- ... existing code ... -->
