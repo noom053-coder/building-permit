@@ -2696,6 +2696,13 @@
                     ownerName = targetRec?.holder || '-';
                     typeLabel = 'แบบ อ.๕';
                     o5List = o5List.filter(x => x.id !== id);
+                } else {
+                    targetRec = d2List.find(x => x.id === id);
+                    ownerName = targetRec?.applicant || '-';
+                    typeLabel = `แบบ ด.๒ (${targetRec?.type || ''})`;
+                    d2List = d2List.filter(x => x.id !== id);
+                }
+
                 let createdTrashId = null;
                 if (targetRec) {
                     const trashEntry = {
