@@ -412,6 +412,10 @@
                                 <button id="tab-btn-d2" onclick="switchRegistryTab('d2')" class="px-4 py-3 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center gap-2 bg-white text-slate-700 border border-slate-300 hover:bg-amber-50 hover:border-amber-300 transition-all">
                                     <i class="fa-solid fa-mound text-amber-600"></i>
                                     <span>ทะเบียน ด.๒ (ขุดดิน-ถมดิน)</span>
+                                    <span id="tab-count-d2" class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 text-xs">0</span>
+                                </button>
+                            </div>
+
                             <!-- JSON Backup / Restore & Trash -->
                             <div class="flex flex-wrap items-center gap-2">
                                 <button onclick="openTrashModal()" class="px-3.5 py-2.5 bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-700 text-xs font-bold rounded-xl flex items-center gap-1.5 transition-colors" title="ดูข้อมูลที่ถูกลบและกู้คืน">
@@ -1493,13 +1497,14 @@
     <div id="toast" class="no-print fixed bottom-5 right-5 z-50 hidden items-center gap-2.5 px-4 py-3 rounded-xl shadow-lg text-sm font-bold text-white bg-slate-900">
         <i id="toast-icon" class="fa-solid fa-circle-check text-emeraldgov-400"></i>
         <span id="toast-text">บันทึกเรียบร้อย</span>
+        <button id="toast-action-btn" class="hidden ml-2 px-2.5 py-1 rounded-lg bg-emeraldgov-600 hover:bg-emeraldgov-500 text-white text-xs font-bold transition-colors whitespace-nowrap">กู้คืนทันที</button>
     </div>
 
     <script>
         /* =====================================================================
            1. CONSTANTS, DEFAULT LOGOS (INLINE SVG) & SEED DATA
         ===================================================================== */
-        const APP_VERSION = 'v2.1.3';
+        const APP_VERSION = 'v2.1.4';
 
         const STORAGE_KEYS = {
             O1: 'huaisak_v2_o1_permits',
@@ -1546,6 +1551,7 @@
         ];
 
         const CHANGELOG_LIST = [
+            { version: 'v2.1.4', date: '16 ธ.ค. 2569', notes: 'แก้ไขแท็กปิดปุ่มทะเบียน ด.๒ และตัวนับ tab-count-d2 ที่ตกหล่น ทำให้ตารางและปุ่มทั้งหมดกลับมาทำงานได้ 100%, เพิ่มปุ่ม "กู้คืนทันที" บนแถบแจ้งเตือนหลังลบข้อมูล และรองรับการกู้คืนไฟล์ JSON สำรองรายการที่ลบโดยตรง' },
             { version: 'v2.1.3', date: '16 ธ.ค. 2569', notes: 'เพิ่มระบบสำรองข้อมูลอัตโนมัติเมื่อลบ (ถังขยะสำรอง) สำหรับแบบ อ.๑, อ.๕ และ ด.๒ สามารถกดดูประวัติข้อมูลที่ลบ กู้คืนกลับเข้าทะเบียนคุม ดาวน์โหลดไฟล์สำรอง JSON เฉพาะรายการหรือทั้งหมด และเลือกดาวน์โหลดไฟล์สำรองอัตโนมัติขณะยืนยันการลบได้' },
             { version: 'v2.1.2', date: '16 ธ.ค. 2569', notes: 'แก้ไขโครงสร้างฟอร์มแบบ อ.๕ และส่วนหัวแบบ ด.๒ (view-form-d2) ที่หลุดหายไป ทำให้กดปุ่ม อ.๑, อ.๕, ด.๒ และเมนูทั้งหมดกลับมาใช้งานได้ปกติ 100%' },
             { version: 'v2.1.1', date: '16 ธ.ค. 2569', notes: 'เพิ่มฟีเจอร์ดึงข้อมูลจากใบอนุญาต อ.๑ มาใส่ในแบบฟอร์ม อ.๕ อัตโนมัติ (ทั้งจากช่องเลือกในหน้าฟอร์ม อ.๕ และปุ่มลัด "ออก อ.๕" ในทะเบียนคุม อ.๑) คัดลอกชื่อ ที่อยู่ อาคาร เอกสารสิทธิ์ และเลขที่อ้างอิงให้ครบถ้วน' },
@@ -1905,18 +1911,71 @@
         }
 
         let toastTimer = null;
-        function showToast(msg, isError = false) {
+        function showToast(msg, isError = false, actionLabel = '', actionCallback = null) {
             const t = document.getElementById('toast');
             const icon = document.getElementById('toast-icon');
+            const actionBtn = document.getElementById('toast-action-btn');
             document.getElementById('toast-text').textContent = msg;
             icon.className = isError ? 'fa-solid fa-triangle-exclamation text-rose-400' : 'fa-solid fa-circle-check text-emeraldgov-400';
+
+            if (actionBtn) {
+                if (actionLabel && typeof actionCallback === 'function') {
+                    actionBtn.textContent = actionLabel;
+                    actionBtn.classList.remove('hidden');
+                    actionBtn.onclick = () => {
+                        actionCallback();
+                        actionBtn.classList.add('hidden');
+                    };
+                } else {
+                    actionBtn.classList.add('hidden');
+                    actionBtn.onclick = null;
+                }
+            }
+
             t.classList.remove('hidden');
             t.classList.add('flex');
             clearTimeout(toastTimer);
             toastTimer = setTimeout(() => {
                 t.classList.add('hidden');
                 t.classList.remove('flex');
-            }, 3200);
+                if (actionBtn) actionBtn.classList.add('hidden');
+            }, actionLabel ? 6500 : 3200);
+        }
+
+        /* =====================================================================
+           5. DASHBOARD & SEPARATED TABLES (NO FEE)
+        ===================================================================== */
+        function renderDashboardStats() {
+            const totalO1 = o1List.length;
+            const totalO5 = o5List.length;
+            const totalD2Dig = d2List.filter(x => x.type === 'ขุดดิน').length;
+            const totalD2Fill = d2List.filter(x => x.type === 'ถมดิน').length;
+            const totalD2 = d2List.length;
+
+            const approvedO1 = o1List.filter(x => x.status === 'อนุมัติแล้ว').length;
+            const approvedO5 = o5List.filter(x => x.status === 'อนุมัติแล้ว').length;
+            const approvedD2 = d2List.filter(x => x.result === 'valid').length;
+            const totalApproved = approvedO1 + approvedO5 + approvedD2;
+            const totalPending = (totalO1 + totalO5 + totalD2) - totalApproved;
+
+            const setText = (id, val) => {
+                const el = document.getElementById(id);
+                if (el) el.textContent = val;
+            };
+
+            setText('stat-o1', totalO1);
+            setText('stat-o5', totalO5);
+            setText('stat-d2-total', totalD2);
+            setText('stat-d2-sub', `ขุดดิน ${totalD2Dig} รายการ • ถมดิน ${totalD2Fill} รายการ`);
+            setText('stat-approved', totalApproved);
+            setText('stat-pending-sub', `รอดำเนินการ ${totalPending} รายการ`);
+
+            setText('tab-count-o1', totalO1);
+            setText('tab-count-o5', totalO5);
+            setText('tab-count-d2', totalD2);
+
+            setText('sidebar-trash-count', trashList.length);
+            setText('toolbar-trash-count', trashList.length);
         }
 
         /* =====================================================================
@@ -2637,13 +2696,7 @@
                     ownerName = targetRec?.holder || '-';
                     typeLabel = 'แบบ อ.๕';
                     o5List = o5List.filter(x => x.id !== id);
-                } else {
-                    targetRec = d2List.find(x => x.id === id);
-                    ownerName = targetRec?.applicant || '-';
-                    typeLabel = `แบบ ด.๒ (${targetRec?.type || ''})`;
-                    d2List = d2List.filter(x => x.id !== id);
-                }
-
+                let createdTrashId = null;
                 if (targetRec) {
                     const trashEntry = {
                         trashId: 'trash-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
@@ -2654,6 +2707,7 @@
                         deletedAt: new Date().toISOString(),
                         record: JSON.parse(JSON.stringify(targetRec))
                     };
+                    createdTrashId = trashEntry.trashId;
                     trashList.unshift(trashEntry);
 
                     if (dlChk && dlChk.checked) {
@@ -2667,7 +2721,12 @@
                 renderO1Table();
                 renderO5Table();
                 renderD2Table();
-                showToast(`ลบและสำรองเลขที่ ${docNo} ไว้ในถังขยะสำรองเรียบร้อยแล้ว`);
+                showToast(
+                    `ลบและสำรองเลขที่ ${docNo} ไว้ในถังขยะสำรองแล้ว`,
+                    false,
+                    createdTrashId ? 'กู้คืนทันที' : '',
+                    createdTrashId ? () => restoreFromTrash(createdTrashId) : null
+                );
             };
             const m = document.getElementById('modal-confirm');
             m.classList.remove('hidden');
@@ -3708,6 +3767,26 @@
             reader.onload = () => {
                 try {
                     const data = JSON.parse(reader.result);
+                    if (data.backupType === 'deleted_record_backup' && data.record && data.kind) {
+                        const rec = JSON.parse(JSON.stringify(data.record));
+                        if (data.kind === 'O1') {
+                            if (o1List.some(x => x.id === rec.id)) rec.id = 'o1-' + Date.now();
+                            o1List.unshift(rec);
+                        } else if (data.kind === 'O5') {
+                            if (o5List.some(x => x.id === rec.id)) rec.id = 'o5-' + Date.now();
+                            o5List.unshift(rec);
+                        } else if (data.kind === 'D2') {
+                            if (d2List.some(x => x.id === rec.id)) rec.id = 'd2-' + Date.now();
+                            d2List.unshift(rec);
+                        }
+                        persistData();
+                        renderDashboardStats();
+                        renderO1Table();
+                        renderO5Table();
+                        renderD2Table();
+                        showToast(`กู้คืนข้อมูลจากไฟล์สำรองเลขที่ ${data.docNo || ''} กลับเข้าทะเบียนคุมแล้ว`);
+                        return;
+                    }
                     if (Array.isArray(data.o1List)) o1List = data.o1List;
                     if (Array.isArray(data.o5List)) o5List = data.o5List;
                     if (Array.isArray(data.d2List)) d2List = data.d2List;
