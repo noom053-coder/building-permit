@@ -55,14 +55,14 @@
         .a4-sheet {
             width: 210mm;
             min-height: 297mm;
-            padding: 1.8cm 2cm 1.5cm 2.5cm;
+            padding: 1.5cm 1.8cm 1.2cm 2.2cm;
             margin: 0 auto 24px auto;
             background: #ffffff;
             color: #000000;
             box-shadow: 0 10px 30px rgba(15, 23, 42, 0.22);
             box-sizing: border-box;
             font-family: 'TH Sarabun New', 'TH SarabunPSK', 'Sarabun', sans-serif;
-            line-height: 1.48;
+            line-height: 1.45;
             position: relative;
         }
 
@@ -70,30 +70,33 @@
             text-indent: 2.5cm;
         }
 
+        .saraban-flow {
+            text-align: left;
+        }
+
         .saraban-justify {
-            text-align: justify;
-            text-justify: inter-cluster;
+            text-align: left;
         }
 
         .doc-fill {
             display: inline-block;
             text-indent: 0 !important;
-            text-align: center;
-            border-bottom: 1px dotted #000;
+            text-align: center !important;
+            border-bottom: 1px dotted #111;
             padding: 0 6px;
-            min-width: 36px;
-            line-height: 1.2;
+            min-width: 35px;
+            line-height: 1.25;
             vertical-align: baseline;
         }
 
         .doc-fill-left {
             display: inline-block;
             text-indent: 0 !important;
-            text-align: left;
-            border-bottom: 1px dotted #000;
+            text-align: left !important;
+            border-bottom: 1px dotted #111;
             padding: 0 6px;
             min-width: 60px;
-            line-height: 1.2;
+            line-height: 1.25;
             vertical-align: baseline;
         }
 
@@ -180,7 +183,7 @@
                 <div class="mt-3 flex items-center justify-between text-xs bg-navy-800/90 px-3 py-1.5 rounded-lg border border-navy-700">
                     <span class="text-slate-300">ระบบ อ.๑ และ ด.๒</span>
                     <button onclick="openVersionModal()" class="px-2 py-0.5 rounded bg-emeraldgov-600 hover:bg-emeraldgov-500 text-white font-bold transition-colors" title="ดูประวัติเวอร์ชั่น">
-                        <span class="js-app-ver">v2.0.1</span>
+                        <span class="js-app-ver">v2.0.2</span>
                     </button>
                 </div>
             </div>
@@ -208,7 +211,7 @@
                             <i class="fa-solid fa-code-branch w-5 text-center text-emeraldgov-400"></i>
                             <span>ประวัติเวอร์ชั่น</span>
                         </span>
-                        <span class="js-app-ver px-2 py-0.5 rounded-full bg-navy-800 text-emeraldgov-300 text-xs font-bold">v2.0.1</span>
+                        <span class="js-app-ver px-2 py-0.5 rounded-full bg-navy-800 text-emeraldgov-300 text-xs font-bold">v2.0.2</span>
                     </button>
                 </div>
             </nav>
@@ -240,7 +243,7 @@
                 <div class="flex items-center gap-2 shrink-0">
                     <button onclick="openVersionModal()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emeraldgov-50 hover:bg-emeraldgov-100 text-emeraldgov-800 border border-emeraldgov-200 text-xs font-bold transition-colors">
                         <i class="fa-solid fa-tag text-emeraldgov-600"></i>
-                        <span class="js-app-ver">v2.0.1</span>
+                        <span class="js-app-ver">v2.0.2</span>
                     </button>
                 </div>
             </header>
@@ -861,7 +864,7 @@
                         <div class="flex items-center gap-4">
                             <div class="text-right">
                                 <div class="text-xs text-slate-400">เวอร์ชั่นปัจจุบัน</div>
-                                <div class="text-2xl font-extrabold text-emeraldgov-400 js-app-ver">v2.0.1</div>
+                                <div class="text-2xl font-extrabold text-emeraldgov-400 js-app-ver">v2.0.2</div>
                             </div>
                             <button onclick="openVersionModal()" class="px-4 py-2.5 bg-white text-navy-900 hover:bg-emeraldgov-50 text-xs font-bold rounded-xl shadow transition-colors">
                                 ดู Changelog
@@ -881,7 +884,7 @@
                     <span>ผู้ช่วยนายช่างโยธา กองช่าง ทต.ห้วยสัก</span>
                     <span>•</span>
                     <button onclick="openVersionModal()" class="px-2 py-0.5 rounded-full bg-slate-100 hover:bg-emeraldgov-100 hover:text-emeraldgov-800 font-bold text-slate-700">
-                        <span class="js-app-ver">v2.0.1</span>
+                        <span class="js-app-ver">v2.0.2</span>
                     </button>
                 </div>
             </footer>
@@ -1037,6 +1040,7 @@
         ];
 
         const DEFAULT_VERSIONS = [
+            { id: 'v202', version: 'v2.0.2', date: '16 ธ.ค. 2569', notes: 'จัดระเบียบหน้าพิมพ์เอกสาร อ.๑ และ ด.๒ ใหม่ตามต้นฉบับ Word ยกเลิกการยืดช่องไฟ จัดข้อความกึ่งกลางเส้นประ และเพิ่มเส้นประครบทุกช่องในข้อ ๒–๓' },
             { id: 'v201', version: 'v2.0.1', date: '16 ธ.ค. 2569', notes: 'จัดระเบียบหน้าพิมพ์เอกสาร A4 (อ.๑/ด.๒): แก้บั๊ก text-indent ดันตัวหนังสือในเส้นประชิดขวา ปรับความกว้างเส้นประให้สมดุล และปรับแถบเครื่องมือ Print Preview ให้แสดงครบทุกปุ่มไม่ล้นขอบจอ' },
             { id: 'v200', version: 'v2.0.0', date: '16 ธ.ค. 2569', notes: 'Clean Rebuild ฉบับสมบูรณ์สำหรับ GitHub Pages: จัดหน้าสารบรรณ อ.๑/ด.๒, เลขไทยเริ่มต้น, บันทึกโลโก้ถาวร (localStorage + IndexedDB), พิมพ์ A4 และโหลด Word (.doc)' },
             { id: 'v130', version: 'v1.3.0', date: '16 ธ.ค. 2569', notes: 'ปรับช่องกรอกที่อยู่ 4 คอลัมน์เต็มความกว้าง และจัดระยะขอบกระดาษตามระเบียบงานสารบรรณ' },
@@ -1205,8 +1209,8 @@
                 signatories = rawSig ? JSON.parse(rawSig) : JSON.parse(JSON.stringify(DEFAULT_SIGNATORIES));
                 versions = rawVer ? JSON.parse(rawVer) : JSON.parse(JSON.stringify(DEFAULT_VERSIONS));
 
-                // Ensure v2.0.1 changelog entry is registered after upgrade
-                if (!versions.some(v => v.version === 'v2.0.1')) {
+                // Ensure v2.0.2 changelog entry is registered after upgrade
+                if (!versions.some(v => v.version === 'v2.0.2')) {
                     versions.unshift(DEFAULT_VERSIONS[0]);
                 }
 
@@ -1824,102 +1828,87 @@
             }).join(' ');
 
             const buildRow = (num, b) => `
-                <div class="pl-6 saraban-justify">
-                    ${f(num)} <span class="doc-pair">ชนิด <span class="doc-fill" style="min-width:95px;">${f(b.type)}</span></span>
-                    <span class="doc-pair">จำนวน <span class="doc-fill" style="min-width:30px;">${f(b.count)}</span> หลัง</span>
-                    <span class="doc-pair">เพื่อใช้เป็น <span class="doc-fill" style="min-width:95px;">${f(b.use)}</span></span>
-                    <span class="doc-pair">พื้นที่อาคาร/ความยาว <span class="doc-fill" style="min-width:50px;">${f(b.area)}</span> ตารางเมตร</span>
-                    โดยมีที่จอดรถ ที่กลับรถ และทางเข้าออกของรถ <span class="doc-pair">จำนวน <span class="doc-fill" style="min-width:28px;">${f(b.park)}</span> คัน</span>
-                    <span class="doc-pair">พื้นที่ <span class="doc-fill" style="min-width:42px;">${f(b.parkArea)}</span> ตารางเมตร</span>
+                <div class="pl-6 saraban-flow" style="margin-bottom:2px;">
+                    ${f(num)} ชนิด <span class="doc-fill" style="min-width:100px;">${f(b.type)}</span>
+                    จำนวน <span class="doc-fill" style="min-width:35px;">${f(b.count)}</span> หลัง
+                    เพื่อใช้เป็น <span class="doc-fill" style="min-width:105px;">${f(b.use)}</span>
+                    พื้นที่อาคาร/ความยาว <span class="doc-fill" style="min-width:55px;">${f(b.area)}</span> ตารางเมตร
+                    โดยมีที่จอดรถ ที่กลับรถ และทางเข้าออกของรถ จำนวน <span class="doc-fill" style="min-width:35px;">${f(b.park)}</span> คัน
+                    พื้นที่ <span class="doc-fill" style="min-width:50px;">${f(b.parkArea)}</span> ตารางเมตร
                 </div>`;
 
             const page1 = `
             <div class="a4-sheet" style="font-size:${fontSize}pt;">
                 <div style="text-align:right; font-weight:bold; margin-bottom:-18px;">แบบ อ.๑</div>
-                <div style="text-align:center; margin-bottom:6px;">
-                    <img src="${logos.garuda}" alt="ตราครุฑ" style="height:2.4cm; display:inline-block; object-fit:contain;">
+                <div style="text-align:center; margin-bottom:4px;">
+                    <img src="${logos.garuda}" alt="ตราครุฑ" style="height:2.2cm; display:inline-block; object-fit:contain;">
                 </div>
                 <div style="text-align:center; font-weight:bold; font-size:1.12em;">
                     ใบอนุญาตก่อสร้างอาคาร ดัดแปลงอาคาร หรือรื้อถอนอาคาร
                 </div>
-                <div style="text-align:center; margin-bottom:10px;">
-                    เลขที่ <span class="doc-fill" style="min-width:55px;">${f(p.no)}</span> / <span class="doc-fill" style="min-width:55px;">${f(p.year)}</span>
+                <div style="text-align:center; margin-bottom:8px;">
+                    เลขที่ <span class="doc-fill" style="min-width:60px;">${f(p.no)}</span> / <span class="doc-fill" style="min-width:60px;">${f(p.year)}</span>
                 </div>
 
-                <div class="saraban-indent saraban-justify" style="margin-bottom:6px;">
-                    อนุญาตให้ <span class="doc-fill" style="min-width:165px;">${f(p.owner)}</span> เจ้าของอาคาร <span class="doc-pair">อยู่บ้านเลขที่ <span class="doc-fill" style="min-width:45px;">${f(p.ownerHouse)}</span></span>
-                    <span class="doc-pair">ตรอก/ซอย <span class="doc-fill" style="min-width:95px;">${f(p.ownerSoi)}</span></span> <span class="doc-pair">ถนน <span class="doc-fill" style="min-width:55px;">${f(p.ownerRoad)}</span></span>
-                    <span class="doc-pair">หมู่ที่ <span class="doc-fill" style="min-width:34px;">${f(p.ownerMoo)}</span></span> <span class="doc-pair">ตำบล/แขวง <span class="doc-fill" style="min-width:80px;">${f(p.ownerTambon)}</span></span>
-                    <span class="doc-pair">อำเภอ/เขต <span class="doc-fill" style="min-width:90px;">${f(p.ownerAmphoe)}</span></span> <span class="doc-pair">จังหวัด <span class="doc-fill" style="min-width:100px;">${f(p.ownerProvince)}</span></span>
-                    <span class="doc-pair">รหัสไปรษณีย์ <span class="doc-fill" style="min-width:55px;">${f(p.ownerZip)}</span></span>
+                <div class="saraban-indent saraban-flow" style="margin-bottom:4px;">
+                    อนุญาตให้ <span class="doc-fill" style="min-width:170px;">${f(p.owner)}</span> เจ้าของอาคาร อยู่บ้านเลขที่ <span class="doc-fill" style="min-width:45px;">${f(p.ownerHouse)}</span>
+                    ตรอก/ซอย <span class="doc-fill" style="min-width:105px;">${f(p.ownerSoi)}</span> ถนน <span class="doc-fill" style="min-width:60px;">${f(p.ownerRoad)}</span>
+                    หมู่ที่ <span class="doc-fill" style="min-width:35px;">${f(p.ownerMoo)}</span> ตำบล/แขวง <span class="doc-fill" style="min-width:95px;">${f(p.ownerTambon)}</span>
+                    อำเภอ/เขต <span class="doc-fill" style="min-width:100px;">${f(p.ownerAmphoe)}</span> จังหวัด <span class="doc-fill" style="min-width:115px;">${f(p.ownerProvince)}</span>
+                    รหัสไปรษณีย์ <span class="doc-fill" style="min-width:60px;">${f(p.ownerZip)}</span>
                 </div>
 
-                <div class="saraban-indent saraban-justify" style="margin-bottom:6px;">
-                    <strong>ข้อ ๑.</strong> <span class="doc-pair">ทำการ <span class="doc-fill" style="min-width:75px;">${f(p.action)}</span></span>
-                    <span class="doc-pair">ที่บ้านเลขที่ <span class="doc-fill" style="min-width:42px;">${f(p.siteHouse)}</span></span> <span class="doc-pair">ตรอก/ซอย <span class="doc-fill" style="min-width:50px;">${f(p.siteSoi)}</span></span>
-                    <span class="doc-pair">ถนน <span class="doc-fill" style="min-width:50px;">${f(p.siteRoad)}</span></span> <span class="doc-pair">หมู่ที่ <span class="doc-fill" style="min-width:34px;">${f(p.siteMoo)}</span></span>
-                    <span class="doc-pair">ตำบล <span class="doc-fill" style="min-width:65px;">${f(p.siteTambon)}</span></span> <span class="doc-pair">อำเภอ <span class="doc-fill" style="min-width:90px;">${f(p.siteAmphoe)}</span></span>
-                    <span class="doc-pair">จังหวัด <span class="doc-fill" style="min-width:75px;">${f(p.siteProvince)}</span></span> <span class="doc-pair">รหัสไปรษณีย์ <span class="doc-fill" style="min-width:55px;">${f(p.siteZip)}</span></span>
-                    ในที่ดิน ${deedOpts} <span class="doc-pair">เลขที่ <span class="doc-fill" style="min-width:75px;">${f(p.deedNo)}</span></span>
-                    <span class="doc-pair">เป็นที่ดินของ <span class="doc-fill" style="min-width:155px;">${f(p.landOwner)}</span></span>
-                </div>
-                <div style="text-align:center; font-weight:bold; font-size:1.12em;">
-                    ใบอนุญาตก่อสร้างอาคาร ดัดแปลงอาคาร หรือรื้อถอนอาคาร
-                </div>
-                <div style="text-align:center; margin-bottom:10px;">
-                    เลขที่ <span class="doc-fill" style="min-width:65px;">${f(p.no)}</span> / <span class="doc-fill" style="min-width:65px;">${f(p.year)}</span>
-                </div>
-
-                <div class="saraban-indent saraban-justify" style="margin-bottom:6px;">
-                    อนุญาตให้ <span class="doc-fill" style="min-width:190px;">${f(p.owner)}</span> เจ้าของอาคาร อยู่บ้านเลขที่ <span class="doc-fill" style="min-width:55px;">${f(p.ownerHouse)}</span>
-                    ตรอก/ซอย <span class="doc-fill" style="min-width:115px;">${f(p.ownerSoi)}</span> ถนน <span class="doc-fill" style="min-width:75px;">${f(p.ownerRoad)}</span>
-                    หมู่ที่ <span class="doc-fill" style="min-width:40px;">${f(p.ownerMoo)}</span> ตำบล/แขวง <span class="doc-fill" style="min-width:95px;">${f(p.ownerTambon)}</span>
-                    อำเภอ/เขต <span class="doc-fill" style="min-width:105px;">${f(p.ownerAmphoe)}</span> จังหวัด <span class="doc-fill" style="min-width:115px;">${f(p.ownerProvince)}</span>
-                    รหัสไปรษณีย์ <span class="doc-fill" style="min-width:65px;">${f(p.ownerZip)}</span>
-                </div>
-
-                <div class="saraban-indent saraban-justify" style="margin-bottom:6px;">
+                <div class="saraban-indent saraban-flow" style="margin-bottom:4px;">
                     <strong>ข้อ ๑.</strong> ทำการ <span class="doc-fill" style="min-width:85px;">${f(p.action)}</span>
-                    ที่บ้านเลขที่ <span class="doc-fill" style="min-width:50px;">${f(p.siteHouse)}</span> ตรอก/ซอย <span class="doc-fill" style="min-width:65px;">${f(p.siteSoi)}</span>
-                    ถนน <span class="doc-fill" style="min-width:65px;">${f(p.siteRoad)}</span> หมู่ที่ <span class="doc-fill" style="min-width:40px;">${f(p.siteMoo)}</span>
-                    ตำบล <span class="doc-fill" style="min-width:75px;">${f(p.siteTambon)}</span> อำเภอ <span class="doc-fill" style="min-width:100px;">${f(p.siteAmphoe)}</span>
-                    จังหวัด <span class="doc-fill" style="min-width:85px;">${f(p.siteProvince)}</span> รหัสไปรษณีย์ <span class="doc-fill" style="min-width:65px;">${f(p.siteZip)}</span>
-                    ในที่ดิน ${deedOpts} เลขที่ <span class="doc-fill" style="min-width:90px;">${f(p.deedNo)}</span>
+                    ที่บ้านเลขที่ <span class="doc-fill" style="min-width:45px;">${f(p.siteHouse)}</span> ตรอก/ซอย <span class="doc-fill" style="min-width:55px;">${f(p.siteSoi)}</span>
+                    ถนน <span class="doc-fill" style="min-width:55px;">${f(p.siteRoad)}</span> หมู่ที่ <span class="doc-fill" style="min-width:35px;">${f(p.siteMoo)}</span>
+                    ตำบล <span class="doc-fill" style="min-width:95px;">${f(p.siteTambon)}</span> อำเภอ <span class="doc-fill" style="min-width:105px;">${f(p.siteAmphoe)}</span>
+                    จังหวัด <span class="doc-fill" style="min-width:95px;">${f(p.siteProvince)}</span> รหัสไปรษณีย์ <span class="doc-fill" style="min-width:60px;">${f(p.siteZip)}</span>
+                    ในที่ดิน ${deedOpts} เลขที่ <span class="doc-fill" style="min-width:85px;">${f(p.deedNo)}</span>
                     เป็นที่ดินของ <span class="doc-fill" style="min-width:170px;">${f(p.landOwner)}</span>
                 </div>
 
-                <div style="margin-bottom:6px;">
+                <div class="saraban-indent saraban-flow" style="margin-bottom:4px;">
+                    ทำการเคลื่อนย้ายอาคารในท้องที่ที่อยู่ในเขตอำนาจของเจ้าพนักงานท้องถิ่นที่อาคารจะทำการเคลื่อนย้ายตั้งอยู่ ไปยังบ้านเลขที่ <span class="doc-fill" style="min-width:45px;">&nbsp;</span>
+                    ตรอก/ซอย <span class="doc-fill" style="min-width:55px;">&nbsp;</span> ถนน <span class="doc-fill" style="min-width:55px;">&nbsp;</span>
+                    หมู่ที่ <span class="doc-fill" style="min-width:35px;">&nbsp;</span> ตำบล/แขวง <span class="doc-fill" style="min-width:75px;">&nbsp;</span>
+                    อำเภอ/เขต <span class="doc-fill" style="min-width:80px;">&nbsp;</span> จังหวัด <span class="doc-fill" style="min-width:80px;">&nbsp;</span>
+                    รหัสไปรษณีย์ <span class="doc-fill" style="min-width:55px;">&nbsp;</span> ในที่ดิน โฉนดที่ดิน น.ส.๓ น.ส.๓ ก. ส.ค.๑ อื่น ๆ เลขที่ <span class="doc-fill" style="min-width:70px;">&nbsp;</span>
+                    เป็นที่ดินของ <span class="doc-fill" style="min-width:120px;">&nbsp;</span>
+                </div>
+
+                <div style="margin-bottom:4px;">
                     <div class="saraban-indent"><strong>ข้อ ๒.</strong> เป็นอาคาร</div>
                     ${buildRow('๒.๑', p.b1)}
                     ${buildRow('๒.๒', p.b2)}
                     ${buildRow('๒.๓', p.b3)}
-                    <div class="pl-6">ตามแผนผังบริเวณ แบบแปลน รายการประกอบแบบแปลน และรายการคำนวณเลขที่ <span class="doc-fill" style="min-width:110px;">-</span> ที่แนบท้ายใบอนุญาตนี้</div>
+                    <div class="pl-6 saraban-flow">ตามแผนผังบริเวณ แบบแปลน รายการประกอบแบบแปลน และรายการคำนวณเลขที่ <span class="doc-fill" style="min-width:120px;">-</span> ที่แนบท้ายใบอนุญาตนี้</div>
                 </div>
 
-                <div class="saraban-indent" style="margin-bottom:6px;">
+                <div class="saraban-indent saraban-flow" style="margin-bottom:4px;">
                     <strong>ข้อ ๓.</strong> มี <span class="doc-fill" style="min-width:170px;">${f(p.supervisor)}</span> เป็นผู้ควบคุมงาน
                     และมี <span class="doc-fill" style="min-width:170px;">${f(p.designer)}</span> เป็นผู้ออกแบบและคำนวณ
                 </div>
 
-                <div class="saraban-justify" style="margin-bottom:8px;">
+                <div class="saraban-flow" style="margin-bottom:6px;">
                     <div class="saraban-indent"><strong>ข้อ ๔.</strong> ผู้ได้รับใบอนุญาตต้องปฏิบัติตามเงื่อนไข ดังต่อไปนี้</div>
                     <div class="pl-6">(๑) ผู้ได้รับใบอนุญาตต้องปฏิบัติตามหลักเกณฑ์ วิธีการ และเงื่อนไขตามที่กำหนดในกฎกระทรวง ซึ่งออกตามความในมาตรา ๘ (๑๑) แห่งพระราชบัญญัติควบคุมอาคาร พ.ศ. ๒๕๒๒ หรือข้อบัญญัติท้องถิ่นซึ่งออกตามความในมาตรา ๙ หรือมาตรา ๑๐ แห่งพระราชบัญญัติควบคุมอาคาร พ.ศ. ๒๕๒๒</div>
                     <div class="pl-6">(๒) <span class="doc-fill-left" style="min-width:88%;">${f(p.cond2 || '-')}</span></div>
                 </div>
 
-                <div class="saraban-indent" style="margin-top:8px;">
+                <div class="saraban-indent saraban-flow" style="margin-top:6px;">
                     ใบอนุญาตฉบับนี้ให้ใช้ได้ถึงวันที่ <span class="doc-fill" style="min-width:40px;">${f(expiry.day)}</span>
                     เดือน <span class="doc-fill" style="min-width:95px;">${f(expiry.month)}</span>
                     พ.ศ. <span class="doc-fill" style="min-width:55px;">${f(expiry.year)}</span>
                 </div>
-                <div class="saraban-indent" style="margin-bottom:14px;">
+                <div class="saraban-indent saraban-flow" style="margin-bottom:10px;">
                     ออกให้ ณ วันที่ <span class="doc-fill" style="min-width:40px;">${f(issue.day)}</span>
                     เดือน <span class="doc-fill" style="min-width:95px;">${f(issue.month)}</span>
                     พ.ศ. <span class="doc-fill" style="min-width:55px;">${f(issue.year)}</span>
                 </div>
 
-                <div style="display:flex; justify-content:flex-end; margin-top:10px; margin-bottom:10px;">
-                    <div style="width:55%; text-align:center; line-height:1.45;">
+                <div style="display:flex; justify-content:flex-end; margin-top:8px; margin-bottom:8px;">
+                    <div style="width:55%; text-align:center; line-height:1.4;">
                         <div>(ลายมือชื่อ).............................................................ผู้อนุญาต</div>
                         <div>( ${escapeHtml(sig.name)} )</div>
                         <div>ตำแหน่ง ${escapeHtml(sig.pos1)}</div>
@@ -1928,9 +1917,9 @@
                     </div>
                 </div>
 
-                <div style="font-size:0.84em; border-top:1px solid #ccc; padding-top:6px; line-height:1.35;">
+                <div style="font-size:0.8em; border-top:1px solid #ccc; padding-top:5px; line-height:1.3;">
                     <div><strong>หมายเหตุ</strong> ๑. ข้อความใดที่ไม่ต้องการให้ขีดฆ่า &nbsp;&nbsp; ๒. ใส่เครื่องหมาย ✓ ในช่อง □ หน้าข้อความที่ต้องการ</div>
-                    <div><strong>คำเตือน</strong> ๑. กรณียังมิได้แจ้งชื่อผู้ควบคุมงานก่อนเริ่มก่อสร้าง ต้องแจ้งตามแบบ น.๓ ต่อเจ้าพนักงานท้องถิ่น &nbsp; ๒. การบอกเลิกผู้ควบคุมงานต้องมีหนังสือแจ้งและระงับการดำเนินการไว้ก่อนจนกว่าจะมีผู้ควบคุมงานคนใหม่ &nbsp; ๓. อาคารประเภทควบคุมการใช้ต้องได้รับใบรับรองตามมาตรา ๓๒ ก่อนใช้อาคาร &nbsp; ๔. หากประสงค์ต่ออายุใบอนุญาตต้องยื่นคำขอก่อนใบอนุญาตสิ้นอายุ</div>
+                    <div><strong>คำเตือน</strong> ๑. กรณียังมิได้แจ้งชื่อผู้ควบคุมงานก่อนเริ่มก่อสร้าง ต้องแจ้งชื่อผู้ควบคุมงานตามแบบ น.๓ ต่อเจ้าพนักงานท้องถิ่น &nbsp; ๒. การบอกเลิกผู้ควบคุมงานต้องมีหนังสือแจ้งและระงับการดำเนินการไว้ก่อนจนกว่าจะมีผู้ควบคุมงานคนใหม่ &nbsp; ๓. ต้องแสดงที่จอดรถ ที่กลับรถ และทางเข้าออกของรถไว้ตามแผนผังบริเวณ &nbsp; ๔. อาคารประเภทควบคุมการใช้ต้องได้รับใบรับรองตามมาตรา ๓๒ วรรคสี่ ก่อนใช้อาคาร &nbsp; ๕. หากประสงค์จะขอต่ออายุใบอนุญาตจะต้องยื่นคำขอก่อนใบอนุญาตสิ้นอายุ</div>
                 </div>
             </div>`;
 
@@ -1988,28 +1977,28 @@
                     เลขที่ <span class="doc-fill" style="min-width:65px;">${f(p.no)}</span> / <span class="doc-fill" style="min-width:65px;">${f(p.year)}</span>
                 </div>
 
-                <div class="saraban-indent saraban-justify" style="margin-bottom:10px;">
-                    เจ้าพนักงานท้องถิ่นได้รับแจ้งจาก <span class="doc-fill" style="min-width:165px;">${f(p.applicant)}</span>
-                    <span class="doc-pair">ว่ามีความประสงค์จะทำการ${isKhud ? 'ขุดดินลึก' : 'ถมดินสูง'} <span class="doc-fill" style="min-width:48px;">${f(p.depth)}</span> เมตร</span>
-                    <span class="doc-pair">พื้นที่${isKhud ? 'ดินขุด' : 'ถมดิน'} <span class="doc-fill" style="min-width:80px;">${f(Number(p.area || 0).toLocaleString())}</span> ตารางเมตร</span>
-                    <span class="doc-pair">ในโฉนดที่ดิน เลขที่ <span class="doc-fill" style="min-width:95px;">${f(p.deedNo)}</span></span>
-                    <span class="doc-pair">หรือเอกสารสิทธิ์ในที่ดิน <span class="doc-fill" style="min-width:55px;">${f(p.otherDeed || '-')}</span></span>
-                    <span class="doc-pair">หมู่ที่ <span class="doc-fill" style="min-width:36px;">${f(p.moo)}</span></span> <span class="doc-pair">ตำบล/แขวง <span class="doc-fill" style="min-width:70px;">ห้วยสัก</span></span>
-                    <span class="doc-pair">อำเภอ/เขต <span class="doc-fill" style="min-width:90px;">เมืองเชียงราย</span></span> <span class="doc-pair">จังหวัด <span class="doc-fill" style="min-width:75px;">เชียงราย</span></span>
-                    <span class="doc-pair">ซึ่งอยู่ในเขต <span class="doc-fill" style="min-width:125px;">เทศบาลตำบลห้วยสัก</span></span>
-                    <span class="doc-pair">โดย <span class="doc-fill" style="min-width:155px;">${f(p.landOwner)}</span> เป็นเจ้าของที่ดิน</span>
-                    <span class="doc-pair">กำหนดแล้วเสร็จ <span class="doc-fill" style="min-width:42px;">${f(p.days)}</span> วัน</span>
-                    <span class="doc-pair">มี <span class="doc-fill" style="min-width:145px;">${f(p.designer)}</span></span> เป็นผู้ออกแบบและคำนวณ พร้อมเอกสารหลักฐานต่างๆ แล้ว
+                <div class="saraban-indent saraban-flow" style="margin-bottom:10px;">
+                    เจ้าพนักงานท้องถิ่นได้รับแจ้งจาก <span class="doc-fill" style="min-width:170px;">${f(p.applicant)}</span>
+                    ว่ามีความประสงค์จะทำการ${isKhud ? 'ขุดดินลึก' : 'ถมดินสูง'} <span class="doc-fill" style="min-width:50px;">${f(p.depth)}</span> เมตร
+                    พื้นที่${isKhud ? 'ดินขุด' : 'ถมดิน'} <span class="doc-fill" style="min-width:85px;">${f(Number(p.area || 0).toLocaleString())}</span> ตารางเมตร
+                    ในโฉนดที่ดิน เลขที่ <span class="doc-fill" style="min-width:100px;">${f(p.deedNo)}</span>
+                    หรือเอกสารสิทธิ์ในที่ดิน <span class="doc-fill" style="min-width:60px;">${f(p.otherDeed || '-')}</span>
+                    หมู่ที่ <span class="doc-fill" style="min-width:35px;">${f(p.moo)}</span> ตำบล/แขวง <span class="doc-fill" style="min-width:95px;">ห้วยสัก</span>
+                    อำเภอ/เขต <span class="doc-fill" style="min-width:105px;">เมืองเชียงราย</span> จังหวัด <span class="doc-fill" style="min-width:95px;">เชียงราย</span>
+                    ซึ่งอยู่ในเขต <span class="doc-fill" style="min-width:130px;">เทศบาลตำบลห้วยสัก</span>
+                    โดย <span class="doc-fill" style="min-width:170px;">${f(p.landOwner)}</span> เป็นเจ้าของที่ดิน
+                    กำหนดแล้วเสร็จ <span class="doc-fill" style="min-width:45px;">${f(p.days)}</span> วัน
+                    มี <span class="doc-fill" style="min-width:150px;">${f(p.designer)}</span> เป็นผู้ออกแบบและคำนวณ พร้อมเอกสารหลักฐานต่างๆ แล้ว
                 </div>
 
                 <div style="margin-bottom:10px;">
                     <div class="saraban-indent">เจ้าพนักงานท้องถิ่นได้ตรวจสอบปรากฏว่า</div>
-                    <div class="pl-6 saraban-justify" style="margin-top:4px;">
-                        ๑. ( ${p.result === 'invalid' ? '✓' : '&nbsp;&nbsp;'} ) ไม่ถูกต้อง ให้ผู้แจ้งแก้ไขให้ถูกต้องภายในเจ็ดวัน นับแต่วันที่ผู้แจ้งได้รับแจ้งให้แก้ไขจากเจ้าพนักงานท้องถิ่น หากไม่สามารถแก้ไขภายในกำหนดจะเสียสิทธิ์การนับระยะเวลาที่เจ้าพนักงานท้องถิ่นที่จะต้องปฏิบัติตามมาตรา ๑๗ วรรคหนึ่ง โดยมีรายการแก้ไข ดังนี้
+                    <div class="pl-6 saraban-flow" style="margin-top:4px;">
+                        ๑. ( ${p.result === 'invalid' ? '/' : '&nbsp;&nbsp;'} ) ไม่ถูกต้อง ให้ผู้แจ้งแก้ไขให้ถูกต้องภายในเจ็ดวัน นับแต่วันที่ผู้แจ้งได้รับแจ้งให้แก้ไขจากเจ้าพนักงานท้องถิ่น หากไม่สามารถแก้ไขภายในกำหนดจะเสียสิทธิ์การนับระยะเวลาที่เจ้าพนักงานท้องถิ่นที่จะต้องปฏิบัติตามมาตรา ๑๗ วรรคหนึ่ง โดยมีรายการแก้ไข ดังนี้
                         <span class="doc-fill-left" style="min-width:70%;">${p.result === 'invalid' ? f(p.fixNote || '-') : ''}</span>
                     </div>
-                    <div class="pl-6 saraban-justify" style="margin-top:8px;">
-                        ๒. ( ${p.result === 'valid' ? '✓' : '&nbsp;&nbsp;'} ) ถูกต้อง ให้ผู้แจ้งเริ่มต้นทำการ <strong>${f(p.type)}</strong>
+                    <div class="pl-6 saraban-flow" style="margin-top:8px;">
+                        ๒. ( ${p.result === 'valid' ? '/' : '&nbsp;&nbsp;'} ) ถูกต้อง ให้ผู้แจ้งเริ่มต้นทำการ <strong>${f(p.type)}</strong>
                         ได้ตั้งแต่วันที่ <span class="doc-fill" style="min-width:130px;">${f(start.full)}</span>
                         จนถึงวันที่ <span class="doc-fill" style="min-width:130px;">${f(end.full)}</span>
                         และได้รับค่าธรรมเนียม <span class="doc-fill" style="min-width:70px;">${f(feeStr)}</span> บาท
@@ -2078,13 +2067,13 @@
             const fontSize = document.getElementById('opt-fontsize').value || '16';
             const lt = String.fromCharCode(60);
             const css = [
-                '@page { size: A4 portrait; margin: 1.8cm 2cm 1.5cm 2.5cm; }',
-                'body { font-family: "TH Sarabun New", "Sarabun", sans-serif; font-size: ' + fontSize + 'pt; line-height: 1.48; color: #000; }',
+                '@page { size: A4 portrait; margin: 1.5cm 1.8cm 1.2cm 2.2cm; }',
+                'body { font-family: "TH Sarabun New", "Sarabun", sans-serif; font-size: ' + fontSize + 'pt; line-height: 1.45; color: #000; }',
                 '.a4-sheet { page-break-after: always; }',
                 '.saraban-indent { text-indent: 2.5cm; }',
-                '.saraban-justify { text-align: justify; }',
-                '.doc-fill { display: inline-block; text-indent: 0; text-align: center; border-bottom: 1px dotted #000; padding: 0 5px; }',
-                '.doc-fill-left { display: inline-block; text-indent: 0; text-align: left; border-bottom: 1px dotted #000; padding: 0 5px; }',
+                '.saraban-flow, .saraban-justify { text-align: left; }',
+                '.doc-fill { display: inline-block; text-indent: 0; text-align: center; border-bottom: 1px dotted #111; padding: 0 6px; }',
+                '.doc-fill-left { display: inline-block; text-indent: 0; text-align: left; border-bottom: 1px dotted #111; padding: 0 6px; }',
                 '.strike-opt { text-decoration: line-through; }',
                 '.pl-6 { padding-left: 1.5cm; }',
                 '.pl-8 { padding-left: 2cm; }',
@@ -2212,7 +2201,7 @@
            9. VERSION CHANGELOG & EXPORT / BACKUP
         ===================================================================== */
         function syncVersionBadges() {
-            const latest = versions[0]?.version || 'v2.0.1';
+            const latest = versions[0]?.version || 'v2.0.2';
             document.querySelectorAll('.js-app-ver').forEach(el => { el.textContent = latest; });
         }
 
@@ -2285,7 +2274,7 @@
         function backupJSON() {
             const payload = {
                 app: 'ระบบใบอนุญาตก่อสร้าง (อ.๑) และขุดดิน-ถมดิน (ด.๒) ทต.ห้วยสัก',
-                version: versions[0]?.version || 'v2.0.1',
+                version: versions[0]?.version || 'v2.0.2',
                 developer: 'สมานชัย ปินใจ (ผู้ช่วยนายช่างโยธา กองช่าง ทต.ห้วยสัก)',
                 exportedAt: new Date().toISOString(),
                 o1List,
