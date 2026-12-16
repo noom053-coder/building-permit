@@ -303,7 +303,7 @@
 
                 <button onclick="openRegistryFromSidebar('o1')" id="nav-reg-o1" class="nav-btn w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium transition-colors bg-emeraldgov-600 text-white">
                     <i class="fa-solid fa-table-columns w-5 text-center"></i>
-                    <span>แดชบอร์ด & ทะเบียนคุม อ.๑</span>
+                    <span>ทะเบียนคุม อ.๑ (ก่อสร้าง)</span>
                 </button>
 
                 <button onclick="openRegistryFromSidebar('o5')" id="nav-reg-o5" class="nav-btn w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium transition-colors text-slate-300 hover:bg-slate-800 hover:text-white">
@@ -377,7 +377,7 @@
                         <i class="fa-solid fa-bars text-lg"></i>
                     </button>
                     <div class="min-w-0">
-                        <h1 id="page-title" class="text-lg sm:text-xl font-bold text-slate-900 truncate">แดชบอร์ด & ทะเบียนคุมใบอนุญาต</h1>
+                        <h1 id="page-title" class="text-lg sm:text-xl font-bold text-slate-900 truncate">ทะเบียนคุมใบอนุญาต</h1>
                         <p class="text-xs text-slate-500 truncate">กองช่าง เทศบาลตำบลห้วยสัก อำเภอเมืองเชียงราย จังหวัดเชียงราย</p>
                     </div>
                 </div>
@@ -1595,11 +1595,12 @@
         /* =====================================================================
            1. CONSTANTS, DEFAULT LOGOS (INLINE SVG) & SEED DATA
         ===================================================================== */
-        const APP_VERSION = 'v2.1.7';
+        const APP_VERSION = 'v2.1.8';
 
         const STORAGE_KEYS = {
 // ... existing code ... -->
         const CHANGELOG_LIST = [
+            { version: 'v2.1.8', date: '16 ธ.ค. 2569', notes: 'นำคำว่า "แดชบอร์ด" ออกจากเมนูด้านข้างและหัวข้อหน้าเว็บ เหลือเป็น "ทะเบียนคุม อ.๑ (ก่อสร้าง)" และ "ทะเบียนคุมใบอนุญาต" ให้กระชับเป็นทางการ' },
             { version: 'v2.1.7', date: '16 ธ.ค. 2569', notes: 'ปรับชื่อผู้ขออนุญาตในแบบ อ.๑ หน้า ๑ ให้แสดงเป็นตัวหนา (Bold) และจัดโครงสร้างบล็อกลงนามกับเส้นประในหน้า ๓ (การต่ออายุใบอนุญาต) ทั้ง 4 ช่องด้วยตารางไร้เส้นขอบให้ตรงแนวสมดุลและสวยงามตามระเบียบงานสารบรรณ' },
             { version: 'v2.1.6', date: '16 ธ.ค. 2569', notes: 'เพิ่มระบบเติมที่อยู่อัตโนมัติเมื่อพิมพ์ "ห้วยสัก" (และตำบลใน อ.เมืองเชียงราย) เติมอำเภอ จังหวัด และรหัสไปรษณีย์ให้อัตโนมัติ, เพิ่มรายการแนะนำอัตโนมัติในช่องชนิดอาคารและลักษณะการใช้อาคาร (แบบ อ.๑ และ อ.๕), พร้อมระบบปรับโทนสีมาตรฐานราชการ 5 โทนสี' },
 // ... existing code ... -->
@@ -2411,6 +2412,30 @@
         ===================================================================== */
         function initApp() {
             try {
+                const stripDashboardTitle = () => {
+                    const pt = document.getElementById('page-title');
+                    if (pt && pt.textContent.includes('แดชบอร์ด')) {
+                        pt.textContent = pt.textContent.replace(/แดชบอร์ด\s*&\s*/g, '').trim();
+                    }
+                };
+                if (typeof switchTab === 'function' && !switchTab._cleanedTitle) {
+                    const _origSwitchTab = switchTab;
+                    switchTab = function (...args) {
+                        const res = _origSwitchTab.apply(this, args);
+                        stripDashboardTitle();
+                        return res;
+                    };
+                    switchTab._cleanedTitle = true;
+                }
+                if (typeof openRegistryFromSidebar === 'function' && !openRegistryFromSidebar._cleanedTitle) {
+                    const _origOpenReg = openRegistryFromSidebar;
+                    openRegistryFromSidebar = function (...args) {
+                        const res = _origOpenReg.apply(this, args);
+                        stripDashboardTitle();
+                        return res;
+                    };
+                    openRegistryFromSidebar._cleanedTitle = true;
+                }
                 document.querySelectorAll('.js-app-ver').forEach(el => {
                     el.textContent = APP_VERSION;
                 });
