@@ -293,7 +293,7 @@
                 <div class="mt-3 flex items-center justify-between text-xs bg-slate-800/90 px-3 py-1.5 rounded-lg border border-slate-700">
                     <span class="text-slate-300">อ.๑ • อ.๕ • ด.๒ • รับรอง</span>
                     <button onclick="openVersionModal()" class="px-2 py-0.5 rounded bg-emeraldgov-600 hover:bg-emeraldgov-500 text-white font-bold transition-colors" title="ดูประวัติเวอร์ชั่น">
-                        <span class="js-app-ver">v2.2.0</span>
+                        <span class="js-app-ver">v2.2.1</span>
                     </button>
                 </div>
             </div>
@@ -363,7 +363,7 @@
                         <i class="fa-solid fa-code-branch w-5 text-center text-emeraldgov-400"></i>
                         <span>ประวัติเวอร์ชั่น</span>
                     </span>
-                    <span class="js-app-ver px-2 py-0.5 rounded-full bg-slate-800 text-emeraldgov-300 text-xs font-bold">v2.2.0</span>
+                    <span class="js-app-ver px-2 py-0.5 rounded-full bg-slate-800 text-emeraldgov-300 text-xs font-bold">v2.2.1</span>
                 </button>
             </nav>
 
@@ -404,7 +404,7 @@
                     </div>
                     <button onclick="openVersionModal()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emeraldgov-50 hover:bg-emeraldgov-100 text-emeraldgov-800 border border-emeraldgov-200 text-xs font-bold transition-colors">
                         <i class="fa-solid fa-tag text-emeraldgov-600"></i>
-                        <span class="js-app-ver">v2.2.0</span>
+                        <span class="js-app-ver">v2.2.1</span>
                     </button>
                 </div>
             </header>
@@ -1523,6 +1523,11 @@
                                 </div>
                             </div>
 
+                            <label class="flex items-start gap-2.5 p-4 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-800 cursor-pointer">
+                                <input type="checkbox" id="rb-show-law" checked class="w-4 h-4 mt-0.5 accent-emeraldgov-600">
+                                <span><b>ใส่ข้อความปลูกสร้างก่อน พ.ร.บ.</b><br><span class="text-xs text-slate-500">“โดยมีการปลูกสร้างอาคารก่อน พ.ร.บ.ควบคุมอาคารฯ พ.ศ. ๒๕๒๒ มีผลบังคับใช้ในพื้นที่...”</span></span>
+                            </label>
+
                             <div class="flex flex-wrap items-center justify-end gap-3 pt-4 border-t border-slate-200">
                                 <button type="button" onclick="openRegistryFromSidebar('rb')" class="px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-bold">ยกเลิก</button>
                                 <button type="submit" class="px-6 py-2.5 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-sm font-bold shadow flex items-center gap-2">
@@ -1649,7 +1654,7 @@
                         <div class="flex items-center gap-4">
                             <div class="text-right">
                                 <div class="text-xs text-slate-400">เวอร์ชั่นปัจจุบัน</div>
-                                <div class="text-2xl font-extrabold text-emeraldgov-400 js-app-ver">v2.2.0</div>
+                                <div class="text-2xl font-extrabold text-emeraldgov-400 js-app-ver">v2.2.1</div>
                             </div>
                             <button onclick="openVersionModal()" class="px-4 py-2.5 bg-white text-slate-900 hover:bg-emeraldgov-50 text-xs font-bold rounded-xl shadow transition-colors">
                                 ดู Changelog
@@ -1667,7 +1672,7 @@
                     <span class="font-semibold text-slate-700">จัดทำโดย สมานชัย ปินใจ • ผู้ช่วยนายช่างโยธา กองช่าง ทต.ห้วยสัก</span>
                     <span>•</span>
                     <button onclick="openVersionModal()" class="px-2 py-0.5 rounded-full bg-slate-100 hover:bg-emeraldgov-100 hover:text-emeraldgov-800 font-bold text-slate-700">
-                        <span class="js-app-ver">v2.2.0</span>
+                        <span class="js-app-ver">v2.2.1</span>
                     </button>
                 </div>
             </footer>
@@ -1689,6 +1694,10 @@
                 <label class="flex items-center gap-1.5 bg-slate-800 px-2.5 py-1.5 rounded-lg border border-slate-700 cursor-pointer whitespace-nowrap" id="opt-watermark-wrap" title="เปิด/ปิดลายน้ำตราเทศบาลทุกหน้า">
                     <input type="checkbox" id="opt-watermark" checked onchange="rerenderPrint()" class="accent-emeraldgov-500">
                     <span>ลายน้ำ</span>
+                </label>
+                <label id="opt-law-wrap" class="hidden flex items-center gap-1.5 bg-slate-800 px-2.5 py-1.5 rounded-lg border border-slate-700 cursor-pointer whitespace-nowrap" title="เปิด/ปิดข้อความปลูกสร้างอาคารก่อน พ.ร.บ. (บันทึกกับหนังสือฉบับนี้)">
+                    <input type="checkbox" id="opt-law" onchange="toggleRBLaw(this.checked)" class="accent-emeraldgov-500">
+                    <span>ข้อความก่อน พ.ร.บ.</span>
                 </label>
                 <div id="opt-pages-wrap" class="flex items-center gap-1 bg-slate-800 px-2 py-1.5 rounded-lg border border-slate-700 whitespace-nowrap">
                     <span class="text-slate-300">พิมพ์:</span>
@@ -1874,7 +1883,7 @@
         /* =====================================================================
            1. CONSTANTS, DEFAULT LOGOS (INLINE SVG) & SEED DATA
         ===================================================================== */
-        const APP_VERSION = 'v2.2.0';
+        const APP_VERSION = 'v2.2.1';
 
         const STORAGE_KEYS = {
             O1: 'huaisak_permit_o1_v2',
@@ -1935,6 +1944,7 @@
         `.trim());
 
         const CHANGELOG_LIST = [
+            { version: 'v2.2.1', date: '17 ธ.ค. 2569', notes: 'หนังสือรับรอง: เพิ่มช่องติ๊กเปิด/ปิดข้อความ "ปลูกสร้างอาคารก่อน พ.ร.บ.ควบคุมอาคารฯ" ในแบบฟอร์มและหน้าพิมพ์ และจัดที่อยู่สำนักงานให้ชิดขอบขวา' },
             { version: 'v2.2.0', date: '17 ธ.ค. 2569', notes: 'เพิ่มหนังสือรับรองที่ดินพร้อมสิ่งปลูกสร้าง: ทะเบียนคุม แบบฟอร์ม หน้าพิมพ์ A4 ส่งออก Word และ CSV ถังขยะสำรอง และข้อมูลหนังสือในหน้าตั้งค่า' },
             { version: 'v2.1.11', date: '16 ธ.ค. 2569', notes: 'แก้ไข SyntaxError ที่ทำให้สคริปต์หยุดทำงานและกดปุ่ม/เปลี่ยนโทนสีไม่ได้ กู้คืนฟังก์ชันระบบทะเบียนคุม อ.๑, อ.๕, ด.๒ ระบบดึงข้อมูล อ.๑ ไป อ.๕ ระบบถังขยะสำรอง-กู้คืนข้อมูล และระบบเปลี่ยนโทนสีมาตรฐานราชการให้ทำงานสมบูรณ์ 100%' },
             { version: 'v2.1.10', date: '16 ธ.ค. 2569', notes: 'อัปเดตป้ายเลขเวอร์ชั่นในหน้าเว็บ กู้คืนการ์ดอัปโหลดตราครุฑและตราเทศบาลในหน้าตั้งค่า และลบฟังก์ชันส่งออกชุดเก่าที่ซ้ำซ้อนออกเพื่อให้ชื่อไฟล์ส่งออกแนบเลขเวอร์ชั่นล่าสุดได้ถูกต้อง' },
@@ -3297,6 +3307,7 @@
             document.getElementById('rb-form-heading').textContent = `แก้ไขหนังสือรับรอง ที่ ${rbDocNo(p)}`;
             document.getElementById('rb-id').value = p.id;
             Object.entries(RB_FIELDS).forEach(([fid, key]) => { document.getElementById('rb-' + fid).value = p[key] ?? ''; });
+            document.getElementById('rb-show-law').checked = p.showLaw !== false;
             const sigSel = document.getElementById('rb-signatory');
             if (sigSel.selectedIndex < 0) sigSel.value = signatories[0]?.id;
             switchTab('form-rb');
@@ -3320,6 +3331,7 @@
             const toArabic = t => t.replace(/[๐-๙]/g, c => '๐๑๒๓๔๕๖๗๘๙'.indexOf(c));
             const record = {};
             Object.entries(RB_FIELDS).forEach(([fid, key]) => { record[key] = document.getElementById('rb-' + fid).value.trim(); });
+            record.showLaw = document.getElementById('rb-show-law').checked;
             record.prefix = toArabic(record.prefix);
             record.no = toArabic(record.no);
             record.village = record.village.replace(/^บ้าน\s*/, '') || record.village; // the letter already prints the word "บ้าน"
@@ -3603,6 +3615,7 @@
 
             // The letter has no watermark in the municipality's own layout
             document.getElementById('opt-watermark-wrap')?.classList.toggle('hidden', kind === 'RB');
+            document.getElementById('opt-law-wrap')?.classList.toggle('hidden', kind !== 'RB');
 
             rerenderPrint();
             const m = document.getElementById('modal-print');
@@ -3642,6 +3655,7 @@
                 const p = rbList.find(x => x.id === id);
                 if (!p) return;
                 if (titleEl) titleEl.textContent = `หนังสือรับรอง_${p.prefix}_${p.no}_${p.year}_${rbTitle(p)}`;
+                document.getElementById('opt-law').checked = p.showLaw !== false;
                 container.innerHTML = buildOfficialRB(p, useThai, fontSize);
             }
         }
@@ -4360,6 +4374,15 @@
             </div>`;
         }
 
+        // Records saved before v2.2.1 have no showLaw value and keep the sentence
+        function toggleRBLaw(on) {
+            const p = rbList.find(x => x.id === currentPrintCtx.id);
+            if (!p) return;
+            p.showLaw = on;
+            persistData();
+            rerenderPrint();
+        }
+
         function buildOfficialRB(p, useThai, fontSize) {
             const f = v => escapeHtml(fmtNum(v, useThai));
             const sig = getSignatory(p.signatoryId);
@@ -4369,6 +4392,9 @@
                 const d = formatThaiDateParts(iso);
                 return `${f(d.day)} ${d.month} พ.ศ. ${f(d.year)}`;
             };
+
+            const lawText = p.showLaw === false ? '' :
+                ` โดยมีการปลูกสร้างอาคารก่อน <span class="nowrap">พ.ร.บ.ควบคุมอาคารฯ</span> พ.ศ. ${f('2522')} มีผลบังคับใช้ในพื้นที่เมื่อวันที่ ${f(ls.lawDate)}`;
 
             // Tables instead of flex rows, so that the Word export keeps the same layout
             return `
@@ -4380,10 +4406,10 @@
                 <table style="width:100%; border-collapse:collapse; margin-bottom:16px;">
                     <tr>
                         <td style="vertical-align:top; white-space:nowrap; padding:0;">ที่ ${f(rbDocNo(p))}</td>
-                        <td style="vertical-align:top; white-space:nowrap; padding:0; width:51%;">สำนักงานเทศบาลตำบลห้วยสัก<br>อำเภอเมืองเชียงราย จังหวัดเชียงราย</td>
+                        <td style="vertical-align:top; white-space:nowrap; padding:0; width:1%;">สำนักงานเทศบาลตำบลห้วยสัก<br>อำเภอเมืองเชียงราย จังหวัดเชียงราย</td>
                     </tr>
                 </table>
-                <div style="text-indent:2.5cm; text-align:justify; line-height:1.5;">หนังสือรับรองฉบับนี้ให้ไว้เพื่อรับรองที่ดินพร้อมสิ่งปลูกสร้าง ตาม${f(p.deedType)} เลขที่ ${f(p.deedNo)} ${place} เป็น ${f(p.kind)} ชนิด ${f(p.material)} แบบ ${f(p.floors)} ชั้น ขนาดความกว้าง ${f(p.width)} เมตร ยาว ${f(p.length)} เมตร ปลูกสร้างอยู่ในพื้นที่บ้าน${f(p.village)} หมู่ที่ ${f(p.moo)} ${place} ตามบันทึกการให้ถ้อยคำประกอบรับรองที่ดินพร้อมสิ่งปลูกสร้างของผู้ใหญ่บ้าน บ้าน${f(p.village)} หมู่ที่ ${f(p.moo)} ตำบลห้วยสัก ลงวันที่ ${longDate(p.statementDate)} โดยมีการปลูกสร้างอาคารก่อน พ.ร.บ.ควบคุมอาคารฯ พ.ศ. ${f('2522')} มีผลบังคับใช้ในพื้นที่เมื่อวันที่ ${f(ls.lawDate)} จึงออกหนังสือรับรองฉบับนี้ไว้เพื่อเป็นหลักฐาน</div>
+                <div style="text-indent:2.5cm; text-align:justify; line-height:1.5;">หนังสือรับรองฉบับนี้ให้ไว้เพื่อรับรองที่ดินพร้อมสิ่งปลูกสร้าง ตาม${f(p.deedType)} เลขที่ ${f(p.deedNo)} ${place} เป็น ${f(p.kind)} ชนิด ${f(p.material)} แบบ ${f(p.floors)} ชั้น ขนาดความกว้าง ${f(p.width)} เมตร ยาว ${f(p.length)} เมตร ปลูกสร้างอยู่ในพื้นที่บ้าน${f(p.village)} หมู่ที่ ${f(p.moo)} ${place} ตามบันทึกการให้ถ้อยคำประกอบรับรองที่ดินพร้อมสิ่งปลูกสร้างของผู้ใหญ่บ้าน บ้าน${f(p.village)} หมู่ที่ ${f(p.moo)} ตำบลห้วยสัก ลงวันที่ ${longDate(p.statementDate)}${lawText} จึงออกหนังสือรับรองฉบับนี้ไว้เพื่อเป็นหลักฐาน</div>
                 <div style="margin-top:16px; text-indent:2.5cm;">ให้ไว้ ณ วันที่ ${longDate(p.issueDate)}</div>
                 <table style="width:100%; margin-top:1.6cm; border-collapse:collapse;">
                     <tr>
