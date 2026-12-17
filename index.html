@@ -291,9 +291,9 @@
                     </div>
                 </div>
                 <div class="mt-3 flex items-center justify-between text-xs bg-slate-800/90 px-3 py-1.5 rounded-lg border border-slate-700">
-                    <span class="text-slate-300">ระบบ อ.๑ • อ.๕ • ด.๒</span>
+                    <span class="text-slate-300">อ.๑ • อ.๕ • ด.๒ • รับรอง</span>
                     <button onclick="openVersionModal()" class="px-2 py-0.5 rounded bg-emeraldgov-600 hover:bg-emeraldgov-500 text-white font-bold transition-colors" title="ดูประวัติเวอร์ชั่น">
-                        <span class="js-app-ver">v2.1.11</span>
+                        <span class="js-app-ver">v2.2.0</span>
                     </button>
                 </div>
             </div>
@@ -316,6 +316,11 @@
                     <span>ทะเบียนคุม ด.๒ (ขุดดิน-ถมดิน)</span>
                 </button>
 
+                <button onclick="openRegistryFromSidebar('rb')" id="nav-reg-rb" class="nav-btn w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium transition-colors text-slate-300 hover:bg-slate-800 hover:text-white">
+                    <i class="fa-solid fa-file-signature w-5 text-center text-teal-400"></i>
+                    <span>ทะเบียนคุมหนังสือรับรอง</span>
+                </button>
+
                 <div class="pt-3 pb-1 px-3 text-[11px] font-bold uppercase tracking-wider text-slate-400">ออกเอกสารใหม่</div>
 
                 <button onclick="startNewO1()" id="nav-form-o1" class="nav-btn w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium transition-colors text-slate-300 hover:bg-slate-800 hover:text-white">
@@ -331,6 +336,11 @@
                 <button onclick="startNewD2()" id="nav-form-d2" class="nav-btn w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium transition-colors text-slate-300 hover:bg-slate-800 hover:text-white">
                     <i class="fa-solid fa-person-digging w-5 text-center text-orange-400"></i>
                     <span>ออกใบรับแจ้ง (แบบ ด.๒)</span>
+                </button>
+
+                <button onclick="startNewRB()" id="nav-form-rb" class="nav-btn w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium transition-colors text-slate-300 hover:bg-slate-800 hover:text-white">
+                    <i class="fa-solid fa-file-signature w-5 text-center text-teal-400"></i>
+                    <span>ออกหนังสือรับรอง</span>
                 </button>
 
                 <div class="pt-3 pb-1 px-3 text-[11px] font-bold uppercase tracking-wider text-slate-400">ระบบและการตั้งค่า</div>
@@ -353,7 +363,7 @@
                         <i class="fa-solid fa-code-branch w-5 text-center text-emeraldgov-400"></i>
                         <span>ประวัติเวอร์ชั่น</span>
                     </span>
-                    <span class="js-app-ver px-2 py-0.5 rounded-full bg-slate-800 text-emeraldgov-300 text-xs font-bold">v2.1.11</span>
+                    <span class="js-app-ver px-2 py-0.5 rounded-full bg-slate-800 text-emeraldgov-300 text-xs font-bold">v2.2.0</span>
                 </button>
             </nav>
 
@@ -394,7 +404,7 @@
                     </div>
                     <button onclick="openVersionModal()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emeraldgov-50 hover:bg-emeraldgov-100 text-emeraldgov-800 border border-emeraldgov-200 text-xs font-bold transition-colors">
                         <i class="fa-solid fa-tag text-emeraldgov-600"></i>
-                        <span class="js-app-ver">v2.1.11</span>
+                        <span class="js-app-ver">v2.2.0</span>
                     </button>
                 </div>
             </header>
@@ -404,8 +414,8 @@
 
                 <!-- ==================== TAB 1: DASHBOARD & SEPARATED REGISTRIES ==================== -->
                 <section id="view-dashboard" class="space-y-6">
-                    <!-- 4 Clean Summary Cards -->
-                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <!-- 5 Clean Summary Cards -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4">
                         <button onclick="switchRegistryTab('o1')" class="text-left bg-white hover:border-blue-400 hover:shadow-md rounded-2xl p-5 border border-slate-200 shadow-sm flex items-center justify-between transition-all">
                             <div>
                                 <div class="text-xs font-bold text-blue-700">ใบอนุญาตก่อสร้าง (อ.๑)</div>
@@ -439,6 +449,17 @@
                             </div>
                         </button>
 
+                        <button onclick="switchRegistryTab('rb')" class="text-left bg-white hover:border-teal-400 hover:shadow-md rounded-2xl p-5 border border-slate-200 shadow-sm flex items-center justify-between transition-all">
+                            <div>
+                                <div class="text-xs font-bold text-teal-700">หนังสือรับรอง</div>
+                                <div id="stat-rb" class="text-3xl font-extrabold text-slate-900 mt-1">0</div>
+                                <div class="text-xs text-slate-400 mt-1">ที่ดินพร้อมสิ่งปลูกสร้าง</div>
+                            </div>
+                            <div class="w-12 h-12 rounded-xl bg-teal-50 text-teal-600 flex items-center justify-center text-xl">
+                                <i class="fa-solid fa-file-signature"></i>
+                            </div>
+                        </button>
+
                         <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex items-center justify-between">
                             <div>
                                 <div class="text-xs font-semibold text-slate-500">อนุมัติ / ถูกต้องแล้ว</div>
@@ -453,9 +474,9 @@
 
                     <!-- Prominent Registry Switcher + Backup/Restore -->
                     <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
-                        <div class="p-4 border-b border-slate-200 bg-slate-50/80 flex flex-col xl:flex-row xl:items-center justify-between gap-3">
+                        <div class="p-4 border-b border-slate-200 bg-slate-50/80 flex flex-col gap-3">
                             <!-- Large Registry Tabs -->
-                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2">
                                 <button id="tab-btn-o1" onclick="switchRegistryTab('o1')" class="px-4 py-3 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center gap-2 bg-blue-700 text-white shadow-sm transition-all">
                                     <i class="fa-solid fa-file-contract"></i>
                                     <span>ทะเบียน อ.๑ (ก่อสร้าง)</span>
@@ -470,6 +491,11 @@
                                     <i class="fa-solid fa-mound text-amber-600"></i>
                                     <span>ทะเบียน ด.๒ (ขุดดิน-ถมดิน)</span>
                                     <span id="tab-count-d2" class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 text-xs">0</span>
+                                </button>
+                                <button id="tab-btn-rb" onclick="switchRegistryTab('rb')" class="px-4 py-3 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center gap-2 bg-white text-slate-700 border border-slate-300 hover:bg-teal-50 hover:border-teal-300 transition-all">
+                                    <i class="fa-solid fa-file-signature text-teal-600"></i>
+                                    <span>หนังสือรับรอง</span>
+                                    <span id="tab-count-rb" class="px-2 py-0.5 rounded-full bg-teal-100 text-teal-800 text-xs">0</span>
                                 </button>
                             </div>
 
@@ -621,6 +647,49 @@
                                         </tr>
                                     </thead>
                                     <tbody id="tbody-d2" class="divide-y divide-slate-100 text-sm"></tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- PANEL D: ทะเบียนหนังสือรับรอง ONLY -->
+                        <div id="panel-registry-rb" class="hidden p-4 sm:p-5 space-y-4">
+                            <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <button onclick="startNewRB()" class="px-4 py-2.5 bg-teal-700 hover:bg-teal-800 text-white text-xs sm:text-sm font-bold rounded-xl shadow-sm flex items-center gap-2">
+                                        <i class="fa-solid fa-plus"></i> ออกหนังสือรับรอง
+                                    </button>
+                                    <button onclick="exportCSVRB()" class="px-3.5 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold rounded-xl flex items-center gap-1.5">
+                                        <i class="fa-solid fa-file-excel text-emeraldgov-600"></i> ส่งออก Excel (CSV) หนังสือรับรอง
+                                    </button>
+                                </div>
+                                <div class="grid grid-cols-1 sm:grid-cols-12 gap-2 flex-1 md:max-w-xl">
+                                    <div class="sm:col-span-8 relative">
+                                        <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+                                        <input type="text" id="search-rb" oninput="renderRBTable()" placeholder="ค้นหาเลขที่หนังสือ, เจ้าของ, โฉนด, หมู่..." class="w-full pl-9 pr-3 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-teal-500 outline-none">
+                                    </div>
+                                    <div class="sm:col-span-4">
+                                        <select id="status-rb" onchange="renderRBTable()" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white outline-none">
+                                            <option value="ALL">สถานะ: ทั้งหมด</option>
+                                            <option value="อนุมัติแล้ว">อนุมัติแล้ว</option>
+                                            <option value="รอดำเนินการ">รอดำเนินการ</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="overflow-x-auto border border-slate-200 rounded-xl">
+                                <table class="w-full text-left border-collapse">
+                                    <thead>
+                                        <tr class="bg-teal-50/80 border-b border-teal-100 text-xs font-bold text-slate-700">
+                                            <th class="py-3 px-4">ที่หนังสือ</th>
+                                            <th class="py-3 px-4">เจ้าของ / บ้านเลขที่</th>
+                                            <th class="py-3 px-4">สิ่งปลูกสร้าง / โฉนด / ที่ตั้ง</th>
+                                            <th class="py-3 px-4">วันที่ออกหนังสือ</th>
+                                            <th class="py-3 px-4 text-center">สถานะ</th>
+                                            <th class="py-3 px-4 text-right">จัดการ</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="tbody-rb" class="divide-y divide-slate-100 text-sm"></tbody>
                                 </table>
                             </div>
                         </div>
@@ -1335,13 +1404,142 @@
                     </div>
                 </section>
 
+                <!-- ==================== TAB: FORM หนังสือรับรอง ==================== -->
+                <section id="view-form-rb" class="hidden space-y-5">
+                    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6">
+                        <div class="flex flex-wrap items-center justify-between gap-3 pb-4 mb-5 border-b border-slate-200">
+                            <div>
+                                <h2 id="rb-form-heading" class="text-lg font-bold text-slate-900">แบบฟอร์มออกหนังสือรับรองที่ดินพร้อมสิ่งปลูกสร้าง</h2>
+                                <p class="text-xs text-slate-500">สำหรับอาคารที่ปลูกสร้างก่อน พ.ร.บ.ควบคุมอาคาร พ.ศ. ๒๕๒๒ มีผลบังคับใช้ในพื้นที่</p>
+                            </div>
+                            <button onclick="openRegistryFromSidebar('rb')" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">
+                                <i class="fa-solid fa-arrow-left mr-1"></i> กลับทะเบียนหนังสือรับรอง
+                            </button>
+                        </div>
+
+                        <form id="form-rb" novalidate onsubmit="saveRB(event)" class="space-y-6">
+                            <input type="hidden" id="rb-id">
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                                <div>
+                                    <label for="rb-prefix" class="block text-xs font-bold text-slate-700 mb-1">เลขนำหนังสือ *</label>
+                                    <input type="text" id="rb-prefix" required placeholder="เช่น ชร 57703" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm bg-white">
+                                </div>
+                                <div>
+                                    <label for="rb-no" class="block text-xs font-bold text-slate-700 mb-1">เลขที่หนังสือ *</label>
+                                    <input type="text" id="rb-no" required placeholder="เช่น 103" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm bg-white">
+                                </div>
+                                <div>
+                                    <label for="rb-issue-date" class="block text-xs font-bold text-slate-700 mb-1">วันที่ออกหนังสือ *</label>
+                                    <input type="date" id="rb-issue-date" required class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm bg-white">
+                                </div>
+                                <div>
+                                    <label for="rb-status" class="block text-xs font-bold text-slate-700 mb-1">สถานะ</label>
+                                    <select id="rb-status" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm bg-white">
+                                        <option value="อนุมัติแล้ว">อนุมัติแล้ว</option>
+                                        <option value="รอดำเนินการ">รอดำเนินการ</option></select>
+                                </div>
+                            </div>
+
+                            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-4">
+                                <div class="text-sm font-bold text-slate-900">ข้อมูลสำหรับค้นหาในทะเบียน</div>
+                                <p class="text-xs text-slate-500">สองช่องนี้ไม่พิมพ์ลงในหนังสือรับรอง</p>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 gap-4">
+                                    <div>
+                                        <label for="rb-owner" class="block text-xs font-bold text-slate-700 mb-1">ชื่อเจ้าของ</label>
+                                        <input type="text" id="rb-owner" placeholder="นาย/นาง/นางสาว..." class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm bg-white">
+                                    </div>
+                                    <div>
+                                        <label for="rb-house" class="block text-xs font-bold text-slate-700 mb-1">บ้านเลขที่</label>
+                                        <input type="text" id="rb-house" placeholder="-" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm bg-white">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-4">
+                                <div class="text-sm font-bold text-slate-900">ที่ดินและที่ตั้ง</div>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                                    <div>
+                                        <label for="rb-deed-type" class="block text-xs font-bold text-slate-700 mb-1">ประเภทเอกสารสิทธิ์</label>
+                                        <select id="rb-deed-type" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm bg-white">
+                                            <option value="โฉนดที่ดิน">โฉนดที่ดิน</option>
+                                            <option value="น.ส.3">น.ส.3</option>
+                                            <option value="น.ส.3 ก.">น.ส.3 ก.</option>
+                                            <option value="ส.ค.1">ส.ค.1</option></select>
+                                    </div>
+                                    <div>
+                                        <label for="rb-deed-no" class="block text-xs font-bold text-slate-700 mb-1">เลขที่เอกสารสิทธิ์ *</label>
+                                        <input type="text" id="rb-deed-no" required placeholder="เช่น 94286" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm bg-white">
+                                    </div>
+                                    <div>
+                                        <label for="rb-village" class="block text-xs font-bold text-slate-700 mb-1">บ้าน (ชื่อหมู่บ้าน) *</label>
+                                        <input type="text" id="rb-village" required placeholder="เช่น ห้วยสัก" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm bg-white">
+                                    </div>
+                                    <div>
+                                        <label for="rb-moo" class="block text-xs font-bold text-slate-700 mb-1">หมู่ที่ (ต.ห้วยสัก 1-30)</label>
+                                        <select id="rb-moo" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm bg-white js-moo-select"></select>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-4">
+                                <div class="text-sm font-bold text-slate-900">สิ่งปลูกสร้าง</div>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+                                    <div>
+                                        <label for="rb-kind" class="block text-xs font-bold text-slate-700 mb-1">ประเภทอาคาร *</label>
+                                        <input type="text" id="rb-kind" required list="dl-bld-use" placeholder="เช่น บ้านพักอาศัย" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm bg-white">
+                                    </div>
+                                    <div>
+                                        <label for="rb-material" class="block text-xs font-bold text-slate-700 mb-1">ชนิด *</label>
+                                        <input type="text" id="rb-material" required placeholder="เช่น ไม้ครึ่งตึก" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm bg-white">
+                                    </div>
+                                    <div>
+                                        <label for="rb-floors" class="block text-xs font-bold text-slate-700 mb-1">จำนวนชั้น *</label>
+                                        <input type="number" id="rb-floors" required min="1" step="1" placeholder="เช่น 2" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm bg-white">
+                                    </div>
+                                    <div>
+                                        <label for="rb-width" class="block text-xs font-bold text-slate-700 mb-1">กว้าง (เมตร) *</label>
+                                        <input type="number" id="rb-width" required min="0" step="any" placeholder="เช่น 6.5" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm bg-white">
+                                    </div>
+                                    <div>
+                                        <label for="rb-length" class="block text-xs font-bold text-slate-700 mb-1">ยาว (เมตร) *</label>
+                                        <input type="number" id="rb-length" required min="0" step="any" placeholder="เช่น 10" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm bg-white">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-4">
+                                <div class="text-sm font-bold text-slate-900">บันทึกถ้อยคำของผู้ใหญ่บ้าน และผู้ลงนาม</div>
+                                <p class="text-xs text-slate-500">ผู้ใหญ่บ้านใช้ชื่อหมู่บ้านและหมู่ที่เดียวกับที่ตั้งสิ่งปลูกสร้าง</p>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 gap-4">
+                                    <div>
+                                        <label for="rb-statement-date" class="block text-xs font-bold text-slate-700 mb-1">บันทึกลงวันที่ *</label>
+                                        <input type="date" id="rb-statement-date" required class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm bg-white">
+                                    </div>
+                                    <div>
+                                        <label for="rb-signatory" class="block text-xs font-bold text-slate-700 mb-1">ผู้ลงนาม</label>
+                                        <select id="rb-signatory" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm bg-white js-signatory-select"></select>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="flex flex-wrap items-center justify-end gap-3 pt-4 border-t border-slate-200">
+                                <button type="button" onclick="openRegistryFromSidebar('rb')" class="px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-bold">ยกเลิก</button>
+                                <button type="submit" class="px-6 py-2.5 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-sm font-bold shadow flex items-center gap-2">
+                                    <i class="fa-solid fa-floppy-disk"></i> บันทึกหนังสือรับรอง
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </section>
+
                 <!-- ==================== TAB 4: SETTINGS ==================== -->
                 <section id="view-settings" class="hidden space-y-6">
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                         <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-4">
                             <div class="flex items-center justify-between">
                                 <div>
-                                    <h3 class="font-bold text-slate-900">ตราครุฑ (หัวเอกสาร อ.๑ และ อ.๕)</h3>
+                                    <h3 class="font-bold text-slate-900">ตราครุฑ (หัวเอกสาร อ.๑, อ.๕ และหนังสือรับรอง)</h3>
                                     <p class="text-xs text-slate-500">อัปโหลดไฟล์ PNG/JPG พื้นหลังโปร่งใส บันทึกถาวรในเครื่อง</p>
                                 </div>
                                 <span id="garuda-status" class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-600 text-xs font-bold">ใช้ค่าเริ่มต้น</span>
@@ -1406,6 +1604,42 @@
                         <div id="signatory-list" class="divide-y divide-slate-100 border border-slate-200 rounded-xl overflow-hidden"></div>
                     </div>
 
+                    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-4">
+                        <div>
+                            <h3 class="font-bold text-slate-900">ข้อมูลในหนังสือรับรอง</h3>
+                            <p class="text-xs text-slate-500">กรอกครั้งเดียว ใช้กับหนังสือรับรองทุกฉบับ</p>
+                        </div>
+                        <form onsubmit="saveLetterSettings(event)" class="space-y-4">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                                <div>
+                                    <label for="ls-prefix" class="block text-xs font-bold text-slate-700 mb-1">เลขนำหนังสือ *</label>
+                                    <input type="text" id="ls-prefix" required placeholder="เช่น ชร 57703" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm bg-white">
+                                </div>
+                                <div>
+                                    <label for="ls-tel" class="block text-xs font-bold text-slate-700 mb-1">โทรศัพท์ กองช่าง</label>
+                                    <input type="text" id="ls-tel" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm bg-white">
+                                </div>
+                                <div>
+                                    <label for="ls-fax" class="block text-xs font-bold text-slate-700 mb-1">โทรสาร กองช่าง</label>
+                                    <input type="text" id="ls-fax" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm bg-white">
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 gap-4">
+                                <div>
+                                    <label for="ls-slogan" class="block text-xs font-bold text-slate-700 mb-1">คำขวัญท้ายหนังสือ</label>
+                                    <input type="text" id="ls-slogan" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm bg-white">
+                                </div>
+                                <div>
+                                    <label for="ls-lawDate" class="block text-xs font-bold text-slate-700 mb-1">วันที่ พ.ร.บ. ควบคุมอาคารมีผลในพื้นที่ *</label>
+                                    <input type="text" id="ls-lawDate" required placeholder="เช่น 26 มิถุนายน 2556" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm bg-white">
+                                </div>
+                            </div>
+                            <div class="flex justify-end">
+                                <button type="submit" class="px-4 py-2 bg-slate-900 hover:bg-slate-800 text-white text-sm font-bold rounded-xl"><i class="fa-solid fa-floppy-disk mr-1"></i> บันทึก</button>
+                            </div>
+                        </form>
+                    </div>
+
                     <div class="bg-gradient-to-r from-slate-900 to-navy-800 text-white rounded-2xl p-6 shadow-md flex flex-col md:flex-row md:items-center justify-between gap-4">
                         <div class="space-y-1">
                             <div class="text-xs font-bold uppercase tracking-wider text-emeraldgov-300">ข้อมูลผู้จัดทำและพัฒนาโปรแกรม</div>
@@ -1415,7 +1649,7 @@
                         <div class="flex items-center gap-4">
                             <div class="text-right">
                                 <div class="text-xs text-slate-400">เวอร์ชั่นปัจจุบัน</div>
-                                <div class="text-2xl font-extrabold text-emeraldgov-400 js-app-ver">v2.1.11</div>
+                                <div class="text-2xl font-extrabold text-emeraldgov-400 js-app-ver">v2.2.0</div>
                             </div>
                             <button onclick="openVersionModal()" class="px-4 py-2.5 bg-white text-slate-900 hover:bg-emeraldgov-50 text-xs font-bold rounded-xl shadow transition-colors">
                                 ดู Changelog
@@ -1433,7 +1667,7 @@
                     <span class="font-semibold text-slate-700">จัดทำโดย สมานชัย ปินใจ • ผู้ช่วยนายช่างโยธา กองช่าง ทต.ห้วยสัก</span>
                     <span>•</span>
                     <button onclick="openVersionModal()" class="px-2 py-0.5 rounded-full bg-slate-100 hover:bg-emeraldgov-100 hover:text-emeraldgov-800 font-bold text-slate-700">
-                        <span class="js-app-ver">v2.1.11</span>
+                        <span class="js-app-ver">v2.2.0</span>
                     </button>
                 </div>
             </footer>
@@ -1452,7 +1686,7 @@
                     <input type="checkbox" id="opt-thai-num" checked onchange="rerenderPrint()" class="accent-emeraldgov-500">
                     <span>เลขไทย (๐-๙)</span>
                 </label>
-                <label class="flex items-center gap-1.5 bg-slate-800 px-2.5 py-1.5 rounded-lg border border-slate-700 cursor-pointer whitespace-nowrap" title="เปิด/ปิดลายน้ำตราเทศบาลทุกหน้า">
+                <label class="flex items-center gap-1.5 bg-slate-800 px-2.5 py-1.5 rounded-lg border border-slate-700 cursor-pointer whitespace-nowrap" id="opt-watermark-wrap" title="เปิด/ปิดลายน้ำตราเทศบาลทุกหน้า">
                     <input type="checkbox" id="opt-watermark" checked onchange="rerenderPrint()" class="accent-emeraldgov-500">
                     <span>ลายน้ำ</span>
                 </label>
@@ -1640,13 +1874,15 @@
         /* =====================================================================
            1. CONSTANTS, DEFAULT LOGOS (INLINE SVG) & SEED DATA
         ===================================================================== */
-        const APP_VERSION = 'v2.1.11';
+        const APP_VERSION = 'v2.2.0';
 
         const STORAGE_KEYS = {
             O1: 'huaisak_permit_o1_v2',
             O5: 'huaisak_permit_o5_v2',
             D2: 'huaisak_permit_d2_v2',
             SIGNATORIES: 'huaisak_permit_signatories_v2',
+            RB: 'huaisak_permit_rb_v2',
+            LETTER: 'huaisak_permit_letter_settings',
             TRASH: 'huaisak_permit_trash_v2',
             GARUDA: 'huaisak_permit_garuda_logo',
             SEAL: 'huaisak_permit_seal_logo',
@@ -1699,6 +1935,7 @@
         `.trim());
 
         const CHANGELOG_LIST = [
+            { version: 'v2.2.0', date: '17 ธ.ค. 2569', notes: 'เพิ่มหนังสือรับรองที่ดินพร้อมสิ่งปลูกสร้าง: ทะเบียนคุม แบบฟอร์ม หน้าพิมพ์ A4 ส่งออก Word และ CSV ถังขยะสำรอง และข้อมูลหนังสือในหน้าตั้งค่า' },
             { version: 'v2.1.11', date: '16 ธ.ค. 2569', notes: 'แก้ไข SyntaxError ที่ทำให้สคริปต์หยุดทำงานและกดปุ่ม/เปลี่ยนโทนสีไม่ได้ กู้คืนฟังก์ชันระบบทะเบียนคุม อ.๑, อ.๕, ด.๒ ระบบดึงข้อมูล อ.๑ ไป อ.๕ ระบบถังขยะสำรอง-กู้คืนข้อมูล และระบบเปลี่ยนโทนสีมาตรฐานราชการให้ทำงานสมบูรณ์ 100%' },
             { version: 'v2.1.10', date: '16 ธ.ค. 2569', notes: 'อัปเดตป้ายเลขเวอร์ชั่นในหน้าเว็บ กู้คืนการ์ดอัปโหลดตราครุฑและตราเทศบาลในหน้าตั้งค่า และลบฟังก์ชันส่งออกชุดเก่าที่ซ้ำซ้อนออกเพื่อให้ชื่อไฟล์ส่งออกแนบเลขเวอร์ชั่นล่าสุดได้ถูกต้อง' },
             { version: 'v2.1.9', date: '16 ธ.ค. 2569', notes: 'ปรับชื่อไฟล์ที่ส่งออกทั้งหมด (Word .doc, Excel .csv และไฟล์สำรอง .json) ให้แนบเลขเวอร์ชั่นล่าสุดต่อท้ายชื่อไฟล์โดยอัตโนมัติ' },
@@ -1859,6 +2096,15 @@
         let o1List = [];
         let o5List = [];
         let d2List = [];
+        let rbList = [];
+        const DEFAULT_LETTER_SETTINGS = {
+            prefix: 'ชร 57703',
+            tel: '053-678382 ต่อ 11',
+            fax: '053-678382 ต่อ 16',
+            slogan: 'ยึดมั่นธรรมาภิบาล บริการเพื่อประชาชน',
+            lawDate: '26 มิถุนายน 2556'
+        };
+        let letterSettings = { ...DEFAULT_LETTER_SETTINGS };
         let signatories = [];
         let trashList = [];
         let logos = { garuda: DEFAULT_GARUDA_SVG, seal: DEFAULT_SEAL_SVG };
@@ -2018,12 +2264,16 @@
             const loadedO1 = readJsonKey(STORAGE_KEYS.O1, ['huaisak_o1', 'permit_o1']);
             const loadedO5 = readJsonKey(STORAGE_KEYS.O5, ['huaisak_o5', 'permit_o5']);
             const loadedD2 = readJsonKey(STORAGE_KEYS.D2, ['huaisak_d2', 'permit_d2']);
+            const loadedRB = readJsonKey(STORAGE_KEYS.RB);
+            const loadedLetter = readJsonKey(STORAGE_KEYS.LETTER);
             const loadedSigs = readJsonKey(STORAGE_KEYS.SIGNATORIES, ['signator']);
             const loadedTrash = readJsonKey(STORAGE_KEYS.TRASH, ['trash']);
 
             o1List = Array.isArray(loadedO1) ? loadedO1 : JSON.parse(JSON.stringify(SEED_O1));
             o5List = Array.isArray(loadedO5) ? loadedO5 : JSON.parse(JSON.stringify(SEED_O5));
             d2List = Array.isArray(loadedD2) ? loadedD2 : JSON.parse(JSON.stringify(SEED_D2));
+            rbList = Array.isArray(loadedRB) ? loadedRB : [];
+            letterSettings = { ...DEFAULT_LETTER_SETTINGS, ...(loadedLetter || {}) };
             signatories = (Array.isArray(loadedSigs) && loadedSigs.length > 0)
                 ? loadedSigs
                 : JSON.parse(JSON.stringify(SEED_SIGNATORIES));
@@ -2041,6 +2291,8 @@
                 localStorage.setItem(STORAGE_KEYS.O1, JSON.stringify(o1List));
                 localStorage.setItem(STORAGE_KEYS.O5, JSON.stringify(o5List));
                 localStorage.setItem(STORAGE_KEYS.D2, JSON.stringify(d2List));
+                localStorage.setItem(STORAGE_KEYS.RB, JSON.stringify(rbList));
+                localStorage.setItem(STORAGE_KEYS.LETTER, JSON.stringify(letterSettings));
                 localStorage.setItem(STORAGE_KEYS.SIGNATORIES, JSON.stringify(signatories));
                 localStorage.setItem(STORAGE_KEYS.TRASH, JSON.stringify(trashList));
             } catch (e) {
@@ -2100,7 +2352,7 @@
         }
 
         function switchTab(viewName) {
-            const views = ['view-dashboard', 'view-form-o1', 'view-form-o5', 'view-form-d2', 'view-settings'];
+            const views = ['view-dashboard', 'view-form-o1', 'view-form-o5', 'view-form-d2', 'view-form-rb', 'view-settings'];
             views.forEach(vid => {
                 const el = document.getElementById(vid);
                 if (el) el.classList.add('hidden');
@@ -2115,6 +2367,7 @@
                 'form-o1': 'ออกใบอนุญาตก่อสร้างอาคาร (แบบ อ.๑)',
                 'form-o5': 'ออกใบรับรองการใช้อาคาร (แบบ อ.๕)',
                 'form-d2': 'ออกใบรับแจ้งการขุดดินหรือถมดิน (แบบ ด.๒)',
+                'form-rb': 'ออกหนังสือรับรองที่ดินพร้อมสิ่งปลูกสร้าง',
                 'settings': 'ตั้งค่าตราประทับ โทนสี และผู้ลงนาม'
             };
             if (titleEl && titleMap[viewName]) {
@@ -2131,6 +2384,8 @@
                 populateO1ImportSelect();
             } else if (viewName === 'form-d2') {
                 setActiveNavButton('nav-form-d2');
+            } else if (viewName === 'form-rb') {
+                setActiveNavButton('nav-form-rb');
             } else {
                 setActiveNavButton('nav-reg-' + activeRegistryTab);
             }
@@ -2150,7 +2405,8 @@
             const panels = {
                 o1: document.getElementById('panel-registry-o1'),
                 o5: document.getElementById('panel-registry-o5'),
-                d2: document.getElementById('panel-registry-d2')
+                d2: document.getElementById('panel-registry-d2'),
+                rb: document.getElementById('panel-registry-rb')
             };
             Object.entries(panels).forEach(([k, el]) => {
                 if (!el) return;
@@ -2182,6 +2438,14 @@
                     inactiveBtn: 'bg-white text-slate-700 border border-slate-300 hover:bg-amber-50 hover:border-amber-300',
                     activeBadge: 'bg-white/20 text-white',
                     inactiveBadge: 'bg-amber-100 text-amber-800'
+                },
+                rb: {
+                    btn: document.getElementById('tab-btn-rb'),
+                    badge: document.getElementById('tab-count-rb'),
+                    activeBtn: 'bg-teal-700 text-white shadow-sm',
+                    inactiveBtn: 'bg-white text-slate-700 border border-slate-300 hover:bg-teal-50 hover:border-teal-300',
+                    activeBadge: 'bg-white/20 text-white',
+                    inactiveBadge: 'bg-teal-100 text-teal-800'
                 }
             };
 
@@ -2211,20 +2475,23 @@
             const approvedCount =
                 o1List.filter(x => x.status === 'อนุมัติแล้ว').length +
                 o5List.filter(x => x.status === 'อนุมัติแล้ว').length +
-                d2List.filter(x => x.result === 'valid').length;
-            const totalCount = o1List.length + o5List.length + d2List.length;
+                d2List.filter(x => x.result === 'valid').length +
+                rbList.filter(x => x.status === 'อนุมัติแล้ว').length;
+            const totalCount = o1List.length + o5List.length + d2List.length + rbList.length;
             const pendingCount = Math.max(0, totalCount - approvedCount);
 
             setTxt('stat-o1', o1List.length);
             setTxt('stat-o5', o5List.length);
             setTxt('stat-d2-total', d2List.length);
             setTxt('stat-d2-sub', `ขุดดิน ${digCount} รายการ • ถมดิน ${fillCount} รายการ`);
+            setTxt('stat-rb', rbList.length);
             setTxt('stat-approved', approvedCount);
             setTxt('stat-pending-sub', `รอดำเนินการ ${pendingCount} รายการ`);
 
             setTxt('tab-count-o1', o1List.length);
             setTxt('tab-count-o5', o5List.length);
             setTxt('tab-count-d2', d2List.length);
+            setTxt('tab-count-rb', rbList.length);
             updateTrashBadges();
         }
 
@@ -2408,6 +2675,69 @@
                                     <i class="fa-solid fa-pen"></i>
                                 </button>
                                 <button onclick="askDelete('D2', '${p.id}')" class="p-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs" title="ลบและสำรองข้อมูล">
+                                    <i class="fa-solid fa-trash"></i>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>`;
+            }).join('');
+        }
+
+        function rbDocNo(p) {
+            return `${p.prefix}/${p.no}`;
+        }
+
+        function rbTitle(p) {
+            return p.owner || `${p.deedType} ${p.deedNo}`;
+        }
+
+        function renderRBTable() {
+            const tbody = document.getElementById('tbody-rb');
+            if (!tbody) return;
+            const q = (document.getElementById('search-rb')?.value || '').trim().toLowerCase();
+            const st = document.getElementById('status-rb')?.value || 'ALL';
+
+            const filtered = sortRecordsLatestFirst(rbList).filter(p => {
+                if (st !== 'ALL' && p.status !== st) return false;
+                if (!q) return true;
+                const hay = `${rbDocNo(p)} ${p.year} ${p.owner} ${p.house} ${p.deedNo} บ้าน${p.village} หมู่ ${p.moo} หมู่ที่ ${p.moo} ${p.kind} ${p.material}`.toLowerCase();
+                return hay.includes(q);
+            });
+
+            if (filtered.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="6" class="py-10 text-center text-slate-400 text-sm">${rbList.length ? 'ไม่พบหนังสือรับรองที่ค้นหา' : 'ยังไม่มีหนังสือรับรอง กดปุ่ม "ออกหนังสือรับรอง" เพื่อเริ่มรายการแรก'}</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = filtered.map(p => {
+                const badgeCls = p.status === 'อนุมัติแล้ว' ? 'bg-emeraldgov-100 text-emeraldgov-800' : 'bg-amber-100 text-amber-800';
+                return `
+                    <tr class="hover:bg-slate-50/80 transition-colors">
+                        <td class="py-3.5 px-4 align-top whitespace-nowrap">
+                            <span class="inline-block px-2 py-0.5 rounded text-[11px] font-bold mb-1 bg-teal-100 text-teal-800">หนังสือรับรอง • ${escapeHtml(p.year)}</span>
+                            <div class="font-extrabold text-slate-900">ที่ ${escapeHtml(rbDocNo(p))}</div>
+                        </td>
+                        <td class="py-3.5 px-4 align-top">
+                            <div class="font-bold text-slate-900">${escapeHtml(p.owner || 'ไม่ได้ระบุชื่อ')}</div>
+                            <div class="text-xs text-slate-500">บ้านเลขที่ ${escapeHtml(p.house || '-')}</div>
+                        </td>
+                        <td class="py-3.5 px-4 align-top">
+                            <div class="font-semibold text-slate-800">${escapeHtml(p.kind)} ${escapeHtml(p.material)} ${escapeHtml(p.floors)} ชั้น • ${escapeHtml(p.width)} × ${escapeHtml(p.length)} ม.</div>
+                            <div class="text-xs text-slate-500">${escapeHtml(p.deedType)} ${escapeHtml(p.deedNo)} • บ้าน${escapeHtml(p.village)} หมู่ที่ ${escapeHtml(p.moo)} ต.ห้วยสัก</div>
+                        </td>
+                        <td class="py-3.5 px-4 align-top whitespace-nowrap text-xs font-semibold text-slate-800">${escapeHtml(formatThaiDateParts(p.issueDate).full)}</td>
+                        <td class="py-3.5 px-4 align-top text-center">
+                            <span class="inline-block whitespace-nowrap px-2.5 py-1 rounded-full text-xs font-bold ${badgeCls}">${escapeHtml(p.status)}</span>
+                        </td>
+                        <td class="py-3.5 px-4 align-top text-right whitespace-nowrap">
+                            <div class="inline-flex items-center gap-1.5">
+                                <button onclick="openPrintModal('RB', '${escapeHtml(p.id)}')" class="px-2.5 py-1.5 rounded-lg bg-emeraldgov-600 hover:bg-emeraldgov-700 text-white text-xs font-bold transition-colors" title="พิมพ์เอกสาร A4">
+                                    <i class="fa-solid fa-print mr-1"></i>พิมพ์ A4
+                                </button>
+                                <button onclick="editRB('${escapeHtml(p.id)}')" class="p-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs" title="แก้ไข">
+                                    <i class="fa-solid fa-pen"></i>
+                                </button>
+                                <button onclick="askDelete('RB', '${escapeHtml(p.id)}')" class="p-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs" title="ลบและสำรองข้อมูล">
                                     <i class="fa-solid fa-trash"></i>
                                 </button>
                             </div>
@@ -2932,8 +3262,86 @@
             persistData();
             renderDashboardStats();
             renderD2Table();
+            renderRBTable();
             openRegistryFromSidebar('d2');
             showToast(`บันทึกใบรับแจ้ง ด.๒ เลขที่ ${record.no}/${record.year} เรียบร้อยแล้ว`);
+        }
+
+        /* --- หนังสือรับรอง CRUD --- */
+        // field id (without "rb-") -> record key
+        const RB_FIELDS = {
+            'prefix': 'prefix', 'no': 'no', 'issue-date': 'issueDate', 'status': 'status', 'owner': 'owner', 'house': 'house',
+            'deed-type': 'deedType', 'deed-no': 'deedNo', 'village': 'village', 'moo': 'moo', 'kind': 'kind', 'material': 'material',
+            'floors': 'floors', 'width': 'width', 'length': 'length', 'statement-date': 'statementDate', 'signatory': 'signatoryId'
+        };
+
+        function startNewRB() {
+            const form = document.getElementById('form-rb');
+            form.reset();
+            clearFormHighlights(form);
+            document.getElementById('rb-id').value = '';
+            document.getElementById('rb-form-heading').textContent = 'แบบฟอร์มออกหนังสือรับรองที่ดินพร้อมสิ่งปลูกสร้าง';
+            populateSelects();
+            // The number is typed by hand: it comes from the municipality's outgoing-letter register
+            document.getElementById('rb-prefix').value = letterSettings.prefix;
+            document.getElementById('rb-issue-date').value = todayISO();
+            document.getElementById('rb-kind').value = 'บ้านพักอาศัย';
+            switchTab('form-rb');
+        }
+
+        function editRB(id) {
+            const p = rbList.find(x => x.id === id);
+            if (!p) return;
+            clearFormHighlights(document.getElementById('form-rb'));
+            populateSelects();
+            document.getElementById('rb-form-heading').textContent = `แก้ไขหนังสือรับรอง ที่ ${rbDocNo(p)}`;
+            document.getElementById('rb-id').value = p.id;
+            Object.entries(RB_FIELDS).forEach(([fid, key]) => { document.getElementById('rb-' + fid).value = p[key] ?? ''; });
+            const sigSel = document.getElementById('rb-signatory');
+            if (sigSel.selectedIndex < 0) sigSel.value = signatories[0]?.id;
+            switchTab('form-rb');
+        }
+
+        function markFieldError(fieldId, message) {
+            const field = document.getElementById(fieldId);
+            field.classList.add('field-invalid');
+            const badge = document.createElement('span');
+            badge.className = 'field-error-badge';
+            badge.textContent = message;
+            field.insertAdjacentElement('afterend', badge);
+            field.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            showToast(message, true);
+        }
+
+        function saveRB(e) {
+            e.preventDefault();
+            if (!validateFormWithHighlight(document.getElementById('form-rb'))) return;
+
+            const toArabic = t => t.replace(/[๐-๙]/g, c => '๐๑๒๓๔๕๖๗๘๙'.indexOf(c));
+            const record = {};
+            Object.entries(RB_FIELDS).forEach(([fid, key]) => { record[key] = document.getElementById('rb-' + fid).value.trim(); });
+            record.prefix = toArabic(record.prefix);
+            record.no = toArabic(record.no);
+            record.village = record.village.replace(/^บ้าน\s*/, '') || record.village; // the letter already prints the word "บ้าน"
+            record.year = formatThaiDateParts(record.issueDate).year;
+            record.id = document.getElementById('rb-id').value || ('rb-' + Date.now());
+            record.updatedAt = Date.now();
+
+            if (Number(record.year) > 2700) return markFieldError('rb-issue-date', 'ปีไม่ถูกต้อง ช่องวันที่ใช้ปี ค.ศ. เช่น 2026');
+            if (rbList.some(x => x.id !== record.id && x.year === record.year && rbDocNo(x) === rbDocNo(record))) {
+                return markFieldError('rb-no', `เลขที่ ${rbDocNo(record)} ปี ${record.year} มีในทะเบียนแล้ว`);
+            }
+            if (record.statementDate > record.issueDate) return markFieldError('rb-statement-date', 'วันที่บันทึกถ้อยคำต้องไม่หลังวันที่ออกหนังสือ');
+
+            const idx = rbList.findIndex(x => x.id === record.id);
+            if (idx >= 0) rbList[idx] = record;
+            else rbList.unshift(record);
+
+            persistData();
+            renderDashboardStats();
+            renderRBTable();
+            openRegistryFromSidebar('rb');
+            showToast(`บันทึกหนังสือรับรอง ที่ ${rbDocNo(record)} เรียบร้อยแล้ว`);
         }
 
         /* --- DELETE + AUTO-BACKUP TRASH + RESTORE --- */
@@ -2957,6 +3365,9 @@
             } else if (kind === 'D2') {
                 rec = d2List.find(x => x.id === id);
                 label = rec ? `ใบรับแจ้ง ด.๒ เลขที่ ${rec.no}/${rec.year} (${rec.applicant})` : '';
+            } else if (kind === 'RB') {
+                rec = rbList.find(x => x.id === id);
+                label = rec ? `หนังสือรับรอง ที่ ${rbDocNo(rec)} (${rbTitle(rec)})` : '';
             }
             if (!rec) return;
 
@@ -3002,6 +3413,13 @@
                     docNo = `${removed.no}/${removed.year}`;
                     title = removed.applicant;
                 }
+            } else if (kind === 'RB') {
+                const idx = rbList.findIndex(x => x.id === id);
+                if (idx >= 0) {
+                    removed = rbList.splice(idx, 1)[0];
+                    docNo = rbDocNo(removed);
+                    title = rbTitle(removed);
+                }
             }
             if (!removed) return;
 
@@ -3027,6 +3445,7 @@
             renderO1Table();
             renderO5Table();
             renderD2Table();
+            renderRBTable();
             showToast(`ย้ายรายการเลขที่ ${docNo} ไปยังถังขยะสำรองแล้ว`, false, 'กู้คืนทันที', () => restoreFromTrash(trashEntry.trashId));
         }
 
@@ -3061,7 +3480,7 @@
                 return;
             }
 
-            const kindMap = { O1: 'แบบ อ.๑', O5: 'แบบ อ.๕', D2: 'แบบ ด.๒' };
+            const kindMap = { O1: 'แบบ อ.๑', O5: 'แบบ อ.๕', D2: 'แบบ ด.๒', RB: 'หนังสือรับรอง' };
             box.innerHTML = trashList.map(item => {
                 const dt = new Date(item.deletedAt);
                 const dtStr = isNaN(dt.getTime()) ? '-' : dt.toLocaleString('th-TH');
@@ -3106,6 +3525,9 @@
             } else if (entry.kind === 'D2') {
                 if (d2List.some(x => x.id === rec.id)) rec.id = 'd2-' + Date.now();
                 d2List.unshift(rec);
+            } else if (entry.kind === 'RB') {
+                if (rbList.some(x => x.id === rec.id)) rec.id = 'rb-' + Date.now();
+                rbList.unshift(rec);
             }
 
             persistData();
@@ -3114,6 +3536,7 @@
             renderO1Table();
             renderO5Table();
             renderD2Table();
+            renderRBTable();
             renderTrashModal();
             showToast(`กู้คืนรายการเลขที่ ${entry.docNo} กลับเข้าทะเบียนคุมเรียบร้อยแล้ว`);
         }
@@ -3178,6 +3601,9 @@
                 if (pagesWrap) pagesWrap.classList.add('hidden');
             }
 
+            // The letter has no watermark in the municipality's own layout
+            document.getElementById('opt-watermark-wrap')?.classList.toggle('hidden', kind === 'RB');
+
             rerenderPrint();
             const m = document.getElementById('modal-print');
             m.classList.remove('hidden');
@@ -3212,6 +3638,11 @@
                 if (!p) return;
                 if (titleEl) titleEl.textContent = `ใบรับแจ้ง_ด2_${p.no}_${p.year}_${p.applicant}`;
                 container.innerHTML = buildOfficialD2(p, useThai, fontSize, useWatermark);
+            } else if (kind === 'RB') {
+                const p = rbList.find(x => x.id === id);
+                if (!p) return;
+                if (titleEl) titleEl.textContent = `หนังสือรับรอง_${p.prefix}_${p.no}_${p.year}_${rbTitle(p)}`;
+                container.innerHTML = buildOfficialRB(p, useThai, fontSize);
             }
         }
 
@@ -3929,6 +4360,46 @@
             </div>`;
         }
 
+        function buildOfficialRB(p, useThai, fontSize) {
+            const f = v => escapeHtml(fmtNum(v, useThai));
+            const sig = getSignatory(p.signatoryId);
+            const ls = letterSettings;
+            const place = 'ตำบลห้วยสัก อำเภอเมืองเชียงราย จังหวัดเชียงราย';
+            const longDate = iso => {
+                const d = formatThaiDateParts(iso);
+                return `${f(d.day)} ${d.month} พ.ศ. ${f(d.year)}`;
+            };
+
+            // Tables instead of flex rows, so that the Word export keeps the same layout
+            return `
+            <div class="a4-sheet" style="font-size:${fontSize}pt; padding:1.5cm 2cm 1.3cm 3cm;">
+                <div style="text-align:center; margin-bottom:8px;">
+                    <img src="${logos.garuda}" alt="ตราครุฑ" style="height:3cm; display:inline-block; object-fit:contain;">
+                </div>
+                <div style="text-align:center; font-weight:bold; font-size:1.2em; margin-bottom:14px;">หนังสือรับรอง</div>
+                <table style="width:100%; border-collapse:collapse; margin-bottom:16px;">
+                    <tr>
+                        <td style="vertical-align:top; white-space:nowrap; padding:0;">ที่ ${f(rbDocNo(p))}</td>
+                        <td style="vertical-align:top; white-space:nowrap; padding:0; width:51%;">สำนักงานเทศบาลตำบลห้วยสัก<br>อำเภอเมืองเชียงราย จังหวัดเชียงราย</td>
+                    </tr>
+                </table>
+                <div style="text-indent:2.5cm; text-align:justify; line-height:1.5;">หนังสือรับรองฉบับนี้ให้ไว้เพื่อรับรองที่ดินพร้อมสิ่งปลูกสร้าง ตาม${f(p.deedType)} เลขที่ ${f(p.deedNo)} ${place} เป็น ${f(p.kind)} ชนิด ${f(p.material)} แบบ ${f(p.floors)} ชั้น ขนาดความกว้าง ${f(p.width)} เมตร ยาว ${f(p.length)} เมตร ปลูกสร้างอยู่ในพื้นที่บ้าน${f(p.village)} หมู่ที่ ${f(p.moo)} ${place} ตามบันทึกการให้ถ้อยคำประกอบรับรองที่ดินพร้อมสิ่งปลูกสร้างของผู้ใหญ่บ้าน บ้าน${f(p.village)} หมู่ที่ ${f(p.moo)} ตำบลห้วยสัก ลงวันที่ ${longDate(p.statementDate)} โดยมีการปลูกสร้างอาคารก่อน พ.ร.บ.ควบคุมอาคารฯ พ.ศ. ${f('2522')} มีผลบังคับใช้ในพื้นที่เมื่อวันที่ ${f(ls.lawDate)} จึงออกหนังสือรับรองฉบับนี้ไว้เพื่อเป็นหลักฐาน</div>
+                <div style="margin-top:16px; text-indent:2.5cm;">ให้ไว้ ณ วันที่ ${longDate(p.issueDate)}</div>
+                <table style="width:100%; margin-top:1.6cm; border-collapse:collapse;">
+                    <tr>
+                        <td style="width:42%; padding:0;">&nbsp;</td>
+                        <td style="padding:0; text-align:center; white-space:nowrap;">(ลงชื่อ)....................................................<br>(${escapeHtml(sig.name)})<br>${escapeHtml(sig.pos1)}${sig.pos2 ? `<br>${escapeHtml(sig.pos2)}` : ''}</td>
+                    </tr>
+                </table>
+                <div style="margin-top:auto; padding-top:1cm;">
+                    <div>กองช่าง</div>
+                    ${ls.tel ? `<div>โทรศัพท์. ${f(ls.tel)}</div>` : ''}
+                    ${ls.fax ? `<div>โทรสาร. ${f(ls.fax)}</div>` : ''}
+                    ${ls.slogan ? `<div style="text-align:center; font-weight:bold; font-style:italic; margin-top:8px;">“${f(ls.slogan)}”</div>` : ''}
+                </div>
+            </div>`;
+        }
+
         function triggerNativePrint() {
             window.print();
         }
@@ -4015,8 +4486,20 @@
             showToast(`ส่งออกไฟล์ Excel (CSV) ทะเบียน ด.๒ (${APP_VERSION}) เรียบร้อยแล้ว`);
         }
 
+        function exportCSVRB() {
+            const rows = [
+                ['ที่หนังสือ', 'ปี พ.ศ.', 'เจ้าของ', 'บ้านเลขที่', 'เอกสารสิทธิ์', 'เลขที่เอกสารสิทธิ์', 'ประเภทอาคาร', 'ชนิด', 'จำนวนชั้น', 'กว้าง (ม.)', 'ยาว (ม.)', 'บ้าน', 'หมู่ที่', 'วันที่บันทึกถ้อยคำ', 'วันที่ออก', 'สถานะ'],
+                ...rbList.map(p => [
+                    rbDocNo(p), p.year, p.owner, p.house, p.deedType, p.deedNo, p.kind, p.material, p.floors, p.width, p.length,
+                    p.village, p.moo, p.statementDate, p.issueDate, p.status
+                ])
+            ];
+            downloadCSV(`ทะเบียนหนังสือรับรอง_ห้วยสัก_${APP_VERSION}.csv`, rows);
+            showToast(`ส่งออกไฟล์ Excel (CSV) ทะเบียนหนังสือรับรอง (${APP_VERSION}) เรียบร้อยแล้ว`);
+        }
+
         function backupJSON() {
-            const payload = { version: APP_VERSION, exportedAt: new Date().toISOString(), o1List, o5List, d2List, signatories, trashList };
+            const payload = { version: APP_VERSION, exportedAt: new Date().toISOString(), o1List, o5List, d2List, rbList, letterSettings, signatories, trashList };
             const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
@@ -4047,18 +4530,24 @@
                         } else if (data.kind === 'D2') {
                             if (d2List.some(x => x.id === rec.id)) rec.id = 'd2-' + Date.now();
                             d2List.unshift(rec);
+                        } else if (data.kind === 'RB') {
+                            if (rbList.some(x => x.id === rec.id)) rec.id = 'rb-' + Date.now();
+                            rbList.unshift(rec);
                         }
                         persistData();
                         renderDashboardStats();
                         renderO1Table();
                         renderO5Table();
                         renderD2Table();
+                        renderRBTable();
                         showToast(`กู้คืนข้อมูลจากไฟล์สำรองเลขที่ ${data.docNo || ''} กลับเข้าทะเบียนคุมแล้ว`);
                         return;
                     }
                     if (Array.isArray(data.o1List)) o1List = data.o1List;
                     if (Array.isArray(data.o5List)) o5List = data.o5List;
                     if (Array.isArray(data.d2List)) d2List = data.d2List;
+                    if (Array.isArray(data.rbList)) rbList = data.rbList;
+                    if (data.letterSettings) letterSettings = { ...DEFAULT_LETTER_SETTINGS, ...data.letterSettings };
                     if (Array.isArray(data.signatories)) signatories = data.signatories;
                     if (Array.isArray(data.trashList)) trashList = data.trashList;
                     persistData();
@@ -4066,6 +4555,7 @@
                     renderO1Table();
                     renderO5Table();
                     renderD2Table();
+                    renderRBTable();
                     populateSelects();
                     showToast('กู้คืนข้อมูล JSON เรียบร้อยแล้ว');
                 } catch (err) {
@@ -4089,6 +4579,7 @@
             if (elGarudaStatus) elGarudaStatus.textContent = localStorage.getItem(STORAGE_KEYS.GARUDA) ? 'บันทึกแล้ว' : 'ใช้ค่าเริ่มต้น';
             if (elSealStatus) elSealStatus.textContent = localStorage.getItem(STORAGE_KEYS.SEAL) ? 'บันทึกแล้ว' : 'ใช้ค่าเริ่มต้น';
             renderThemePicker();
+            Object.keys(DEFAULT_LETTER_SETTINGS).forEach(k => { document.getElementById('ls-' + k).value = letterSettings[k] || ''; });
 
             document.getElementById('signatory-list').innerHTML = signatories.map(s => `
                 <div class="p-3.5 flex items-center justify-between gap-3 bg-white">
@@ -4125,6 +4616,13 @@
             logos[kind] = kind === 'garuda' ? DEFAULT_GARUDA_SVG : DEFAULT_SEAL_SVG;
             renderSettingsUI();
             showToast('รีเซ็ตกลับเป็นค่าเริ่มต้นแล้ว');
+        }
+
+        function saveLetterSettings(e) {
+            e.preventDefault();
+            Object.keys(DEFAULT_LETTER_SETTINGS).forEach(k => { letterSettings[k] = document.getElementById('ls-' + k).value.trim(); });
+            persistData();
+            showToast('บันทึกข้อมูลในหนังสือรับรองแล้ว');
         }
 
         function addSignatory(e) {
@@ -4284,7 +4782,7 @@
                 const savedTheme = localStorage.getItem(STORAGE_KEYS.THEME) || 'emerald-navy';
                 applyTheme(savedTheme, true);
                 bindAddressAutoFill();
-                ['form-o1', 'form-o5', 'form-d2'].forEach(fid => {
+                ['form-o1', 'form-o5', 'form-d2', 'form-rb'].forEach(fid => {
                     const fEl = document.getElementById(fid);
                     if (!fEl) return;
                     const clearOne = ev => {
@@ -4304,6 +4802,7 @@
                 renderO1Table();
                 renderO5Table();
                 renderD2Table();
+                renderRBTable();
                 renderSettingsUI();
             } catch (err) {
                 console.error('Initialization error:', err);
