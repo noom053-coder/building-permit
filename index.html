@@ -293,7 +293,7 @@
                 <div class="mt-3 flex items-center justify-between text-xs bg-slate-800/90 px-3 py-1.5 rounded-lg border border-slate-700">
                     <span class="text-slate-300">อ.๑ • อ.๕ • ด.๒ • รับรอง</span>
                     <button onclick="openVersionModal()" class="px-2 py-0.5 rounded bg-emeraldgov-600 hover:bg-emeraldgov-500 text-white font-bold transition-colors" title="ดูประวัติเวอร์ชั่น">
-                        <span class="js-app-ver">v2.2.1</span>
+                        <span class="js-app-ver">v2.3.0</span>
                     </button>
                 </div>
             </div>
@@ -363,14 +363,14 @@
                         <i class="fa-solid fa-code-branch w-5 text-center text-emeraldgov-400"></i>
                         <span>ประวัติเวอร์ชั่น</span>
                     </span>
-                    <span class="js-app-ver px-2 py-0.5 rounded-full bg-slate-800 text-emeraldgov-300 text-xs font-bold">v2.2.1</span>
+                    <span class="js-app-ver px-2 py-0.5 rounded-full bg-slate-800 text-emeraldgov-300 text-xs font-bold">v2.3.0</span>
                 </button>
             </nav>
 
             <div class="p-4 border-t border-slate-800 bg-slate-950/60 text-xs space-y-1">
                 <div class="flex items-center justify-between text-slate-400">
                     <span>สถานะการจัดเก็บ</span>
-                    <span class="text-emeraldgov-400 font-semibold"><i class="fa-solid fa-database mr-1"></i>พร้อมใช้งาน</span>
+                    <span class="text-emeraldgov-400 font-semibold"><i class="fa-solid fa-database mr-1"></i><span id="cloud-status-side">พร้อมใช้งาน</span></span>
                 </div>
                 <div class="pt-1 text-slate-100 font-semibold">จัดทำโดย สมานชัย ปินใจ</div>
                 <div class="text-slate-400 text-[11px]">ผู้ช่วยนายช่างโยธา กองช่าง ทต.ห้วยสัก</div>
@@ -402,9 +402,13 @@
                             <option value="amber-warm">น้ำตาลทองอบอุ่น</option>
                         </select>
                     </div>
+                    <button onclick="openCloudModal()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 text-xs font-bold whitespace-nowrap" title="ข้อมูลกลาง Google Sheets">
+                        <i id="cloud-status-icon" class="fa-solid fa-cloud text-slate-500"></i>
+                        <span id="cloud-status-text">เฉพาะเครื่องนี้</span>
+                    </button>
                     <button onclick="openVersionModal()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emeraldgov-50 hover:bg-emeraldgov-100 text-emeraldgov-800 border border-emeraldgov-200 text-xs font-bold transition-colors">
                         <i class="fa-solid fa-tag text-emeraldgov-600"></i>
-                        <span class="js-app-ver">v2.2.1</span>
+                        <span class="js-app-ver">v2.3.0</span>
                     </button>
                 </div>
             </header>
@@ -1645,6 +1649,14 @@
                         </form>
                     </div>
 
+                    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 flex flex-wrap items-center justify-between gap-3">
+                        <div>
+                            <h3 class="font-bold text-slate-900">ข้อมูลกลาง (Google Sheets)</h3>
+                            <p class="text-xs text-slate-500">ให้เจ้าหน้าที่ทุกเครื่องเห็นและค้นหาข้อมูลชุดเดียวกัน</p>
+                        </div>
+                        <button type="button" onclick="openCloudModal()" class="px-4 py-2 bg-slate-900 hover:bg-slate-800 text-white text-sm font-bold rounded-xl"><i class="fa-solid fa-cloud mr-1"></i> เชื่อมต่อ / ดูสถานะ</button>
+                    </div>
+
                     <div class="bg-gradient-to-r from-slate-900 to-navy-800 text-white rounded-2xl p-6 shadow-md flex flex-col md:flex-row md:items-center justify-between gap-4">
                         <div class="space-y-1">
                             <div class="text-xs font-bold uppercase tracking-wider text-emeraldgov-300">ข้อมูลผู้จัดทำและพัฒนาโปรแกรม</div>
@@ -1654,7 +1666,7 @@
                         <div class="flex items-center gap-4">
                             <div class="text-right">
                                 <div class="text-xs text-slate-400">เวอร์ชั่นปัจจุบัน</div>
-                                <div class="text-2xl font-extrabold text-emeraldgov-400 js-app-ver">v2.2.1</div>
+                                <div class="text-2xl font-extrabold text-emeraldgov-400 js-app-ver">v2.3.0</div>
                             </div>
                             <button onclick="openVersionModal()" class="px-4 py-2.5 bg-white text-slate-900 hover:bg-emeraldgov-50 text-xs font-bold rounded-xl shadow transition-colors">
                                 ดู Changelog
@@ -1672,7 +1684,7 @@
                     <span class="font-semibold text-slate-700">จัดทำโดย สมานชัย ปินใจ • ผู้ช่วยนายช่างโยธา กองช่าง ทต.ห้วยสัก</span>
                     <span>•</span>
                     <button onclick="openVersionModal()" class="px-2 py-0.5 rounded-full bg-slate-100 hover:bg-emeraldgov-100 hover:text-emeraldgov-800 font-bold text-slate-700">
-                        <span class="js-app-ver">v2.2.1</span>
+                        <span class="js-app-ver">v2.3.0</span>
                     </button>
                 </div>
             </footer>
@@ -1807,6 +1819,57 @@
         </div>
     </div>
 
+    <!-- ==================== MODAL: CENTRAL DATA (GOOGLE SHEETS) ==================== -->
+    <div id="modal-cloud" class="no-print fixed inset-0 z-50 bg-slate-900/60 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-2xl shadow-2xl max-w-lg w-full max-h-[85vh] flex flex-col overflow-hidden">
+            <div class="bg-slate-900 text-white px-5 py-4 flex items-center justify-between">
+                <div class="font-bold text-base"><i class="fa-solid fa-cloud mr-2"></i>ข้อมูลกลาง (Google Sheets)</div>
+                <button type="button" onclick="closeModal('modal-cloud')" aria-label="ปิด" class="text-slate-300 hover:text-white"><i class="fa-solid fa-xmark text-lg"></i></button>
+            </div>
+            <div class="p-5 overflow-y-auto space-y-4 text-sm">
+                <div id="cloud-error" role="alert" class="hidden px-3.5 py-2.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 font-semibold"></div>
+
+                <form id="cloud-login" onsubmit="cloudLogin(event)" novalidate class="space-y-4">
+                    <div>
+                        <label for="cloud-url" class="block text-xs font-bold text-slate-700 mb-1">ลิงก์จาก Deploy</label>
+                        <input type="url" id="cloud-url" placeholder="https://script.google.com/macros/s/.../exec" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm bg-white">
+                    </div>
+                    <div>
+                        <label for="cloud-user" class="block text-xs font-bold text-slate-700 mb-1">ชื่อผู้ใช้</label>
+                        <input type="text" id="cloud-user" autocomplete="username" autocapitalize="none" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm bg-white">
+                    </div>
+                    <div>
+                        <label for="cloud-pass" class="block text-xs font-bold text-slate-700 mb-1">รหัสผ่าน</label>
+                        <input type="password" id="cloud-pass" autocomplete="current-password" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm bg-white">
+                    </div>
+                    <button type="submit" id="cloud-login-btn" class="w-full px-4 py-2.5 rounded-xl bg-emeraldgov-600 hover:bg-emeraldgov-700 disabled:opacity-50 text-white font-bold">เข้าสู่ระบบ</button>
+                </form>
+
+                <div id="cloud-join" class="hidden space-y-4">
+                    <p id="cloud-join-text" class="text-slate-700"></p>
+                    <button type="button" onclick="cloudJoin(true)" class="w-full px-4 py-2.5 rounded-xl bg-emeraldgov-600 hover:bg-emeraldgov-700 text-white font-bold">ส่งข้อมูลเครื่องนี้ขึ้นระบบกลาง</button>
+                    <button type="button" onclick="cloudJoin(false)" class="w-full px-4 py-2.5 rounded-xl bg-white border border-slate-300 hover:bg-slate-50 text-slate-800 font-bold">ไม่ส่ง ใช้เฉพาะข้อมูลกลาง</button>
+                    <button type="button" onclick="cloudCancelJoin()" class="w-full px-4 py-2 text-slate-600 font-bold">ยกเลิก</button>
+                </div>
+
+                <div id="cloud-panel" class="hidden space-y-4">
+                    <div class="grid grid-cols-2 gap-3">
+                        <div><div class="text-xs text-slate-500">ผู้ใช้</div><div id="cloud-who" class="font-bold text-slate-900"></div></div>
+                        <div><div class="text-xs text-slate-500">ซิงก์ล่าสุด</div><div id="cloud-when" class="font-bold text-slate-900"></div></div>
+                    </div>
+                    <div>
+                        <div class="text-xs font-bold text-slate-700">รายการค้างส่ง</div>
+                        <div id="cloud-waiting" class="divide-y divide-slate-100"></div>
+                    </div>
+                    <div class="flex flex-wrap justify-end gap-2 pt-3 border-t border-slate-200">
+                        <button type="button" onclick="cloudLogout()" class="px-4 py-2 rounded-xl text-rose-700 hover:bg-rose-50 font-bold">ออกจากระบบ</button>
+                        <button type="button" onclick="cloudSync()" class="px-4 py-2 rounded-xl bg-emeraldgov-600 hover:bg-emeraldgov-700 text-white font-bold"><i class="fa-solid fa-rotate mr-1"></i> ซิงก์เดี๋ยวนี้</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <!-- Toast Notification -->
     <div id="toast" class="no-print fixed bottom-5 right-5 z-50 hidden items-center gap-2.5 px-4 py-3 rounded-xl shadow-lg text-sm font-bold text-white bg-slate-900">
         <i id="toast-icon" class="fa-solid fa-circle-check text-emeraldgov-400"></i>
@@ -1883,7 +1946,7 @@
         /* =====================================================================
            1. CONSTANTS, DEFAULT LOGOS (INLINE SVG) & SEED DATA
         ===================================================================== */
-        const APP_VERSION = 'v2.2.1';
+        const APP_VERSION = 'v2.3.0';
 
         const STORAGE_KEYS = {
             O1: 'huaisak_permit_o1_v2',
@@ -1895,7 +1958,8 @@
             TRASH: 'huaisak_permit_trash_v2',
             GARUDA: 'huaisak_permit_garuda_logo',
             SEAL: 'huaisak_permit_seal_logo',
-            THEME: 'huaisak_permit_theme'
+            THEME: 'huaisak_permit_theme',
+            CLOUD: 'huaisak_permit_cloud'
         };
 
         const THEME_PRESETS = [
@@ -1944,6 +2008,7 @@
         `.trim());
 
         const CHANGELOG_LIST = [
+            { version: 'v2.3.0', date: '17 ธ.ค. 2569', notes: 'เพิ่มข้อมูลกลางผ่าน Google Sheets: เจ้าหน้าที่หลายเครื่องเห็นและค้นหาข้อมูลชุดเดียวกัน เข้าสู่ระบบด้วยรหัสรายคน กันเลขที่ซ้ำ กันบันทึกทับกัน และเก็บประวัติการแก้ไข' },
             { version: 'v2.2.1', date: '17 ธ.ค. 2569', notes: 'หนังสือรับรอง: เพิ่มช่องติ๊กเปิด/ปิดข้อความ "ปลูกสร้างอาคารก่อน พ.ร.บ.ควบคุมอาคารฯ" ในแบบฟอร์มและหน้าพิมพ์ และจัดที่อยู่สำนักงานให้ชิดขอบขวา' },
             { version: 'v2.2.0', date: '17 ธ.ค. 2569', notes: 'เพิ่มหนังสือรับรองที่ดินพร้อมสิ่งปลูกสร้าง: ทะเบียนคุม แบบฟอร์ม หน้าพิมพ์ A4 ส่งออก Word และ CSV ถังขยะสำรอง และข้อมูลหนังสือในหน้าตั้งค่า' },
             { version: 'v2.1.11', date: '16 ธ.ค. 2569', notes: 'แก้ไข SyntaxError ที่ทำให้สคริปต์หยุดทำงานและกดปุ่ม/เปลี่ยนโทนสีไม่ได้ กู้คืนฟังก์ชันระบบทะเบียนคุม อ.๑, อ.๕, ด.๒ ระบบดึงข้อมูล อ.๑ ไป อ.๕ ระบบถังขยะสำรอง-กู้คืนข้อมูล และระบบเปลี่ยนโทนสีมาตรฐานราชการให้ทำงานสมบูรณ์ 100%' },
@@ -2309,6 +2374,7 @@
                 showToast('พื้นที่จัดเก็บในเบราว์เซอร์เต็ม กรุณาสำรองไฟล์ JSON', true);
             }
             updateTrashBadges();
+            cloudQueueSync();
         }
 
         function populateSelects() {
@@ -3434,6 +3500,7 @@
                 }
             }
             if (!removed) return;
+            cloudMarkDeleted(kind, id);
 
             const trashEntry = {
                 trashId: 'tr-' + Date.now() + '-' + Math.floor(Math.random() * 1000),
@@ -3525,6 +3592,7 @@
             const idx = trashList.findIndex(x => x.trashId === trashId);
             if (idx < 0) return;
             const entry = trashList.splice(idx, 1)[0];
+            cloudMarkDeleted('TR', trashId);
             const rec = JSON.parse(JSON.stringify(entry.record));
             rec.updatedAt = Date.now();
 
@@ -3580,6 +3648,7 @@
 
         function deleteTrashPermanent(trashId) {
             trashList = trashList.filter(x => x.trashId !== trashId);
+            cloudMarkDeleted('TR', trashId);
             persistData();
             renderTrashModal();
             showToast('ลบข้อมูลออกจากถังขยะถาวรแล้ว');
@@ -3587,6 +3656,8 @@
 
         function clearAllTrash() {
             if (trashList.length === 0) return;
+            if (cloudOn() && !confirm('ถังขยะนี้ใช้ร่วมกันทุกเครื่อง ล้างแล้วเจ้าหน้าที่ทุกคนจะกู้คืนไม่ได้\n\nล้างถังขยะหรือไม่')) return;
+            trashList.forEach(x => cloudMarkDeleted('TR', x.trashId));
             trashList = [];
             persistData();
             renderTrashModal();
@@ -4569,6 +4640,21 @@
                         showToast(`กู้คืนข้อมูลจากไฟล์สำรองเลขที่ ${data.docNo || ''} กลับเข้าทะเบียนคุมแล้ว`);
                         return;
                     }
+                    if (cloudOn()) {
+                        // Shared register: only add what is missing, never replace other people's records
+                        let added = 0;
+                        [['O1', data.o1List], ['O5', data.o5List], ['D2', data.d2List], ['RB', data.rbList], ['TR', data.trashList]].forEach(([k, list]) => {
+                            if (!Array.isArray(list)) return;
+                            const have = new Set(cloudGetList(k).map(r => cloudIdOf(k, r)));
+                            const extra = list.filter(r => r && cloudSafeId(cloudIdOf(k, r)) && !have.has(cloudIdOf(k, r)));
+                            cloudSetList(k, [...extra, ...cloudGetList(k)]);
+                            added += extra.length;
+                        });
+                        cloudRenderAll();
+                        cloudQueueSync();
+                        showToast(`เพิ่มรายการที่ขาด ${added} รายการเข้าระบบกลาง รายการเดิมไม่ถูกแทนที่`);
+                        return;
+                    }
                     if (Array.isArray(data.o1List)) o1List = data.o1List;
                     if (Array.isArray(data.o5List)) o5List = data.o5List;
                     if (Array.isArray(data.d2List)) d2List = data.d2List;
@@ -4622,17 +4708,18 @@
             const file = e.target.files?.[0];
             if (!file) return;
             const reader = new FileReader();
-            reader.onload = () => {
-                logos[kind] = reader.result;
+            reader.onload = () => shrinkLogo(String(reader.result), picture => {
+                logos[kind] = picture;
                 try {
-                    localStorage.setItem(kind === 'garuda' ? STORAGE_KEYS.GARUDA : STORAGE_KEYS.SEAL, reader.result);
+                    localStorage.setItem(kind === 'garuda' ? STORAGE_KEYS.GARUDA : STORAGE_KEYS.SEAL, picture);
                 } catch (err) {
                     showToast('รูปภาพมีขนาดใหญ่เกินไป กรุณาย่อขนาดไฟล์', true);
                     return;
                 }
                 renderSettingsUI();
                 showToast('บันทึกตราประทับถาวรเรียบร้อยแล้ว');
-            };
+                cloudQueueSync();
+            });
             reader.readAsDataURL(file);
             e.target.value = '';
         }
@@ -4642,6 +4729,8 @@
             logos[kind] = kind === 'garuda' ? DEFAULT_GARUDA_SVG : DEFAULT_SEAL_SVG;
             renderSettingsUI();
             showToast('รีเซ็ตกลับเป็นค่าเริ่มต้นแล้ว');
+            cloudMarkDeleted('CFG', kind);
+            cloudQueueSync();
         }
 
         function saveLetterSettings(e) {
@@ -4774,6 +4863,478 @@
         }
 
         /* =====================================================================
+           9B. CENTRAL DATA (GOOGLE SHEETS SYNC)
+           This browser keeps a working copy. Every change is compared with the
+           last synced state and sent to the Apps Script web app; changes made on
+           other computers are pulled back once a minute.
+        ===================================================================== */
+        const CLOUD_POLL_MS = 60000;
+        const CLOUD_FORMS = { O1: 'o1', O5: 'o5', D2: 'd2', RB: 'rb' };
+        const CLOUD_NAMES = { O1: 'อ.๑', O5: 'อ.๕', D2: 'ด.๒', RB: 'หนังสือรับรอง', TR: 'ถังขยะ', CFG: 'การตั้งค่า' };
+        const CLOUD_EDIT = { O1: id => editO1(id), O5: id => editO5(id), D2: id => editD2(id), RB: id => editRB(id) };
+        const CLOUD_EMPTY = { url: '', store: '', user: '', name: '', token: '', since: 0, docs: {}, deleted: {} };
+        let cloud = { ...CLOUD_EMPTY };
+        let cloudBusy = false;
+        let cloudAgain = false;
+        let cloudApplying = false;
+        let cloudTimer = null;
+        let cloudStatus = 'local';      // local | login | syncing | ok | offline
+        let cloudLastSync = null;
+        let cloudProblems = {};         // key -> reason the server refused the record
+        let cloudDeferred = {};         // key -> server version waiting until the local edit is finished
+        let cloudPendingJoin = null;    // data of a first connection that waits for the user's choice
+
+        const cloudOn = () => !!cloud.token;
+        const cloudKey = (k, i) => k + '|' + i;
+        const cloudSafeId = v => typeof v === 'string' && /^[\w-]{1,80}$/.test(v);
+
+        function cloudHash(text) { // cyrb53: only used to notice that a record changed
+            let a = 0xdeadbeef, b = 0x41c6ce57;
+            for (let i = 0; i < text.length; i++) {
+                const c = text.charCodeAt(i);
+                a = Math.imul(a ^ c, 2654435761);
+                b = Math.imul(b ^ c, 1597334677);
+            }
+            a = Math.imul(a ^ (a >>> 16), 2246822507) ^ Math.imul(b ^ (b >>> 13), 3266489909);
+            b = Math.imul(b ^ (b >>> 16), 2246822507) ^ Math.imul(a ^ (a >>> 13), 3266489909);
+            return (4294967296 * (2097151 & b) + (a >>> 0)).toString(36);
+        }
+
+        function cloudGetList(k) { return { O1: o1List, O5: o5List, D2: d2List, RB: rbList, TR: trashList }[k]; }
+        function cloudSetList(k, list) {
+            if (k === 'O1') o1List = list;
+            else if (k === 'O5') o5List = list;
+            else if (k === 'D2') d2List = list;
+            else if (k === 'RB') rbList = list;
+            else if (k === 'TR') trashList = list;
+        }
+        const cloudIdOf = (k, r) => k === 'TR' ? r.trashId : r.id;
+
+        function cloudLocalDocs() {
+            const docs = new Map();
+            const put = (k, i, d) => docs.set(cloudKey(k, i), { k, i, d, h: cloudHash(JSON.stringify(d)) });
+            ['O1', 'O5', 'D2', 'RB', 'TR'].forEach(k => cloudGetList(k).forEach(r => put(k, cloudIdOf(k, r), r)));
+            put('CFG', 'signatories', { v: signatories });
+            put('CFG', 'letterSettings', { v: letterSettings });
+            if (logos.garuda !== DEFAULT_GARUDA_SVG) put('CFG', 'garuda', { v: logos.garuda });
+            if (logos.seal !== DEFAULT_SEAL_SVG) put('CFG', 'seal', { v: logos.seal });
+            return docs;
+        }
+
+        function cloudSaveState() {
+            try {
+                localStorage.setItem(STORAGE_KEYS.CLOUD, JSON.stringify(cloud));
+            } catch (e) {
+                showToast('พื้นที่จัดเก็บในเบราว์เซอร์เต็ม กรุณาสำรองไฟล์ JSON', true);
+            }
+        }
+
+        function cloudMarkDeleted(k, i) {
+            if (cloud.docs[cloudKey(k, i)]) cloud.deleted[cloudKey(k, i)] = true;
+        }
+
+        function cloudChanges() {
+            const local = cloudLocalDocs();
+            const out = [];
+            local.forEach((doc, key) => {
+                const snap = cloud.docs[key];
+                if (!snap || snap.h !== doc.h) out.push({ k: doc.k, i: doc.i, b: snap ? snap.r : 0, d: doc.d, h: doc.h });
+            });
+            Object.keys(cloud.deleted).forEach(key => {
+                const snap = cloud.docs[key];
+                if (local.has(key) || !snap) { delete cloud.deleted[key]; return; }
+                const [k, i] = key.split('|');
+                out.push({ k, i, b: snap.r, d: null });
+            });
+            return out;
+        }
+
+        async function cloudCall(url, body) {
+            let res;
+            try {
+                // text/plain keeps this a "simple" request: Apps Script cannot answer a CORS preflight
+                res = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body), redirect: 'follow' });
+                return await res.json();
+            } catch (e) {
+                return { error: 'network' };
+            }
+        }
+
+        /* ----- Putting server documents into this browser ----- */
+        function cloudIsEditing(k, i) {
+            const f = CLOUD_FORMS[k];
+            return !!f && !document.getElementById('view-form-' + f).classList.contains('hidden') && document.getElementById(f + '-id').value === i;
+        }
+
+        function cloudPut(k, i, d) {
+            if (k === 'CFG') {
+                const v = d ? d.v : null;
+                if (i === 'signatories' && Array.isArray(v)) {
+                    const list = v.filter(s => s && cloudSafeId(s.id));
+                    if (list.length) signatories = list;
+                } else if (i === 'letterSettings' && v && typeof v === 'object') {
+                    Object.keys(DEFAULT_LETTER_SETTINGS).forEach(x => { if (typeof v[x] === 'string') letterSettings[x] = v[x]; });
+                } else if (i === 'garuda' || i === 'seal') {
+                    const ok = typeof v === 'string' && /^data:image\/[a-z+.-]+;base64,[A-Za-z0-9+/=]+$/.test(v);
+                    logos[i] = ok ? v : (i === 'garuda' ? DEFAULT_GARUDA_SVG : DEFAULT_SEAL_SVG);
+                    const key = i === 'garuda' ? STORAGE_KEYS.GARUDA : STORAGE_KEYS.SEAL;
+                    try { if (ok) localStorage.setItem(key, v); else localStorage.removeItem(key); } catch (e) { /* shown by persistData */ }
+                }
+                return;
+            }
+            const list = cloudGetList(k);
+            const at = list.findIndex(r => cloudIdOf(k, r) === i);
+            if (!d) {
+                if (at >= 0) list.splice(at, 1);
+                return;
+            }
+            if (cloudIdOf(k, d) !== i || (k === 'TR' && !(d.record && cloudSafeId(d.record.id)))) return;
+            if (at >= 0) list[at] = d; else list.unshift(d);
+        }
+
+        /** Records the state after an update, so that the next comparison finds no difference. */
+        function cloudSnapshot(entries) {
+            const local = cloudLocalDocs();
+            entries.forEach(([key, rev]) => {
+                const doc = local.get(key);
+                if (doc) cloud.docs[key] = { r: rev, h: doc.h };
+                else delete cloud.docs[key];
+                delete cloud.deleted[key];
+                delete cloudDeferred[key];
+                delete cloudProblems[key];
+            });
+        }
+
+        function cloudApply(docs) {
+            const local = cloudLocalDocs();
+            const done = [];
+            docs.forEach(doc => {
+                if (!cloudSafeId(doc.i) || !CLOUD_NAMES[doc.k]) return;
+                const key = cloudKey(doc.k, doc.i);
+                const snap = cloud.docs[key], mine = local.get(key);
+                if (snap && snap.r === doc.r) { delete cloudDeferred[key]; return; }
+                const dirty = cloud.deleted[key] || (mine ? !snap || snap.h !== mine.h : false);
+                if (dirty || cloudIsEditing(doc.k, doc.i)) { cloudDeferred[key] = doc; return; }
+                cloudPut(doc.k, doc.i, doc.d);
+                done.push([key, doc.r]);
+            });
+            cloudSnapshot(done);
+            return done.length;
+        }
+
+        /** Keeps the user's own text when somebody else changed the same record first. */
+        function cloudStash(k, rec) {
+            trashList.unshift({
+                trashId: 'tr-' + Date.now() + '-' + Math.floor(Math.random() * 1e6),
+                backupType: 'deleted_record_backup',
+                version: APP_VERSION,
+                kind: k,
+                docNo: k === 'RB' ? rbDocNo(rec) : `${rec.no}/${rec.year}`,
+                title: `${rec.owner || rec.holder || rec.applicant || rec.deedNo || ''} (ฉบับที่แก้ชนกัน)`,
+                deletedAt: new Date().toISOString(),
+                record: JSON.parse(JSON.stringify(rec))
+            });
+        }
+
+        function cloudRenderAll() {
+            cloudApplying = true;
+            persistData();
+            cloudApplying = false;
+            populateSelects();
+            renderDashboardStats();
+            renderO1Table();
+            renderO5Table();
+            renderD2Table();
+            renderRBTable();
+            renderTrashModal();
+        }
+
+        /* ----- The sync loop ----- */
+        function cloudQueueSync() {
+            if (cloudApplying || !cloudOn()) return;
+            cloudRenderStatus();
+            clearTimeout(cloudTimer);
+            cloudTimer = setTimeout(cloudSync, 250);
+        }
+
+        async function cloudSync() {
+            if (!cloudOn() || cloudPendingJoin) return;
+            if (cloudBusy) { cloudAgain = true; return; }
+            cloudBusy = true;
+            cloudSetStatus('syncing');
+            let more = true, outcome = 'ok', seen = {};
+            while (more && outcome === 'ok') {
+                // Send at most 100 records or about 1 MB per request, and each record once per run
+                const queue = cloudChanges().filter(c => seen[cloudKey(c.k, c.i)] !== (c.h || 'del'));
+                const batch = [];
+                let size = 0;
+                for (const c of queue) {
+                    size += c.d ? JSON.stringify(c.d).length : 50;
+                    if (batch.length && (batch.length >= 100 || size > 1e6)) break;
+                    batch.push(c);
+                }
+                batch.forEach(c => { seen[cloudKey(c.k, c.i)] = c.h || 'del'; });
+                more = batch.length < queue.length;
+                const res = await cloudCall(cloud.url, { action: 'sync', token: cloud.token, since: cloud.since, changes: batch.map(({ k, i, b, d }) => ({ k, i, b, d })) });
+                if (!cloudOn()) { outcome = 'login'; break; }
+                if (res.error) outcome = res.error === 'auth' ? 'login' : 'offline';
+                else if (res.store !== cloud.store) outcome = 'login'; // the link now leads to another spreadsheet
+                else cloudHandle(res, batch);
+            }
+            cloudBusy = false;
+            if (outcome === 'login' && cloud.token) {
+                cloud.token = '';
+                cloudSaveState();
+                openCloudModal('หมดเวลาเข้าสู่ระบบ กรุณาเข้าสู่ระบบอีกครั้ง ข้อมูลที่ยังไม่ได้ส่งยังอยู่ในเครื่องนี้');
+            }
+            if (outcome === 'ok') cloudLastSync = new Date();
+            cloudSetStatus(outcome);
+            if (cloudAgain) { cloudAgain = false; cloudQueueSync(); }
+        }
+
+        function cloudHandle(res, batch) {
+            const notes = [];
+            let changed = false;
+            (res.results || []).forEach((r, n) => {
+                const sent = batch[n], key = cloudKey(sent.k, sent.i);
+                delete cloudProblems[key];
+                if (r.s === 'ok') {
+                    if (sent.d) cloud.docs[key] = { r: r.r, h: sent.h };
+                    else { delete cloud.docs[key]; delete cloud.deleted[key]; }
+                    delete cloudDeferred[key];
+                } else if (r.s === 'conflict') {
+                    const mine = sent.d && CLOUD_FORMS[sent.k] ? cloudGetList(sent.k).find(x => x.id === sent.i) : null;
+                    if (mine) { cloudStash(sent.k, mine); cloudAgain = true; }
+                    cloudPut(sent.k, sent.i, r.d);
+                    cloudSnapshot([[key, r.r]]);
+                    changed = true;
+                    notes.push(mine ? `${CLOUD_NAMES[sent.k]}: มีเจ้าหน้าที่คนอื่นแก้รายการเดียวกันก่อน ระบบใช้ฉบับของเขา และเก็บฉบับของคุณไว้ในถังขยะ`
+                        : `${CLOUD_NAMES[sent.k]}: มีเจ้าหน้าที่คนอื่นแก้รายการนี้ก่อน ระบบใช้ฉบับล่าสุด`);
+                } else {
+                    cloudProblems[key] = r.s === 'dup' ? `เลขที่ซ้ำกับรายการที่ ${r.by} บันทึกไว้แล้ว` : r.s === 'big' ? 'ข้อมูลหรือรูปมีขนาดใหญ่เกินไป' : 'ข้อมูลไม่ถูกต้อง';
+                }
+            });
+            if (cloudApply(res.docs || [])) changed = true;
+            cloud.since = res.seq;
+            cloud.name = res.name;
+            // Server versions that had to wait for an edit that is now finished or cancelled
+            if (cloudApply(Object.values(cloudDeferred))) changed = true;
+            if (changed) cloudRenderAll();
+            cloudSaveState();
+
+            const dup = batch.find(c => c.d && CLOUD_EDIT[c.k] && cloudProblems[cloudKey(c.k, c.i)]);
+            if (dup) showToast(`ยังไม่ได้ส่งเข้าระบบกลาง: ${cloudProblems[cloudKey(dup.k, dup.i)]}`, true, 'แก้ไข', () => CLOUD_EDIT[dup.k](dup.i));
+            else if (notes.length) showToast(notes[0], true);
+        }
+
+        /* ----- Status and window ----- */
+        function cloudSetStatus(s) {
+            cloudStatus = s;
+            cloudRenderStatus();
+        }
+
+        function cloudRenderStatus() {
+            const waiting = cloud.store && cloud.url ? cloudChanges().length : 0;
+            let text = 'เฉพาะเครื่องนี้', color = 'text-slate-500';
+            if (cloud.url && !cloudOn()) { text = 'ยังไม่ได้เข้าสู่ระบบ'; color = 'text-rose-600'; }
+            else if (cloudOn()) {
+                if (cloudStatus === 'syncing') { text = 'กำลังซิงก์...'; color = 'text-blue-600'; }
+                else if (cloudStatus === 'offline') { text = `ออฟไลน์${waiting ? ` • ค้างส่ง ${waiting}` : ''}`; color = 'text-amber-600'; }
+                else if (waiting) { text = `ค้างส่ง ${waiting}`; color = 'text-amber-600'; }
+                else { text = 'ข้อมูลกลาง'; color = 'text-emeraldgov-600'; }
+            }
+            document.getElementById('cloud-status-text').textContent = text;
+            document.getElementById('cloud-status-icon').className = `fa-solid fa-cloud ${color}`;
+            const side = document.getElementById('cloud-status-side');
+            if (side) side.textContent = text;
+            if (!document.getElementById('modal-cloud').classList.contains('hidden')) cloudRenderPanel();
+        }
+
+        function openCloudModal(message = '') {
+            const m = document.getElementById('modal-cloud');
+            m.classList.remove('hidden');
+            m.classList.add('flex');
+            document.getElementById('cloud-url').value = cloud.url;
+            document.getElementById('cloud-user').value = cloud.user;
+            document.getElementById('cloud-pass').value = '';
+            cloudError(message);
+            cloudRenderPanel();
+        }
+
+        function cloudError(message) {
+            const el = document.getElementById('cloud-error');
+            el.textContent = message;
+            el.classList.toggle('hidden', !message);
+        }
+
+        function cloudRenderPanel() {
+            const show = (id, on) => document.getElementById(id).classList.toggle('hidden', !on);
+            show('cloud-login', !cloudOn() && !cloudPendingJoin);
+            show('cloud-join', !!cloudPendingJoin);
+            show('cloud-panel', cloudOn() && !cloudPendingJoin);
+            if (cloudPendingJoin) {
+                const { mine, theirs } = cloudPendingJoin;
+                document.getElementById('cloud-join-text').textContent = `เครื่องนี้มี ${mine} รายการที่ยังไม่อยู่ในระบบกลาง และระบบกลางมี ${theirs} รายการ ระบบดาวน์โหลดไฟล์สำรองของเครื่องนี้ไว้ให้แล้ว`;
+            }
+            if (!cloudOn()) return;
+            const waiting = cloudChanges();
+            document.getElementById('cloud-who').textContent = cloud.name || cloud.user;
+            document.getElementById('cloud-when').textContent = cloudLastSync ? cloudLastSync.toLocaleTimeString('th-TH') : 'ยังไม่ได้ซิงก์';
+            document.getElementById('cloud-waiting').innerHTML = waiting.length
+                ? waiting.slice(0, 20).map(c => {
+                    const label = c.k === 'CFG' || c.k === 'TR' ? '' : c.d ? (c.k === 'RB' ? rbDocNo(c.d) : `${c.d.no}/${c.d.year}`) : '';
+                    const why = cloudProblems[cloudKey(c.k, c.i)] || 'รอส่ง';
+                    return `<div class="flex justify-between gap-3 py-2"><span class="font-bold">${escapeHtml(CLOUD_NAMES[c.k])} ${escapeHtml(label)}</span><span class="text-right text-amber-700">${escapeHtml(why)}</span></div>`;
+                }).join('')
+                : '<div class="py-2 text-slate-500">ไม่มีรายการค้างส่ง</div>';
+        }
+
+        /* ----- Sign in, first connection, sign out ----- */
+        async function cloudLogin(e) {
+            e.preventDefault();
+            const url = document.getElementById('cloud-url').value.trim();
+            const user = document.getElementById('cloud-user').value.trim().toLowerCase();
+            const pass = document.getElementById('cloud-pass').value;
+            if (!/^https:\/\/script\.google\.com\/(a\/(macros\/)?[\w.-]+\/)?(macros\/)?s\/[\w-]+\/exec$/.test(url)) {
+                cloudError('ลิงก์ไม่ถูกต้อง ต้องขึ้นต้นด้วย https://script.google.com/ และลงท้ายด้วย /exec');
+                return;
+            }
+            if (!user || !pass) { cloudError('กรุณากรอกชื่อผู้ใช้และรหัสผ่าน'); return; }
+
+            const btn = document.getElementById('cloud-login-btn');
+            btn.disabled = true;
+            cloudError('');
+            const res = await cloudCall(url, { action: 'login', user, pass });
+            document.getElementById('cloud-pass').value = '';
+            if (!res.ok) {
+                btn.disabled = false;
+                cloudError({
+                    login: 'ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง',
+                    locked: 'ใส่รหัสผิดหลายครั้ง กรุณารอ 15 นาทีแล้วลองใหม่',
+                    network: 'เชื่อมต่อไม่ได้ ตรวจสอบอินเทอร์เน็ต และตอน Deploy ต้องเลือก Who has access เป็น Anyone'
+                }[res.error] || 'สคริปต์ทำงานผิดพลาด กรุณาลองใหม่');
+                return;
+            }
+
+            if (cloud.url === url && cloud.store === res.store) { // same spreadsheet: carry on where we stopped
+                Object.assign(cloud, { user, name: res.name, token: res.token });
+                cloudSaveState();
+                btn.disabled = false;
+                closeModal('modal-cloud');
+                showToast(`เข้าสู่ระบบแล้ว: ${res.name}`);
+                cloudSync();
+                return;
+            }
+
+            const all = await cloudCall(url, { action: 'sync', token: res.token, since: 0, changes: [] });
+            btn.disabled = false;
+            if (!all.ok) { cloudError('เข้าสู่ระบบได้ แต่ดึงข้อมูลไม่สำเร็จ กรุณาลองใหม่'); return; }
+
+            // The sample records that ship with the program must not reach the shared register
+            const samples = { O1: SEED_O1, O5: SEED_O5, D2: SEED_D2 };
+            Object.entries(samples).forEach(([k, seeds]) => {
+                const same = new Set(seeds.map(s => JSON.stringify(s)));
+                cloudSetList(k, cloudGetList(k).filter(r => !same.has(JSON.stringify(r))));
+            });
+            const onServer = new Set(all.docs.map(d => cloudKey(d.k, d.i)));
+            const isRecord = k => k !== 'CFG' && k !== 'TR';
+            const mine = [...cloudLocalDocs().values()].filter(d => isRecord(d.k) && !onServer.has(cloudKey(d.k, d.i))).length;
+            cloudPendingJoin = { url, user, res, all, mine, theirs: all.docs.filter(d => isRecord(d.k)).length };
+            if (mine || trashList.length) {
+                backupJSON();
+                cloudRenderPanel();
+            } else cloudJoin(true);
+        }
+
+        function cloudJoin(keepMine) {
+            const { url, user, res, all } = cloudPendingJoin;
+            cloud = { ...CLOUD_EMPTY, docs: {}, deleted: {}, url, user, name: res.name, token: res.token, store: res.store };
+            cloudDeferred = {};
+            cloudProblems = {};
+            if (!keepMine) ['O1', 'O5', 'D2', 'RB', 'TR'].forEach(k => cloudSetList(k, []));
+            all.docs.forEach(d => { if (cloudSafeId(d.i) && CLOUD_NAMES[d.k]) cloudPut(d.k, d.i, d.d); });
+            cloudSnapshot(all.docs.map(d => [cloudKey(d.k, d.i), d.r]));
+            cloud.since = all.seq;
+            cloudPendingJoin = null;
+            cloudRenderAll();
+            cloudSaveState();
+            closeModal('modal-cloud');
+            showToast(`เชื่อมต่อข้อมูลกลางแล้ว: ${res.name}`);
+            ['garuda', 'seal'].forEach(kind => { // pictures stored by older versions were not reduced
+                if (logos[kind].length < 300000) return;
+                shrinkLogo(logos[kind], picture => {
+                    logos[kind] = picture;
+                    localStorage.setItem(kind === 'garuda' ? STORAGE_KEYS.GARUDA : STORAGE_KEYS.SEAL, picture);
+                    cloudQueueSync();
+                });
+            });
+            cloudSync();
+        }
+
+        function cloudCancelJoin() {
+            cloudCall(cloudPendingJoin.url, { action: 'logout', token: cloudPendingJoin.res.token });
+            cloudPendingJoin = null;
+            cloudRenderAll();
+            cloudRenderPanel();
+        }
+
+        async function cloudLogout() {
+            const waiting = cloudChanges().length;
+            if (!confirm(waiting
+                ? `ยังมี ${waiting} รายการที่ไม่ได้ส่งเข้าระบบกลาง หากออกจากระบบรายการเหล่านี้จะหายไป\n\nออกจากระบบหรือไม่`
+                : 'ออกจากระบบและลบสำเนาข้อมูลออกจากเครื่องนี้ ข้อมูลในระบบกลางยังอยู่ครบ\n\nออกจากระบบหรือไม่')) return;
+            const { url, user, token } = cloud;
+            cloud = { ...CLOUD_EMPTY, docs: {}, deleted: {}, url, user };
+            ['O1', 'O5', 'D2', 'RB', 'TR'].forEach(k => cloudSetList(k, []));
+            cloudRenderAll();
+            cloudSaveState();
+            cloudSetStatus('login');
+            cloudCall(url, { action: 'logout', token });
+        }
+
+        function cloudInit() {
+            const saved = readJsonKey(STORAGE_KEYS.CLOUD);
+            if (saved && typeof saved === 'object') cloud = { ...CLOUD_EMPTY, ...saved };
+            if (cloud.store) {
+                // Records that vanished from this browser without being deleted here are fetched again
+                const local = cloudLocalDocs();
+                const lost = Object.keys(cloud.docs).filter(key => !local.has(key) && !cloud.deleted[key]);
+                if (lost.length) {
+                    lost.forEach(key => { delete cloud.docs[key]; });
+                    cloud.since = 0;
+                }
+            }
+            cloudRenderStatus();
+            if (cloudOn()) cloudSync();
+            else if (cloud.url) openCloudModal();
+            setInterval(() => { if (!document.hidden) cloudSync(); }, CLOUD_POLL_MS);
+            document.addEventListener('visibilitychange', () => { if (!document.hidden) cloudSync(); });
+            window.addEventListener('online', cloudSync);
+        }
+
+        /** Large pictures are reduced: the stamp prints at 3 cm, so 700 px is sharp enough. */
+        function shrinkLogo(dataUrl, done) {
+            if (dataUrl.length < 300000 && /^data:image\/(png|jpeg|webp);base64,/.test(dataUrl)) { done(dataUrl); return; }
+            const img = new Image();
+            img.onload = () => {
+                const w = img.width || 700, h = img.height || 700;
+                let out = '';
+                for (const limit of [700, 450, 300]) {
+                    const s = Math.min(1, limit / Math.max(w, h));
+                    const c = document.createElement('canvas');
+                    c.width = Math.max(1, Math.round(w * s));
+                    c.height = Math.max(1, Math.round(h * s));
+                    c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+                    out = c.toDataURL('image/png');
+                    if (out.length < 1000000) break;
+                }
+                done(out);
+            };
+            img.onerror = () => showToast('เปิดไฟล์รูปนี้ไม่ได้', true);
+            img.src = dataUrl;
+        }
+
+        /* =====================================================================
            10. INITIALIZATION
         ===================================================================== */
         function initApp() {
@@ -4830,6 +5391,7 @@
                 renderD2Table();
                 renderRBTable();
                 renderSettingsUI();
+                cloudInit();
             } catch (err) {
                 console.error('Initialization error:', err);
                 showToast('เกิดข้อผิดพลาดในการโหลดข้อมูล กรุณารีเฟรชหน้าเว็บ', true);
