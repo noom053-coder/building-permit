@@ -123,7 +123,7 @@
         }
 
         .doc-blank {
-            flex: 1;
+            flex: 1 1 auto;
             border-bottom: 1px dotted #000;
             text-align: center;
             min-width: 20px;
@@ -131,6 +131,19 @@
             padding: 0 4px;
             line-height: 1.25;
             white-space: nowrap;
+        }
+
+        .doc-blank-wrap {
+            flex: 1 1 auto;
+            min-width: 0;
+            border-bottom: 1px dotted #000;
+            text-align: center;
+            min-height: 1.25em;
+            padding: 0 4px;
+            line-height: 1.22;
+            white-space: normal;
+            overflow-wrap: break-word;
+            word-break: break-word;
         }
 
         .doc-fill {
@@ -167,9 +180,9 @@
         }
 
         .renewal-cell-plain {
-            padding: 6px 10px;
-            font-size: 0.96em;
-            line-height: 1.48;
+            padding: 3px 6px;
+            font-size: 0.93em;
+            line-height: 1.38;
         }
 
         /* Form Validation Highlighting */
@@ -1745,7 +1758,7 @@
                         <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-4">
                             <div class="flex items-center justify-between">
                                 <div>
-                                    <h3 class="font-bold text-slate-900">ตราครุฑ (หัวเอกสาร อ.๑ และหนังสือรับรองฯ)</h3>
+                                    <h3 class="font-bold text-slate-900">ตราครุฑ (หัวเอกสารหนังสือรับรองฯ)</h3>
                                     <p class="text-xs text-slate-500">อัปโหลดไฟล์ PNG/JPG พื้นหลังโปร่งใส บันทึกถาวรในเครื่อง</p>
                                 </div>
                                 <span id="garuda-status" class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-600 text-xs font-bold">ใช้ค่าเริ่มต้น</span>
@@ -1767,8 +1780,8 @@
                         <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-4">
                             <div class="flex items-center justify-between">
                                 <div>
-                                    <h3 class="font-bold text-slate-900">ตราเทศบาลตำบลห้วยสัก (แบบ อ.๕, ด.๒ และลายน้ำ)</h3>
-                                    <p class="text-xs text-slate-500">ใช้แสดงหัวเอกสาร อ.๕, ด.๒ และเป็นลายน้ำจางๆ กึ่งกลางทุกหน้า</p>
+                                    <h3 class="font-bold text-slate-900">ตราเทศบาลตำบลห้วยสัก (แบบ อ.๑, อ.๕, ด.๒ และลายน้ำ)</h3>
+                                    <p class="text-xs text-slate-500">ใช้แสดงหัวเอกสาร อ.๑, อ.๕, ด.๒ และเป็นลายน้ำจางๆ กึ่งกลางทุกหน้า</p>
                                 </div>
                                 <span id="seal-status" class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-600 text-xs font-bold">ใช้ค่าเริ่มต้น</span>
                             </div>
@@ -2061,7 +2074,7 @@
         /* =====================================================================
            1. CONSTANTS, DEFAULT LOGOS (INLINE SVG) & SEED DATA
         ===================================================================== */
-        const APP_VERSION = 'v2.3.3';
+        const APP_VERSION = 'v2.3.5';
 
         // หากต้องการให้ทุกเครื่องเชื่อมต่อ Google Sheets อัตโนมัติโดยไม่ต้องวาง URL เอง สามารถนำ URL /exec มาใส่ตรงนี้ได้
         const DEFAULT_CLOUD_API_URL = 'https://script.google.com/macros/s/AKfycbwiboMDyzbttlFLRuJqvwnofbSThjLTtrD2OIkGftF--DjUlw1rfGzyZgGvR9JmvPI6JA/exec';
@@ -2126,6 +2139,8 @@
         );
 
         const CHANGELOG_LIST = [
+            { version: 'v2.3.5', date: '21 ธ.ค. 2569', notes: 'จัดหน้าพิมพ์แบบ อ.๑ ทั้ง 4 หน้าให้ตรงตามแบบฟอร์มตัวอย่างของ ทต.ห้วยสัก (ใช้ตราเทศบาลหัวหน้า ๑, เพิ่มส่วนทำการเคลื่อนย้ายอาคาร, ยกข้อ ๔ ไปหน้า ๒ พร้อมเลขหน้า -๒-, -๓-, -๔-, แสดงหน่วย ตารางเมตร/เมตร เต็มรูปแบบ), แก้ปัญหาข้อความยาวในข้อ ๒.๑–๒.๓ ซ้อนทับคำว่า "จำนวน" อย่างสมบูรณ์ และแก้บั๊กฟังก์ชันกู้คืนไฟล์ JSON' },
+            { version: 'v2.3.4', date: '21 ธ.ค. 2569', notes: 'แก้ไขปัญหาข้อความยาวซ้อนทับกันในหน้าพิมพ์ A4 ข้อ ๒.๑–๒.๓ (แบบ อ.๑ และ อ.๕) เช่น "วางท่อระบายน้ำคอนกรีตเสริมเหล็ก" โดยปรับสัดส่วนช่องกรอก ป้องกันการล้นทับคำว่า "จำนวน" และย่อขนาดฟอนต์อัตโนมัติเมื่อข้อความยาวเกินกำหนด' },
             { version: 'v2.3.3', date: '21 ธ.ค. 2569', notes: 'แก้ไขปัญหาการพิมพ์แบบ อ.๑ หน้า ๓ (การต่ออายุใบอนุญาต) ตกแยกหน้า โดยปรับความสูงและระยะห่างช่องต่ออายุทั้ง 4 ช่องให้พอดีภายใน 1 หน้า A4 และล็อกการขึ้นหน้าใหม่ใน @media print ให้แสดงครบ 4 หน้าเป๊ะทุกเครื่อง' },
             { version: 'v2.3.2', date: '21 ธ.ค. 2569', notes: 'รวมโค้ดฉบับเต็ม 100% (ไม่มีคอมเมนต์ย่อค้าง) เพื่อแก้ไขหน้าเว็บไม่มีสไตล์ กู้คืนเมนูทั้งหมด พร้อมรวมครบทั้งฟีเจอร์ v2.3.1 (เปลี่ยน ค.ส.ล. เป็นคอนกรีตเสริมเหล็ก, วางท่อระบายน้ำฯ, Dropdown ข้อ ๒.๒–๒.๓, ปุ่มเติมด่วน, หน่วย ตร.ม./เมตร) และระบบเชื่อมต่อฐานข้อมูลกลาง Google Sheets ให้ทุกเครื่องใช้ข้อมูลชุดเดียวกัน' },
             { version: 'v2.3.1', date: '21 ธ.ค. 2569', notes: 'เปลี่ยนชื่อชนิดอาคารจาก ค.ส.ล. เป็นชื่อเต็ม "คอนกรีตเสริมเหล็ก", เพิ่มตัวเลือก "วางท่อระบายน้ำคอนกรีตเสริมเหล็ก" และ "ท่อระบายน้ำคอนกรีตเสริมเหล็ก", ปรับช่อง ๒.๒ และ ๒.๓ ให้กดเลือก Dropdown ได้เหมือน ๒.๑ พร้อมปุ่มเติมด่วนชุดวางท่อระบายน้ำฯ และเพิ่มตัวเลือกหน่วยพื้นที่ ตร.ม. / เมตร ที่แสดงผลตรงตามหน่วยจริงในหน้าพิมพ์ A4' },
@@ -4343,153 +4358,201 @@
                 return `<span class="doc-lbl"><span class="chk-box">${checked ? '☑' : '☐'}</span> ${f(opt)}</span>`;
             }).join('');
 
+            const emptyDeedChecks = deedOptions.map(opt =>
+                `<span class="doc-lbl"><span class="chk-box">☐</span> ${f(opt)}</span>`
+            ).join('');
+
+            const actionBase = `${p.action || 'ก่อสร้าง'}อาคาร`;
+            const b1TypeClean = (p.b1?.type || '').trim();
+            const actionSummary = (b1TypeClean && b1TypeClean !== '-')
+                ? `${actionBase} ชนิด${b1TypeClean}`
+                : actionBase;
+
             const buildO1BldRows = (num, b) => {
                 const hasArea = b?.area && String(b.area).trim() !== '' && String(b.area).trim() !== '-';
-                const unitText = hasArea ? (b?.areaUnit || 'ตร.ม.') : 'ตร.ม.';
+                const unitText = hasArea ? (b?.areaUnit === 'เมตร' ? 'เมตร' : 'ตารางเมตร') : 'ตารางเมตร';
+                const tStr = String(b?.type || '-').trim();
+                const uStr = String(b?.use || '-').trim();
+                const combinedLen = tStr.length + uStr.length;
+                const rowFontStyle = combinedLen > 45
+                    ? 'font-size:0.84em;'
+                    : (combinedLen > 32 ? 'font-size:0.91em;' : '');
                 return `
                 <div style="margin-bottom:3px;">
-                    <div class="doc-row" style="padding-left:1.5cm; margin-bottom:2px;">
+                    <div class="doc-row" style="padding-left:0.9cm; margin-bottom:2px; ${rowFontStyle}">
                         <span class="doc-lbl">${f(num)} ชนิด</span>
-                        <span class="doc-blank" style="flex:1.15; min-width:85px; font-weight:bold;">${f(b?.type)}</span>
+                        <span class="doc-blank-wrap" style="flex:1.45 1 0; font-weight:bold;">${f(tStr)}</span>
                         <span class="doc-lbl">จำนวน</span>
-                        <span class="doc-blank" style="flex:0.45; min-width:35px; font-weight:bold;">${f(b?.count)}</span>
+                        <span class="doc-blank-fixed" style="width:1.05cm; flex-shrink:0; font-weight:bold;">${f(b?.count)}</span>
                         <span class="doc-lbl">หลัง เพื่อใช้เป็น</span>
-                        <span class="doc-blank" style="flex:1.15; min-width:90px; font-weight:bold;">${f(b?.use)}</span>
+                        <span class="doc-blank-wrap" style="flex:1.35 1 0; font-weight:bold;">${f(uStr)}</span>
+                    </div>
+                    <div class="doc-row" style="margin-bottom:1px;">
+                        <span class="doc-lbl nowrap">พื้นที่อาคาร/ความยาว</span>
+                        <span class="doc-blank" style="flex:0.75; min-width:52px; font-weight:bold;">${f(b?.area)}</span>
+                        <span class="doc-lbl nowrap">${f(unitText)} โดยมีที่จอดรถ ที่กลับรถ และทางเข้าออกของรถ จำนวน</span>
+                        <span class="doc-blank-fixed" style="width:1.1cm; flex-shrink:0;">${f(b?.park)}</span>
+                        <span class="doc-lbl nowrap">คัน</span>
                     </div>
                     <div class="doc-row" style="margin-bottom:2px;">
-                        <span class="doc-lbl nowrap">พื้นที่อาคาร/ความยาว</span>
-                        <span class="doc-blank" style="flex:0.65; min-width:50px; font-weight:bold;">${f(b?.area)}</span>
-                        <span class="doc-lbl nowrap">${f(unitText)} โดยมีที่จอดรถฯ จำนวน</span>
-                        <span class="doc-blank" style="flex:0.35; min-width:28px;">${f(b?.park)}</span>
-                        <span class="doc-lbl nowrap">คัน พื้นที่</span>
-                        <span class="doc-blank" style="flex:0.45; min-width:35px;">${f(b?.parkArea)}</span>
-                        <span class="doc-lbl nowrap">ตร.ม.</span>
+                        <span class="doc-lbl nowrap">พื้นที่</span>
+                        <span class="doc-blank-fixed" style="width:3.4cm; flex-shrink:0;">${f(b?.parkArea)}</span>
+                        <span class="doc-lbl nowrap">ตารางเมตร</span>
                     </div>
                 </div>`;
             };
 
             const page1 = `
-            <div class="a4-sheet" style="font-size:${fontSize}pt;">
+            <div class="a4-sheet" style="font-size:${fontSize}pt; padding: 1.05cm 1.55cm 1.0cm 1.95cm; line-height:1.32;">
                 ${wm}
-                <div style="text-align:right; font-weight:bold; margin-bottom:2px;">แบบ อ. ๑</div>
-                <div style="text-align:center; margin-bottom:4px;">
-                    <img src="${logos.garuda}" alt="ตราครุฑ" style="height:2.5cm; display:inline-block; object-fit:contain;">
+                <div style="text-align:right; font-weight:bold; margin-bottom:0;">แบบ อ.๑</div>
+                <div style="text-align:center; margin-top:-6px; margin-bottom:2px;">
+                    <img src="${logos.seal}" alt="ตราเทศบาลตำบลห้วยสัก" style="height:2.25cm; display:inline-block; object-fit:contain;">
                 </div>
-                <div style="text-align:center; font-weight:bold; font-size:1.08em; margin-bottom:10px;">
+                <div style="text-align:center; font-weight:bold; font-size:1.06em; margin-bottom:6px;">
                     ใบอนุญาตก่อสร้างอาคาร ดัดแปลงอาคาร หรือรื้อถอนอาคาร
                 </div>
 
-                <div class="doc-row" style="margin-bottom:10px;">
+                <div class="doc-row" style="margin-bottom:6px;">
                     <span class="doc-lbl">เลขที่</span>
-                    <span class="doc-blank-fixed" style="width:76px; font-weight:bold;">${f(p.no)}</span>
+                    <span class="doc-blank-fixed" style="width:64px; font-weight:bold;">${f(p.no)}</span>
                     <span class="doc-lbl">/</span>
-                    <span class="doc-blank-fixed" style="width:68px; font-weight:bold;">${f(p.year)}</span>
+                    <span class="doc-blank-fixed" style="width:62px; font-weight:bold;">${f(p.year)}</span>
                 </div>
 
-                <div style="margin-bottom:8px;">
-                    <div class="doc-row indent-1">
+                <div style="margin-bottom:5px;">
+                    <div class="doc-row" style="padding-left:2.0cm;">
                         <span class="doc-lbl">อนุญาตให้</span>
-                        <span class="doc-blank" style="flex:2.2; font-weight:bold;">${f(p.owner)}</span>
+                        <span class="doc-blank-wrap" style="flex:2.2 1 0; font-weight:bold;">${f(p.owner)}</span>
                         <span class="doc-lbl">เจ้าของอาคาร อยู่บ้านเลขที่</span>
-                        <span class="doc-blank" style="flex:0.6;">${f(p.ownerHouse)}</span>
+                        <span class="doc-blank" style="flex:0.55; min-width:34px;">${f(p.ownerHouse)}</span>
                     </div>
                     <div class="doc-row">
                         <span class="doc-lbl">ตรอก/ซอย</span>
-                        <span class="doc-blank" style="flex:0.85;">${f(p.ownerSoi)}</span>
+                        <span class="doc-blank" style="flex:0.55;">${f(p.ownerSoi)}</span>
                         <span class="doc-lbl">ถนน</span>
-                        <span class="doc-blank" style="flex:0.85;">${f(p.ownerRoad)}</span>
+                        <span class="doc-blank" style="flex:0.55;">${f(p.ownerRoad)}</span>
                         <span class="doc-lbl">หมู่ที่</span>
-                        <span class="doc-blank" style="flex:0.45;">${f(p.ownerMoo)}</span>
+                        <span class="doc-blank" style="flex:0.35; min-width:26px;">${f(p.ownerMoo)}</span>
                         <span class="doc-lbl">ตำบล/แขวง</span>
-                        <span class="doc-blank" style="flex:1;">${f(p.ownerTambon)}</span>
-                    </div>
-                    <div class="doc-row">
+                        <span class="doc-blank" style="flex:0.9;">${f(p.ownerTambon)}</span>
                         <span class="doc-lbl">อำเภอ/เขต</span>
-                        <span class="doc-blank" style="flex:1.1;">${f(p.ownerAmphoe)}</span>
+                        <span class="doc-blank" style="flex:1.0;">${f(p.ownerAmphoe)}</span>
                         <span class="doc-lbl">จังหวัด</span>
-                        <span class="doc-blank" style="flex:1;">${f(p.ownerProvince)}</span>
-                        <span class="doc-lbl">รหัสไปรษณีย์</span>
-                        <span class="doc-blank" style="flex:0.7;">${f(p.ownerZip)}</span>
+                        <span class="doc-blank" style="flex:0.85;">${f(p.ownerProvince)}</span>
                     </div>
-                    <div class="doc-row">
-                        <span class="doc-lbl">ทำการ</span>
-                        <span class="doc-blank" style="flex:0.8; font-weight:bold;">${f(p.action)}</span>
-                        <span class="doc-lbl">อาคาร ดังต่อไปนี้</span>
-                        <span style="flex:1.2;"></span>
+                    <div class="doc-row" style="width:45%;">
+                        <span class="doc-lbl">รหัสไปรษณีย์</span>
+                        <span class="doc-blank" style="flex:1;">${f(p.ownerZip)}</span>
                     </div>
                 </div>
 
-                <div style="margin-bottom:6px;">
-                    <div class="doc-row indent-1">
-                        <span class="doc-lbl">ข้อ ๑ ที่บ้านเลขที่</span>
-                        <span class="doc-blank" style="flex:0.55;">${f(p.siteHouse)}</span>
-                        <span class="doc-lbl">ตรอก/ซอย</span>
-                        <span class="doc-blank" style="flex:0.85;">${f(p.siteSoi)}</span>
-                        <span class="doc-lbl">ถนน</span>
-                        <span class="doc-blank" style="flex:0.85;">${f(p.siteRoad)}</span>
-                        <span class="doc-lbl">หมู่ที่</span>
-                        <span class="doc-blank" style="flex:0.45; font-weight:bold;">${f(p.siteMoo)}</span>
+                <div style="margin-bottom:5px;">
+                    <div class="doc-row" style="padding-left:2.0cm;">
+                        <span class="doc-lbl">ข้อ ๑. ทำการ</span>
+                        <span class="doc-blank-wrap" style="flex:2.4 1 0; font-weight:bold;">${f(actionSummary)}</span>
+                        <span class="doc-lbl">ที่บ้านเลขที่</span>
+                        <span class="doc-blank" style="flex:0.5; min-width:32px;">${f(p.siteHouse)}</span>
                     </div>
                     <div class="doc-row">
+                        <span class="doc-lbl">ตรอก/ซอย</span>
+                        <span class="doc-blank" style="flex:0.55;">${f(p.siteSoi)}</span>
+                        <span class="doc-lbl">ถนน</span>
+                        <span class="doc-blank" style="flex:0.55;">${f(p.siteRoad)}</span>
+                        <span class="doc-lbl">หมู่ที่</span>
+                        <span class="doc-blank" style="flex:0.35; min-width:26px; font-weight:bold;">${f(p.siteMoo)}</span>
                         <span class="doc-lbl">ตำบล/แขวง</span>
-                        <span class="doc-blank" style="flex:1;">${f(p.siteTambon)}</span>
+                        <span class="doc-blank" style="flex:0.9;">${f(p.siteTambon)}</span>
                         <span class="doc-lbl">อำเภอ/เขต</span>
-                        <span class="doc-blank" style="flex:1.1;">${f(p.siteAmphoe)}</span>
+                        <span class="doc-blank" style="flex:1.0;">${f(p.siteAmphoe)}</span>
                         <span class="doc-lbl">จังหวัด</span>
-                        <span class="doc-blank" style="flex:1;">${f(p.siteProvince)}</span>
+                        <span class="doc-blank" style="flex:0.85;">${f(p.siteProvince)}</span>
+                    </div>
+                    <div class="doc-row" style="width:45%;">
                         <span class="doc-lbl">รหัสไปรษณีย์</span>
-                        <span class="doc-blank" style="flex:0.7;">${f(p.siteZip)}</span>
+                        <span class="doc-blank" style="flex:1;">${f(p.siteZip)}</span>
                     </div>
                     <div class="doc-row">
                         <span class="doc-lbl">ในที่ดิน</span>
                         ${deedChecks}
-                        <span class="doc-blank" style="flex:0.5;">${p.deedOther ? f(p.deedOther) : '&nbsp;'}</span>
+                        <span class="doc-blank" style="flex:0.45;">${p.deedOther ? f(p.deedOther) : '&nbsp;'}</span>
                         <span class="doc-lbl">เลขที่</span>
                         <span class="doc-blank" style="flex:1.05; font-weight:bold;">${f(p.deedNo)}</span>
                     </div>
                     <div class="doc-row">
                         <span class="doc-lbl">เป็นที่ดินของ</span>
-                        <span class="doc-blank" style="flex:1; font-weight:bold;">${f(p.landOwner)}</span>
+                        <span class="doc-blank-wrap" style="flex:1 1 0; font-weight:bold;">${f(p.landOwner)}</span>
                     </div>
                 </div>
 
-                <div style="margin-bottom:6px;">
-                    <div class="doc-row indent-1">
-                        <span class="doc-lbl">ข้อ ๒ เป็นอาคาร</span>
+                <!-- ส่วนการเคลื่อนย้ายอาคาร (ตามแบบ อ.๑ ฉบับทางการ ทต.ห้วยสัก) -->
+                <div style="margin-bottom:5px; font-size:0.96em;">
+                    <div class="doc-row" style="padding-left:2.0cm;">
+                        <span class="doc-lbl">ทำการเคลื่อนย้ายอาคารในท้องที่ที่อยู่ในเขตอำนาจของเจ้าพนักงานท้องถิ่นที่อาคารจะทำการ</span>
+                    </div>
+                    <div class="doc-row">
+                        <span class="doc-lbl">เคลื่อนย้ายตั้งอยู่ ไปยังบ้านเลขที่</span>
+                        <span class="doc-blank" style="flex:0.6;">&nbsp;</span>
+                        <span class="doc-lbl">ตรอก/ซอย</span>
+                        <span class="doc-blank" style="flex:0.8;">&nbsp;</span>
+                        <span class="doc-lbl">ถนน</span>
+                        <span class="doc-blank" style="flex:0.8;">&nbsp;</span>
+                        <span class="doc-lbl">หมู่ที่</span>
+                        <span class="doc-blank" style="flex:0.45;">&nbsp;</span>
+                    </div>
+                    <div class="doc-row">
+                        <span class="doc-lbl">ตำบล/แขวง</span>
+                        <span class="doc-blank" style="flex:1;">&nbsp;</span>
+                        <span class="doc-lbl">อำเภอ/เขต</span>
+                        <span class="doc-blank" style="flex:1;">&nbsp;</span>
+                        <span class="doc-lbl">จังหวัด</span>
+                        <span class="doc-blank" style="flex:0.9;">&nbsp;</span>
+                        <span class="doc-lbl">รหัสไปรษณีย์</span>
+                        <span class="doc-blank" style="flex:0.65;">&nbsp;</span>
+                    </div>
+                    <div class="doc-row">
+                        <span class="doc-lbl">ในที่ดิน</span>
+                        ${emptyDeedChecks}
+                        <span class="doc-blank" style="flex:0.45;">&nbsp;</span>
+                        <span class="doc-lbl">เลขที่</span>
+                        <span class="doc-blank" style="flex:1;">&nbsp;</span>
+                    </div>
+                    <div class="doc-row">
+                        <span class="doc-lbl">เป็นที่ดินของ</span>
+                        <span class="doc-blank" style="flex:1;">&nbsp;</span>
+                    </div>
+                </div>
+
+                <div style="margin-bottom:5px;">
+                    <div class="doc-row" style="padding-left:2.0cm; margin-bottom:2px;">
+                        <span class="doc-lbl">ข้อ ๒. เป็นอาคาร</span>
                     </div>
                     ${buildO1BldRows('๒.๑', p.b1)}
                     ${buildO1BldRows('๒.๒', p.b2)}
                     ${buildO1BldRows('๒.๓', p.b3)}
-                    <div class="doc-row">
-                        <span class="doc-lbl">ตามแผนผังบริเวณ แบบแปลน รายการประกอบแบบแปลน และรายการคำนวณที่แนบท้ายใบอนุญาตนี้</span>
-                    </div>
-                </div>
-
-                <div style="margin-bottom:6px;">
-                    <div class="doc-row indent-1">
-                        <span class="doc-lbl">ข้อ ๓ โดยมี</span>
-                        <span class="doc-blank" style="flex:1;">${f(p.supervisor)}</span>
-                        <span class="doc-lbl">เป็นผู้ควบคุมงาน</span>
-                    </div>
-                    <div class="doc-row">
-                        <span class="doc-lbl">และ</span>
-                        <span class="doc-blank" style="flex:1;">${f(p.designer)}</span>
-                        <span class="doc-lbl">เป็นผู้ออกแบบและคำนวณ</span>
+                    <div class="doc-row" style="margin-top:2px;">
+                        <span class="doc-lbl">ตามแผนผังบริเวณ แบบแปลน รายการประกอบแบบแปลน และรายการคำนวณเลขที่</span>
+                        <span class="doc-blank" style="flex:0.7; min-width:50px;">&nbsp;</span>
+                        <span class="doc-lbl">ที่แนบท้ายใบอนุญาตนี้</span>
                     </div>
                 </div>
 
                 <div style="margin-top:4px;">
-                    <div class="doc-row indent-1">
-                        <span class="doc-lbl">ข้อ ๔ ผู้ได้รับใบอนุญาตต้องปฏิบัติตามเงื่อนไข ดังต่อไปนี้</span>
+                    <div class="doc-row" style="padding-left:2.0cm;">
+                        <span class="doc-lbl">ข้อ ๓. มี</span>
+                        <span class="doc-blank" style="flex:1;">${f(p.supervisor)}</span>
+                        <span class="doc-lbl">เป็นผู้ควบคุมงาน</span>
                     </div>
-                    <div class="saraban-indent" style="line-height:1.45; text-align:left;">
-                        (๑) ผู้ได้รับใบอนุญาตต้องปฏิบัติตามหลักเกณฑ์ วิธีการ และเงื่อนไขตามที่กำหนดในกฎกระทรวง และหรือข้อบัญญัติท้องถิ่นซึ่งออกตามความในพระราชบัญญัติควบคุมอาคาร พ.ศ. ๒๕๒๒
+                    <div class="doc-row" style="padding-left:2.95cm;">
+                        <span class="doc-lbl">มี</span>
+                        <span class="doc-blank" style="flex:1;">${f(p.designer)}</span>
+                        <span class="doc-lbl">เป็นผู้ออกแบบและคำนวณ</span>
                     </div>
                 </div>
             </div>`;
 
             const cond2Html = p.cond2
-                ? `<div class="doc-row indent-1"><span class="doc-lbl">(๒)</span><span class="doc-blank" style="text-align:left;">${f(p.cond2)}</span></div>`
+                ? `<div class="doc-row indent-1"><span class="doc-lbl">(๒)</span><span class="doc-blank-wrap" style="text-align:left;">${f(p.cond2)}</span></div>`
                 : `<div class="doc-row indent-1"><span class="doc-lbl">(๒)</span><span class="doc-blank">&nbsp;</span></div>
                    <div class="doc-row"><span class="doc-blank">&nbsp;</span></div>
                    <div class="doc-row"><span class="doc-blank">&nbsp;</span></div>
@@ -4499,11 +4562,20 @@
             <div class="a4-sheet" style="font-size:${fontSize}pt; page-break-before: always; break-before: page;">
                 ${wm}
                 <div>
-                    <div style="text-align:center; margin-bottom:22px;">${f('2')}</div>
-                    <div style="margin-bottom:24px;">${cond2Html}</div>
+                    <div style="text-align:center; margin-bottom:22px;">-${f('2')}-</div>
 
-                    <div class="doc-row indent-1" style="margin-bottom:14px;">
-                        <span class="doc-lbl">ใบอนุญาตฉบับนี้ให้ใช้ได้จนถึงวันที่</span>
+                    <div style="margin-bottom:14px;">
+                        <div class="doc-row indent-1" style="margin-bottom:4px;">
+                            <span class="doc-lbl">ข้อ ๔. ผู้ได้รับใบอนุญาตต้องปฏิบัติตามเงื่อนไข ดังต่อไปนี้</span>
+                        </div>
+                        <div class="saraban-indent" style="line-height:1.5; text-align:justify; margin-bottom:10px;">
+                            (๑) ผู้ได้รับใบอนุญาตต้องปฏิบัติตามหลักเกณฑ์ วิธีการ และเงื่อนไขตามที่กำหนดในกฎกระทรวง ซึ่งออกตามความในมาตรา ๘ (๑๑) แห่งพระราชบัญญัติควบคุมอาคาร พ.ศ.๒๕๒๒ หรือข้อบัญญัติท้องถิ่นซึ่งออกตามความในมาตรา ๙ หรือมาตรา ๑๐ แห่งพระราชบัญญัติควบคุมอาคาร พ.ศ.๒๕๒๒
+                        </div>
+                        ${cond2Html}
+                    </div>
+
+                    <div class="doc-row indent-1" style="margin-top:26px; margin-bottom:14px;">
+                        <span class="doc-lbl">ใบอนุญาตฉบับนี้ให้ใช้ได้ถึงวันที่</span>
                         <span class="doc-blank" style="flex:0.45; font-weight:bold;">${f(expiry.day)}</span>
                         <span class="doc-lbl">เดือน</span>
                         <span class="doc-blank" style="flex:1.1; font-weight:bold;">${f(expiry.month)}</span>
@@ -4511,7 +4583,7 @@
                         <span class="doc-blank" style="flex:0.6; font-weight:bold;">${f(expiry.year)}</span>
                     </div>
 
-                    <div class="doc-row" style="padding-left:6.0cm; margin-bottom:28px;">
+                    <div class="doc-row" style="padding-left:5.8cm; margin-bottom:34px;">
                         <span class="doc-lbl">ออกให้ ณ วันที่</span>
                         <span class="doc-blank" style="flex:0.45; font-weight:bold;">${f(issue.day)}</span>
                         <span class="doc-lbl">เดือน</span>
@@ -4520,8 +4592,8 @@
                         <span class="doc-blank" style="flex:0.6; font-weight:bold;">${f(issue.year)}</span>
                     </div>
 
-                    <div style="display:flex; justify-content:flex-end; margin-top:20px; margin-bottom:20px; padding-right:0.3cm;">
-                        <table style="border-collapse:collapse; width:auto; border:none; line-height:1.42;">
+                    <div style="display:flex; justify-content:flex-end; margin-top:24px; margin-bottom:20px; padding-right:0.3cm;">
+                        <table style="border-collapse:collapse; width:auto; border:none; line-height:1.45;">
                             <tr>
                                 <td style="text-align:right; white-space:nowrap; vertical-align:bottom; padding:0 3px 0 0;">(ลายมือชื่อ)</td>
                                 <td style="width:5.4cm; vertical-align:bottom; padding:0;"><span class="doc-blank-fixed" style="width:5.4cm; display:block;">&nbsp;</span></td>
@@ -4551,7 +4623,7 @@
                     </div>
                 </div>
 
-                <div style="margin-top:auto; align-self:flex-start; text-align:left; padding-top:12mm; line-height:1.65;">
+                <div style="position:absolute; bottom:1.6cm; left:2.1cm; right:1.7cm; text-align:left; line-height:1.65;">
                     <div><strong>หมายเหตุ</strong> ๑. ข้อความใดที่ไม่ต้องการให้ขีดฆ่า</div>
                     <div style="padding-left:1.55cm;">๒. ใส่เครื่องหมาย ✓ ในช่อง <span class="chk-box">☐</span> หน้าข้อความที่ต้องการ</div>
                 </div>
@@ -4562,12 +4634,12 @@
             const renewCell = `
                 <div class="renewal-cell-plain">
                     <div style="text-align:center; font-weight:bold; text-decoration:underline;">การต่ออายุใบอนุญาต</div>
-                    <div style="text-align:center; margin-top:2px;">
-                        <span style="text-decoration:underline;">ครั้งที่</span><span class="doc-blank-fixed" style="width:2.2cm;">&nbsp;</span>
+                    <div style="text-align:center; margin-top:1px;">
+                        <span style="text-decoration:underline;">ครั้งที่</span><span class="doc-blank-fixed" style="width:2.0cm;">&nbsp;</span>
                     </div>
                     <div style="text-align:center;">ให้ต่ออายุใบอนุญาต</div>
                     <div style="text-align:center;">ฉบับนี้จนถึง</div>
-                    <div class="doc-row" style="margin-top:2px; margin-bottom:6px; padding:0 6px;">
+                    <div class="doc-row" style="margin-top:2px; margin-bottom:4px; padding:0 4px;">
                         <span class="doc-lbl">วันที่</span>
                         <span class="doc-blank" style="flex:0.7;">&nbsp;</span>
                         <span class="doc-lbl">เดือน</span>
@@ -4580,35 +4652,35 @@
                     <div class="doc-row"><span class="doc-blank">&nbsp;</span></div>
                     <div class="doc-row"><span class="doc-blank">&nbsp;</span></div>
 
-                    <table style="width:100%; border-collapse:collapse; border:none; margin-top:24px; line-height:1.5;">
+                    <table style="width:100%; border-collapse:collapse; border:none; margin-top:16px; line-height:1.42;">
                         <tr>
                             <td style="white-space:nowrap; text-align:right; vertical-align:bottom; padding:0 4px 0 0;">(ลายมือชื่อ)</td>
                             <td style="width:100%; vertical-align:bottom; padding:0;"><span class="doc-blank-fixed" style="width:100%; display:block; box-sizing:border-box;">&nbsp;</span></td>
                             <td style="white-space:nowrap; text-align:left; vertical-align:bottom; padding:0 0 0 4px;">ผู้อนุญาต</td>
                         </tr>
                         <tr>
-                            <td style="padding:3px 0 0 0;"></td>
-                            <td style="text-align:center; vertical-align:bottom; padding:3px 2px 0 2px;">
+                            <td style="padding:2px 0 0 0;"></td>
+                            <td style="text-align:center; vertical-align:bottom; padding:2px 2px 0 2px;">
                                 <div class="doc-row" style="margin-bottom:0; gap:2px;">
                                     <span class="doc-lbl">(</span>
                                     <span class="doc-blank">&nbsp;</span>
                                     <span class="doc-lbl">)</span>
                                 </div>
                             </td>
-                            <td style="padding:3px 0 0 0;"></td>
-                        </tr>
-                        <tr>
-                            <td style="white-space:nowrap; text-align:right; vertical-align:bottom; padding:3px 4px 0 0;">ตำแหน่ง</td>
-                            <td colspan="2" style="vertical-align:bottom; padding:3px 0 0 0;"><span class="doc-blank-fixed" style="width:100%; display:block; box-sizing:border-box;">&nbsp;</span></td>
-                        </tr>
-                        <tr>
-                            <td style="padding:2px 0 0 0;"></td>
-                            <td style="text-align:center; white-space:nowrap; vertical-align:top; padding:2px 0 0 0;">เจ้าพนักงานท้องถิ่น</td>
                             <td style="padding:2px 0 0 0;"></td>
                         </tr>
                         <tr>
-                            <td style="white-space:nowrap; text-align:right; vertical-align:bottom; padding:2px 4px 0 0;">วันที่</td>
+                            <td style="white-space:nowrap; text-align:right; vertical-align:bottom; padding:2px 4px 0 0;">ตำแหน่ง</td>
                             <td colspan="2" style="vertical-align:bottom; padding:2px 0 0 0;"><span class="doc-blank-fixed" style="width:100%; display:block; box-sizing:border-box;">&nbsp;</span></td>
+                        </tr>
+                        <tr>
+                            <td style="padding:1px 0 0 0;"></td>
+                            <td style="text-align:center; white-space:nowrap; vertical-align:top; padding:1px 0 0 0;">เจ้าพนักงานท้องถิ่น</td>
+                            <td style="padding:1px 0 0 0;"></td>
+                        </tr>
+                        <tr>
+                            <td style="white-space:nowrap; text-align:right; vertical-align:bottom; padding:1px 4px 0 0;">วันที่</td>
+                            <td colspan="2" style="vertical-align:bottom; padding:1px 0 0 0;"><span class="doc-blank-fixed" style="width:100%; display:block; box-sizing:border-box;">&nbsp;</span></td>
                         </tr>
                     </table>
                 </div>`;
@@ -4616,8 +4688,9 @@
             const page3 = `
             <div class="a4-sheet" style="font-size:${fontSize}pt; page-break-before: always; break-before: page;">
                 ${wm}
-                <div style="text-align:center; font-weight:bold; font-size:1.05em; margin-bottom:12px;">การต่ออายุใบอนุญาต</div>
-                <table style="width:100%; border-collapse:separate; border-spacing:18px 14px; border:none;">
+                <div style="text-align:center; margin-bottom:4px;">-${f('3')}-</div>
+                <div style="text-align:center; font-weight:bold; font-size:1.05em; margin-bottom:8px;">การต่ออายุใบอนุญาต</div>
+                <table style="width:100%; border-collapse:separate; border-spacing:16px 10px; border:none;">
                     <tr>
                         <td style="width:50%; vertical-align:top; padding:0;">${renewCell}</td>
                         <td style="width:50%; vertical-align:top; padding:0;">${renewCell}</td>
@@ -4632,7 +4705,8 @@
             const page4 = `
             <div class="a4-sheet" style="font-size:${fontSize}pt; page-break-before: always; break-before: page;">
                 ${wm}
-                <div style="text-align:center; font-weight:bold; text-decoration:underline; font-size:1.08em; margin-top:8px; margin-bottom:16px;">คำเตือน</div>
+                <div style="text-align:center; margin-bottom:8px;">-${f('4')}-</div>
+                <div style="text-align:center; font-weight:bold; text-decoration:underline; font-size:1.08em; margin-bottom:16px;">คำเตือน</div>
                 <div style="line-height:1.65; text-align:left;">
                     <div class="saraban-indent" style="margin-bottom:10px;">
                         ๑. ในกรณีที่ผู้ได้รับใบอนุญาตยังมิได้ดำเนินการก่อสร้างและยังไม่ได้แจ้งชื่อผู้ควบคุมงานก่อนเริ่มก่อสร้าง ต้องแจ้งชื่อผู้ควบคุมงานตามแบบ น.๓ ต่อเจ้าพนักงานท้องถิ่น
@@ -4672,15 +4746,22 @@
                 return `<span class="doc-lbl"><span class="chk-box">${checked ? '☑' : '☐'}</span> ${f(opt)}</span>`;
             }).join('');
 
-            const buildO5BldRows = (num, b) => `
+            const buildO5BldRows = (num, b) => {
+                const tStr = String(b?.type || '-').trim();
+                const uStr = String(b?.use || '-').trim();
+                const combinedLen = tStr.length + uStr.length;
+                const rowFontStyle = combinedLen > 45
+                    ? 'font-size:0.84em;'
+                    : (combinedLen > 32 ? 'font-size:0.91em;' : '');
+                return `
                 <div style="margin-bottom:3px;">
-                    <div class="doc-row" style="padding-left:2.0cm; margin-bottom:2px;">
+                    <div class="doc-row" style="padding-left:1.0cm; margin-bottom:2px; ${rowFontStyle}">
                         <span class="doc-lbl">${f(num)} ชนิด</span>
-                        <span class="doc-blank" style="flex:1.1; min-width:85px; font-weight:bold;">${f(b?.type)}</span>
+                        <span class="doc-blank-wrap" style="flex:1.4 1 0; font-weight:bold;">${f(tStr)}</span>
                         <span class="doc-lbl">จำนวน</span>
-                        <span class="doc-blank" style="flex:0.6; min-width:50px; font-weight:bold;">${f(b?.count)}</span>
+                        <span class="doc-blank-fixed" style="width:1.45cm; flex-shrink:0; font-weight:bold;">${f(b?.count)}</span>
                         <span class="doc-lbl">เพื่อใช้เป็น</span>
-                        <span class="doc-blank" style="flex:1.2; min-width:95px; font-weight:bold;">${f(b?.use)}</span>
+                        <span class="doc-blank-wrap" style="flex:1.35 1 0; font-weight:bold;">${f(uStr)}</span>
                     </div>
                     <div class="doc-row" style="margin-bottom:2px;">
                         <span class="doc-lbl nowrap">พื้นที่อาคาร/ความยาว</span>
@@ -4690,141 +4771,130 @@
                         <span class="doc-lbl nowrap">คัน</span>
                     </div>
                 </div>`;
+            };
 
             const page1 = `
-            <div class="a4-sheet" style="font-size:${fontSize}pt;">
+            <div class="a4-sheet" style="font-size:${fontSize}pt; padding: 1.05cm 1.55cm 1.0cm 1.95cm; line-height:1.35;">
                 ${wm}
-                <div style="text-align:right; font-weight:bold; margin-bottom:2px;">แบบ อ. ๕</div>
-                <div style="text-align:center; margin-bottom:4px;">
-                    <img src="${logos.seal}" alt="ตราส่วนราชการ" style="height:2.4cm; display:inline-block; object-fit:contain;">
+                <div style="text-align:right; font-weight:bold; margin-bottom:0;">แบบ อ.๕</div>
+                <div style="text-align:center; margin-top:-6px; margin-bottom:2px;">
+                    <img src="${logos.seal}" alt="ตราเทศบาลตำบลห้วยสัก" style="height:2.25cm; display:inline-block; object-fit:contain;">
                 </div>
-                <div style="text-align:center; font-weight:bold; font-size:1.08em; margin-bottom:10px;">
-                    ใบรับรองการก่อสร้าง การดัดแปลง หรือการเคลื่อนย้ายอาคารประเภทควบคุมการใช้
+                <div style="text-align:center; font-weight:bold; font-size:1.06em; margin-bottom:0;">
+                    ใบรับรองการก่อสร้าง ดัดแปลง หรือเคลื่อนย้ายอาคาร
+                </div>
+                <div style="text-align:center; font-size:0.95em; margin-bottom:8px;">
+                    (สำหรับอาคารประเภทควบคุมการใช้)
                 </div>
 
-                <div class="doc-row" style="margin-bottom:10px;">
+                <div class="doc-row" style="margin-bottom:8px;">
                     <span class="doc-lbl">เลขที่</span>
-                    <span class="doc-blank-fixed" style="width:76px; font-weight:bold;">${f(p.no)}</span>
+                    <span class="doc-blank-fixed" style="width:64px; font-weight:bold;">${f(p.no)}</span>
                     <span class="doc-lbl">/</span>
-                    <span class="doc-blank-fixed" style="width:68px; font-weight:bold;">${f(p.year)}</span>
+                    <span class="doc-blank-fixed" style="width:62px; font-weight:bold;">${f(p.year)}</span>
                 </div>
 
                 <div style="margin-bottom:6px;">
-                    <div class="doc-row indent-1">
-                        <span class="doc-lbl">ใบรับรองฉบับนี้แสดงว่า</span>
-                        <span class="doc-blank" style="flex:1; font-weight:bold;">${f(p.holder)}</span>
+                    <div class="doc-row" style="padding-left:2.0cm;">
+                        <span class="doc-lbl">ใบรับรองฉบับนี้ให้ไว้แก่</span>
+                        <span class="doc-blank-wrap" style="flex:1 1 0; font-weight:bold;">${f(p.holder)}</span>
                     </div>
                     <div class="doc-row">
                         <span class="doc-lbl"><span class="chk-box">${chkOwner}</span> เจ้าของอาคาร</span>
-                        <span class="doc-lbl"><span class="chk-box">${chkOccupant}</span> ผู้ครอบครองอาคาร</span>
-                        <span class="doc-lbl">อยู่บ้านเลขที่</span>
-                        <span class="doc-blank" style="flex:0.6;">${f(p.holderHouse)}</span>
+                        <span class="doc-lbl"><span class="chk-box">${chkOccupant}</span> ผู้ครอบครองอาคาร อยู่บ้านเลขที่</span>
+                        <span class="doc-blank" style="flex:0.55; min-width:34px;">${f(p.holderHouse)}</span>
                         <span class="doc-lbl">ตรอก/ซอย</span>
-                        <span class="doc-blank" style="flex:1;">${f(p.holderSoi)}</span>
-                    </div>
-                    <div class="doc-row">
+                        <span class="doc-blank" style="flex:0.55;">${f(p.holderSoi)}</span>
                         <span class="doc-lbl">ถนน</span>
-                        <span class="doc-blank" style="flex:1;">${f(p.holderRoad)}</span>
+                        <span class="doc-blank" style="flex:0.55;">${f(p.holderRoad)}</span>
+                    </div>
+                    <div class="doc-row">
                         <span class="doc-lbl">หมู่ที่</span>
-                        <span class="doc-blank" style="flex:0.45;">${f(p.holderMoo)}</span>
+                        <span class="doc-blank" style="flex:0.35; min-width:26px;">${f(p.holderMoo)}</span>
                         <span class="doc-lbl">ตำบล/แขวง</span>
-                        <span class="doc-blank" style="flex:1;">${f(p.holderTambon)}</span>
+                        <span class="doc-blank" style="flex:0.9;">${f(p.holderTambon)}</span>
                         <span class="doc-lbl">อำเภอ/เขต</span>
-                        <span class="doc-blank" style="flex:1;">${f(p.holderAmphoe)}</span>
-                    </div>
-                    <div class="doc-row" style="width:68%;">
+                        <span class="doc-blank" style="flex:1.0;">${f(p.holderAmphoe)}</span>
                         <span class="doc-lbl">จังหวัด</span>
-                        <span class="doc-blank" style="flex:1.2;">${f(p.holderProvince)}</span>
+                        <span class="doc-blank" style="flex:0.85;">${f(p.holderProvince)}</span>
                         <span class="doc-lbl">รหัสไปรษณีย์</span>
-                        <span class="doc-blank" style="flex:0.8;">${f(p.holderZip)}</span>
-                    </div>
-                    <div class="doc-row">
-                        <span class="doc-lbl">ได้ทำการ</span>
-                        <span class="doc-blank" style="flex:1; font-weight:bold;">${f(p.action)}</span>
-                        <span class="doc-lbl">เป็นไปโดยถูกต้องตามที่ได้รับอนุญาต</span>
-                    </div>
-                    <div class="doc-row">
-                        <span class="doc-lbl">ในใบอนุญาตเลขที่</span>
-                        <span class="doc-blank" style="flex:1; font-weight:bold;">${f(p.refPermit)}</span>
-                        <span class="doc-lbl">ใบรับแจ้งเลขที่</span>
-                        <span class="doc-blank" style="flex:1;">${f(p.refNotice)}</span>
-                    </div>
-                    <div class="doc-row">
-                        <span class="doc-lbl">ลงวันที่</span>
-                        <span class="doc-blank" style="flex:0.45; font-weight:bold;">${f(refDate.day)}</span>
-                        <span class="doc-lbl">เดือน</span>
-                        <span class="doc-blank" style="flex:1; font-weight:bold;">${f(refDate.month)}</span>
-                        <span class="doc-lbl">พ.ศ.</span>
-                        <span class="doc-blank" style="flex:0.55; font-weight:bold;">${f(refDate.year)}</span>
-                        <span class="doc-lbl nowrap">ซึ่งอาคารดังกล่าวเป็นอาคารประเภทควบคุมการใช้</span>
-                    </div>
-                    <div class="doc-row">
-                        <span class="doc-lbl">เจ้าพนักงานท้องถิ่นจึงออกใบรับรองให้ ดังต่อไปนี้</span>
+                        <span class="doc-blank" style="flex:0.65;">${f(p.holderZip)}</span>
                     </div>
                 </div>
 
-                <div style="margin-bottom:6px;">
-                    <div class="doc-row indent-1">
-                        <span class="doc-lbl">ข้อ ๑ เป็นอาคาร</span>
+                <div style="margin-bottom:8px;">
+                    <div class="doc-row" style="padding-left:2.0cm;">
+                        <span class="doc-lbl">ได้ทำการ</span>
+                        <span class="doc-blank-wrap" style="flex:1 1 0; font-weight:bold;">${f(p.action || 'ก่อสร้างอาคาร')}</span>
+                        <span class="doc-lbl">ตามใบอนุญาตเลขที่</span>
+                        <span class="doc-blank" style="flex:0.8; font-weight:bold;">${f(p.refPermit)}</span>
+                    </div>
+                    <div class="doc-row">
+                        <span class="doc-lbl">หรือใบรับแจ้งเลขที่</span>
+                        <span class="doc-blank" style="flex:0.7;">${f(p.refNotice)}</span>
+                        <span class="doc-lbl">ลงวันที่</span>
+                        <span class="doc-blank" style="flex:0.4;">${f(refDate.day)}</span>
+                        <span class="doc-lbl">เดือน</span>
+                        <span class="doc-blank" style="flex:1.0;">${f(refDate.month)}</span>
+                        <span class="doc-lbl">พ.ศ.</span>
+                        <span class="doc-blank" style="flex:0.55;">${f(refDate.year)}</span>
+                        <span class="doc-lbl">เสร็จถูกต้องแล้ว</span>
+                    </div>
+                </div>
+
+                <div style="margin-bottom:8px;">
+                    <div class="doc-row" style="padding-left:2.0cm; margin-bottom:4px;">
+                        <span class="doc-lbl">ข้อ ๑. เป็นอาคาร</span>
                     </div>
                     ${buildO5BldRows('(๑)', p.b1)}
                     ${buildO5BldRows('(๒)', p.b2)}
                     ${buildO5BldRows('(๓)', p.b3)}
-                    <div class="doc-row">
-                        <span class="doc-lbl">ที่บ้านเลขที่</span>
-                        <span class="doc-blank" style="flex:0.6;">${f(p.siteHouse)}</span>
+                </div>
+
+                <div style="margin-bottom:6px;">
+                    <div class="doc-row" style="padding-left:2.0cm;">
+                        <span class="doc-lbl">ตั้งอยู่ที่บ้านเลขที่</span>
+                        <span class="doc-blank" style="flex:0.5; min-width:34px;">${f(p.siteHouse)}</span>
                         <span class="doc-lbl">ตรอก/ซอย</span>
-                        <span class="doc-blank" style="flex:0.9;">${f(p.siteSoi)}</span>
+                        <span class="doc-blank" style="flex:0.6;">${f(p.siteSoi)}</span>
                         <span class="doc-lbl">ถนน</span>
-                        <span class="doc-blank" style="flex:0.9;">${f(p.siteRoad)}</span>
+                        <span class="doc-blank" style="flex:0.6;">${f(p.siteRoad)}</span>
                         <span class="doc-lbl">หมู่ที่</span>
-                        <span class="doc-blank" style="flex:0.45; font-weight:bold;">${f(p.siteMoo)}</span>
+                        <span class="doc-blank" style="flex:0.35; min-width:26px; font-weight:bold;">${f(p.siteMoo)}</span>
                     </div>
                     <div class="doc-row">
                         <span class="doc-lbl">ตำบล/แขวง</span>
-                        <span class="doc-blank" style="flex:1;">${f(p.siteTambon)}</span>
+                        <span class="doc-blank" style="flex:0.9;">${f(p.siteTambon)}</span>
                         <span class="doc-lbl">อำเภอ/เขต</span>
-                        <span class="doc-blank" style="flex:1.1;">${f(p.siteAmphoe)}</span>
+                        <span class="doc-blank" style="flex:1.0;">${f(p.siteAmphoe)}</span>
                         <span class="doc-lbl">จังหวัด</span>
-                        <span class="doc-blank" style="flex:1;">${f(p.siteProvince)}</span>
+                        <span class="doc-blank" style="flex:0.85;">${f(p.siteProvince)}</span>
                         <span class="doc-lbl">รหัสไปรษณีย์</span>
-                        <span class="doc-blank" style="flex:0.75;">${f(p.siteZip)}</span>
+                        <span class="doc-blank" style="flex:0.6;">${f(p.siteZip)}</span>
                     </div>
                     <div class="doc-row">
                         <span class="doc-lbl">โดยมี</span>
-                        <span class="doc-blank" style="flex:1; font-weight:bold;">${f(p.buildingOwner)}</span>
-                        <span class="doc-lbl">เป็นเจ้าของอาคาร</span>
-                    </div>
-                    <div class="doc-row">
-                        <span class="doc-lbl">หรือ</span>
-                        <span class="doc-blank" style="flex:1;">${f(p.buildingOccupant)}</span>
+                        <span class="doc-blank-wrap" style="flex:1.2 1 0; font-weight:bold;">${f(p.buildingOwner)}</span>
+                        <span class="doc-lbl">เป็นเจ้าของอาคาร หรือ</span>
+                        <span class="doc-blank-wrap" style="flex:1.0 1 0;">${f(p.buildingOccupant)}</span>
                         <span class="doc-lbl">เป็นผู้ครอบครองอาคาร</span>
                     </div>
                     <div class="doc-row">
                         <span class="doc-lbl">ในที่ดิน</span>
                         ${deedChecks}
-                        <span class="doc-blank" style="flex:0.6;">${p.deedOther ? f(p.deedOther) : '&nbsp;'}</span>
+                        <span class="doc-blank" style="flex:0.45;">${p.deedOther ? f(p.deedOther) : '&nbsp;'}</span>
                         <span class="doc-lbl">เลขที่</span>
-                        <span class="doc-blank" style="flex:1.1; font-weight:bold;">${f(p.deedNo)}</span>
+                        <span class="doc-blank" style="flex:1.05; font-weight:bold;">${f(p.deedNo)}</span>
                     </div>
                     <div class="doc-row">
                         <span class="doc-lbl">เป็นที่ดินของ</span>
-                        <span class="doc-blank" style="flex:1; font-weight:bold;">${f(p.landOwner)}</span>
-                    </div>
-                </div>
-
-                <div style="margin-top:4px;">
-                    <div class="doc-row indent-1">
-                        <span class="doc-lbl">ข้อ ๒ ผู้ได้รับใบรับรองต้องปฏิบัติตามเงื่อนไข ดังต่อไปนี้</span>
-                    </div>
-                    <div class="saraban-indent" style="line-height:1.45; text-align:left;">
-                        (๑) ผู้ได้รับใบรับรองต้องปฏิบัติตามหลักเกณฑ์ วิธีการ และเงื่อนไขตามที่กำหนดในกฎกระทรวง ซึ่งออกตามความในมาตรา ๘ (๑๑) แห่งพระราชบัญญัติควบคุมอาคาร พ.ศ. ๒๕๒๒ หรือข้อบัญญัติท้องถิ่นซึ่งออกตามความในมาตรา ๙ หรือมาตรา ๑๐ แห่งพระราชบัญญัติควบคุมอาคาร พ.ศ. ๒๕๒๒
+                        <span class="doc-blank-wrap" style="flex:1 1 0; font-weight:bold;">${f(p.landOwner)}</span>
                     </div>
                 </div>
             </div>`;
 
             const cond2Html = p.cond2
-                ? `<div class="doc-row indent-1"><span class="doc-lbl">(๒)</span><span class="doc-blank" style="text-align:left;">${f(p.cond2)}</span></div>`
+                ? `<div class="doc-row indent-1"><span class="doc-lbl">(๒)</span><span class="doc-blank-wrap" style="text-align:left;">${f(p.cond2)}</span></div>`
                 : `<div class="doc-row indent-1"><span class="doc-lbl">(๒)</span><span class="doc-blank">&nbsp;</span></div>
                    <div class="doc-row"><span class="doc-blank">&nbsp;</span></div>
                    <div class="doc-row"><span class="doc-blank">&nbsp;</span></div>
@@ -4834,10 +4904,19 @@
             <div class="a4-sheet" style="font-size:${fontSize}pt; page-break-before: always; break-before: page;">
                 ${wm}
                 <div>
-                    <div style="text-align:center; margin-bottom:22px;">${f('2')}</div>
-                    <div style="margin-bottom:28px;">${cond2Html}</div>
+                    <div style="text-align:center; margin-bottom:22px;">-${f('2')}-</div>
 
-                    <div class="doc-row" style="padding-left:6.2cm; margin-bottom:28px;">
+                    <div style="margin-bottom:14px;">
+                        <div class="doc-row indent-1" style="margin-bottom:4px;">
+                            <span class="doc-lbl">ข้อ ๒. ผู้ได้รับใบรับรองต้องปฏิบัติตามเงื่อนไข ดังต่อไปนี้</span>
+                        </div>
+                        <div class="saraban-indent" style="line-height:1.5; text-align:justify; margin-bottom:10px;">
+                            (๑) ผู้ได้รับใบรับรองต้องใช้หรือยินยอมให้บุคคลอื่นใช้อาคารตามวัตถุประสงค์ที่ได้รับใบรับรอง และต้องปฏิบัติตามหลักเกณฑ์ วิธีการ และเงื่อนไขตามที่กำหนดในกฎกระทรวง ซึ่งออกตามความในมาตรา ๘ (๑๑) แห่งพระราชบัญญัติควบคุมอาคาร พ.ศ.๒๕๒๒ หรือข้อบัญญัติท้องถิ่นซึ่งออกตามความในมาตรา ๙ หรือมาตรา ๑๐ แห่งพระราชบัญญัติควบคุมอาคาร พ.ศ.๒๕๒๒
+                        </div>
+                        ${cond2Html}
+                    </div>
+
+                    <div class="doc-row" style="padding-left:5.2cm; margin-top:34px; margin-bottom:34px;">
                         <span class="doc-lbl">ออกให้ ณ วันที่</span>
                         <span class="doc-blank" style="flex:0.45; font-weight:bold;">${f(issue.day)}</span>
                         <span class="doc-lbl">เดือน</span>
@@ -4846,12 +4925,12 @@
                         <span class="doc-blank" style="flex:0.6; font-weight:bold;">${f(issue.year)}</span>
                     </div>
 
-                    <div style="display:flex; justify-content:flex-end; margin-top:20px; margin-bottom:20px; padding-right:0.3cm;">
-                        <table style="border-collapse:collapse; width:auto; border:none; line-height:1.42;">
+                    <div style="display:flex; justify-content:flex-end; margin-top:26px; margin-bottom:20px; padding-right:0.3cm;">
+                        <table style="border-collapse:collapse; width:auto; border:none; line-height:1.45;">
                             <tr>
                                 <td style="text-align:right; white-space:nowrap; vertical-align:bottom; padding:0 3px 0 0;">(ลายมือชื่อ)</td>
                                 <td style="width:5.4cm; vertical-align:bottom; padding:0;"><span class="doc-blank-fixed" style="width:5.4cm; display:block;">&nbsp;</span></td>
-                                <td style="text-align:left; white-space:nowrap; vertical-align:bottom; padding:0 0 0 3px;">ผู้อนุญาต</td>
+                                <td style="text-align:left; white-space:nowrap; vertical-align:bottom; padding:0 0 0 3px;">ผู้ออกใบรับรอง</td>
                             </tr>
                             <tr>
                                 <td style="padding:3px 0 0 0;"></td>
@@ -4877,7 +4956,7 @@
                     </div>
                 </div>
 
-                <div style="margin-top:auto; align-self:flex-start; text-align:left; padding-top:12mm; line-height:1.65;">
+                <div style="position:absolute; bottom:1.6cm; left:2.1cm; right:1.7cm; text-align:left; line-height:1.65;">
                     <div><strong>หมายเหตุ</strong> ๑. ข้อความใดที่ไม่ต้องการให้ขีดฆ่า</div>
                     <div style="padding-left:1.55cm;">๒. ใส่เครื่องหมาย ✓ ในช่อง <span class="chk-box">☐</span> หน้าข้อความที่ต้องการ</div>
                 </div>
@@ -4888,20 +4967,20 @@
             const page3 = `
             <div class="a4-sheet" style="font-size:${fontSize}pt; page-break-before: always; break-before: page;">
                 ${wm}
-                <div style="text-align:center; margin-bottom:16px;">${f('3')}</div>
-                <div style="text-align:center; font-weight:bold; font-size:1.08em; margin-bottom:18px;">คำเตือน</div>
+                <div style="text-align:center; margin-bottom:8px;">-${f('3')}-</div>
+                <div style="text-align:center; font-weight:bold; text-decoration:underline; font-size:1.08em; margin-bottom:16px;">คำเตือน</div>
                 <div style="line-height:1.7; text-align:left;">
                     <div class="saraban-indent" style="margin-bottom:12px;">
-                        ๑. ห้ามเจ้าของหรือผู้ครอบครองอาคารใช้หรือยินยอมให้บุคคลใดใช้อาคารเพื่อกิจการอื่นนอกจากที่ระบุไว้ในใบอนุญาตฉบับนี้
+                        ๑. ผู้ได้รับใบรับรองต้องเก็บรักษาใบรับรองฉบับนี้ไว้ให้พร้อมที่จะให้เจ้าพนักงานท้องถิ่นหรือนายช่างตรวจสอบได้
                     </div>
                     <div class="saraban-indent" style="margin-bottom:12px;">
-                        ๒. ห้ามเจ้าของหรือผู้ครอบครองอาคารเปลี่ยนการใช้อาคารประเภทควบคุมการใช้สำหรับกิจการหนึ่งไปใช้เป็นอาคารประเภทควบคุมการใช้สำหรับอีกกิจการหนึ่ง เว้นแต่จะได้รับใบอนุญาตจากเจ้าพนักงานท้องถิ่น
+                        ๒. ห้ามมิให้เจ้าของหรือผู้ครอบครองอาคารประเภทควบคุมการใช้ ใช้อาคารหรือยินยอมให้บุคคลอื่นใช้อาคารนั้นเพื่อกิจการอื่นนอกจากที่ระบุไว้ในใบรับรอง เว้นแต่จะได้รับใบอนุญาตเปลี่ยนการใช้อาคารจากเจ้าพนักงานท้องถิ่นตามมาตรา ๓๓ แห่งพระราชบัญญัติควบคุมอาคาร พ.ศ.๒๕๒๒
                     </div>
                     <div class="saraban-indent" style="margin-bottom:12px;">
-                        ๓. ห้ามเจ้าของหรือผู้ครอบครองอาคารที่ต้องจัดให้มีพื้นที่หรือสิ่งที่สร้างขึ้นเพื่อใช้เป็นที่จอดรถ ที่กลับรถ และทางเข้าออกของรถตามที่กำหนดในกฎกระทรวง ดัดแปลงหรือใช้ที่จอดรถ ที่กลับรถและทางเข้าออกของรถนั้นเพื่อการอื่นไม่ว่าทั้งหมดหรือบางส่วน เว้นแต่จะได้รับใบอนุญาตจากเจ้าพนักงานท้องถิ่น
+                        ๓. ผู้ได้รับใบรับรองที่ต้องจัดให้มีพื้นที่หรือสิ่งที่สร้างขึ้นเพื่อใช้เป็นที่จอดรถ ที่กลับรถ และทางเข้าออกของรถตามที่กำหนดไว้ในใบรับรองฉบับนี้ ต้องแสดงไว้ให้ปรากฏตามแผนผังบริเวณที่ได้รับอนุญาต การดัดแปลงหรือใช้พื้นที่ดังกล่าวเพื่อการอื่นต้องได้รับใบอนุญาตจากเจ้าพนักงานท้องถิ่น
                     </div>
                     <div class="saraban-indent">
-                        ๔. ผู้ได้รับใบอนุญาตต้องแสดงใบอนุญาตฉบับนี้ไว้ในที่เปิดเผยและเห็นได้ง่าย ณ อาคารนั้น
+                        ๔. ในกรณีที่ใบรับรองสูญหาย ถูกทำลาย หรือชำรุดในสาระสำคัญ ให้ผู้ได้รับใบรับรองยื่นคำขอรับใบแทนใบรับรองต่อเจ้าพนักงานท้องถิ่น
                     </div>
                 </div>
             </div>`;
@@ -4915,97 +4994,128 @@
             const start = formatThaiDateParts(p.startDate);
             const end = formatThaiDateParts(p.endDate);
             const issue = formatThaiDateParts(p.issueDate);
-            const isDig = p.type === 'ขุดดิน';
-            const depthWord = isDig ? 'ลึก' : 'สูง';
-            const chk1 = p.result === 'invalid' ? '<span class="chk-box">☑</span>' : '<span class="chk-box">☐</span>';
-            const chk2 = p.result === 'valid' ? '<span class="chk-box">☑</span>' : '<span class="chk-box">☐</span>';
             const wm = getWatermarkHtml(useWatermark);
 
+            const isDig = p.type === 'ขุดดิน';
+            const chkDig = isDig ? '☑' : '☐';
+            const chkFill = !isDig ? '☑' : '☐';
+            const depthWord = isDig ? 'ความลึก' : 'ความสูง';
+            const isValid = p.result !== 'invalid';
+            const chkValid = isValid ? '☑' : '☐';
+            const chkInvalid = !isValid ? '☑' : '☐';
+
+            const sqm = parseFloat(p.area) || 0;
+            const totalSqw = sqm / 4;
+            const rai = Math.floor(totalSqw / 400);
+            const rem1 = totalSqw - rai * 400;
+            const ngan = Math.floor(rem1 / 100);
+            const sqw = Math.round((rem1 - ngan * 100) * 10) / 10;
+            const areaFormatted = sqm > 0 ? sqm.toLocaleString('en-US') : '-';
+
             return `
-            <div class="a4-sheet" style="font-size:${fontSize}pt;">
+            <div class="a4-sheet" style="font-size:${fontSize}pt; padding: 1.2cm 1.65cm 1.2cm 2.05cm; line-height:1.45;">
                 ${wm}
-                <div style="text-align:right; font-weight:bold; margin-bottom:2px;">แบบ ด.๒</div>
-                <div style="text-align:center; margin-bottom:6px;">
-                    <img src="${logos.seal}" alt="ตราเทศบาลตำบลห้วยสัก" style="height:2.6cm; display:inline-block; object-fit:contain;">
+                <div style="text-align:right; font-weight:bold; margin-bottom:0;">แบบ ด.๒</div>
+                <div style="text-align:center; margin-top:-4px; margin-bottom:2px;">
+                    <img src="${logos.seal}" alt="ตราเทศบาลตำบลห้วยสัก" style="height:2.2cm; display:inline-block; object-fit:contain;">
                 </div>
-                <div style="text-align:center; font-weight:bold; font-size:1.12em; margin-bottom:2px;">
+                <div style="text-align:center; font-weight:bold; font-size:1.08em; margin-bottom:0;">
                     ใบรับแจ้งการขุดดินหรือถมดิน
                 </div>
-                <div style="text-align:center; margin-bottom:10px;">
-                    ตามพระราชบัญญัติการขุดดินและถมดิน พ.ศ. ๒๕๔๓
+                <div style="text-align:center; font-size:0.95em; margin-bottom:10px;">
+                    (ตามพระราชบัญญัติการขุดดินและถมดิน พ.ศ. ๒๕๔๓)
+                </div>
+
+                <div class="doc-row" style="margin-bottom:10px;">
+                    <span class="doc-lbl">เลขที่</span>
+                    <span class="doc-blank-fixed" style="width:68px; font-weight:bold;">${f(p.no)}</span>
+                    <span class="doc-lbl">/</span>
+                    <span class="doc-blank-fixed" style="width:64px; font-weight:bold;">${f(p.year)}</span>
+                    <span style="flex:1;"></span>
+                    <span class="doc-lbl">เทศบาลตำบลห้วยสัก</span>
+                </div>
+
+                <div class="doc-row indent-1" style="margin-bottom:6px;">
+                    <span class="doc-lbl">เจ้าพนักงานท้องถิ่นเทศบาลตำบลห้วยสัก ได้รับแจ้งการ</span>
+                    <span class="doc-lbl"><span class="chk-box">${chkDig}</span> ขุดดิน</span>
+                    <span class="doc-lbl"><span class="chk-box">${chkFill}</span> ถมดิน</span>
+                </div>
+
+                <div class="doc-row" style="margin-bottom:5px;">
+                    <span class="doc-lbl">จากผู้แจ้งชื่อ</span>
+                    <span class="doc-blank-wrap" style="flex:1.25 1 0; font-weight:bold;">${f(p.applicant)}</span>
+                    <span class="doc-lbl">เจ้าของที่ดินชื่อ</span>
+                    <span class="doc-blank-wrap" style="flex:1.25 1 0; font-weight:bold;">${f(p.landOwner || p.applicant)}</span>
+                </div>
+
+                <div class="doc-row" style="margin-bottom:5px;">
+                    <span class="doc-lbl">โดยมี</span>
+                    <span class="doc-blank-wrap" style="flex:1 1 0;">${f(p.designer || '-')}</span>
+                    <span class="doc-lbl">เป็นผู้ออกแบบและคำนวณ</span>
+                </div>
+
+                <div class="doc-row" style="margin-bottom:5px;">
+                    <span class="doc-lbl">${f(depthWord)}</span>
+                    <span class="doc-blank-fixed" style="width:2.0cm; font-weight:bold;">${f(p.depth)}</span>
+                    <span class="doc-lbl">เมตร พื้นที่ดำเนินการ</span>
+                    <span class="doc-blank" style="flex:0.85; font-weight:bold;">${f(areaFormatted)}</span>
+                    <span class="doc-lbl">ตารางเมตร</span>
+                    <span class="doc-lbl">(ประมาณ ${f(rai)} ไร่ ${f(ngan)} งาน ${f(sqw)} ตร.ว.)</span>
+                </div>
+
+                <div class="doc-row" style="margin-bottom:5px;">
+                    <span class="doc-lbl">ในที่ดินโฉนดที่ดินเลขที่</span>
+                    <span class="doc-blank" style="flex:1.0; font-weight:bold;">${f(p.deedNo)}</span>
+                    <span class="doc-lbl">หรือเอกสารสิทธิ์อื่น</span>
+                    <span class="doc-blank" style="flex:0.8;">${f(p.otherDeed || '-')}</span>
+                </div>
+
+                <div class="doc-row" style="margin-bottom:5px;">
+                    <span class="doc-lbl">ตั้งอยู่ที่ หมู่ที่</span>
+                    <span class="doc-blank-fixed" style="width:1.4cm; font-weight:bold;">${f(p.moo)}</span>
+                    <span class="doc-lbl">ตำบลห้วยสัก อำเภอเมืองเชียงราย จังหวัดเชียงราย</span>
                 </div>
 
                 <div class="doc-row" style="margin-bottom:12px;">
-                    <span class="doc-lbl">เลขที่</span>
-                    <span class="doc-blank-fixed" style="width:76px; font-weight:bold;">${f(p.no)}</span>
-                    <span class="doc-lbl">/</span>
-                    <span class="doc-blank-fixed" style="width:68px; font-weight:bold;">${f(p.year)}</span>
-                    <span style="flex:1;"></span>
-                    <span class="doc-lbl">สำนักงานเทศบาลตำบลห้วยสัก</span>
+                    <span class="doc-lbl">กำหนดแล้วเสร็จภายใน</span>
+                    <span class="doc-blank-fixed" style="width:1.8cm; font-weight:bold;">${f(p.days)}</span>
+                    <span class="doc-lbl">วัน ตั้งแต่วันที่</span>
+                    <span class="doc-blank" style="flex:0.95; font-weight:bold;">${f(start.full)}</span>
+                    <span class="doc-lbl">ถึงวันที่</span>
+                    <span class="doc-blank" style="flex:0.95; font-weight:bold;">${f(end.full)}</span>
                 </div>
 
-                <div style="margin-bottom:10px;">
-                    <div class="doc-row indent-1">
-                        <span class="doc-lbl">ใบรับแจ้งฉบับนี้ให้ไว้เพื่อแสดงว่า</span>
-                        <span class="doc-blank" style="flex:1.8; font-weight:bold;">${f(p.applicant)}</span>
-                        <span class="doc-lbl">ได้แจ้งการ</span>
-                        <span class="doc-blank" style="flex:0.8; font-weight:bold;">${f(p.type)}</span>
+                <div style="margin-top:8px; margin-bottom:16px;">
+                    <div class="doc-row indent-1" style="margin-bottom:6px;">
+                        <span class="doc-lbl" style="font-weight:bold;">ผลการตรวจสอบการแจ้งและแผนผังบริเวณ แบบแปลน และรายการประกอบแบบแปลน ปรากฏว่า</span>
                     </div>
-                    <div class="doc-row">
-                        <span class="doc-lbl">ความ${depthWord}</span>
-                        <span class="doc-blank" style="flex:0.7; font-weight:bold;">${f(p.depth)}</span>
-                        <span class="doc-lbl">เมตร พื้นที่ดำเนินการ</span>
-                        <span class="doc-blank" style="flex:1.1; font-weight:bold;">${f(Number(p.area || 0).toLocaleString())}</span>
-                        <span class="doc-lbl">ตารางเมตร ในที่ดินโฉนดเลขที่</span>
-                        <span class="doc-blank" style="flex:1.1; font-weight:bold;">${f(p.deedNo)}</span>
+                    <div class="doc-row" style="padding-left:1.2cm; align-items:flex-start; margin-bottom:8px;">
+                        <span class="doc-lbl"><span class="chk-box">${chkInvalid}</span> ๑. ไม่ถูกต้อง ให้ผู้แจ้งแก้ไขให้ถูกต้องภายใน ๗ วัน นับแต่วันที่ได้รับแจ้ง</span>
                     </div>
-                    <div class="doc-row">
-                        <span class="doc-lbl">หรือเอกสารสิทธิ์อื่น</span>
-                        <span class="doc-blank" style="flex:0.9;">${f(p.otherDeed || '-')}</span>
-                        <span class="doc-lbl">หมู่ที่</span>
-                        <span class="doc-blank" style="flex:0.45; font-weight:bold;">${f(p.moo)}</span>
-                        <span class="doc-lbl">ตำบลห้วยสัก อำเภอเมืองเชียงราย จังหวัดเชียงราย</span>
+                    <div class="doc-row" style="padding-left:2.0cm; margin-bottom:10px;">
+                        <span class="doc-lbl">รายการที่ต้องแก้ไข</span>
+                        <span class="doc-blank-wrap" style="flex:1 1 0; text-align:left;">${p.fixNote ? f(p.fixNote) : '&nbsp;'}</span>
                     </div>
-                    <div class="doc-row">
-                        <span class="doc-lbl">ซึ่งเป็นที่ดินของ</span>
-                        <span class="doc-blank" style="flex:1.4; font-weight:bold;">${f(p.landOwner)}</span>
-                        <span class="doc-lbl">โดยมี</span>
-                        <span class="doc-blank" style="flex:1.2;">${f(p.designer || '-')}</span>
-                        <span class="doc-lbl">เป็นผู้ออกแบบและคำนวณ</span>
-                    </div>
-                    <div class="doc-row">
-                        <span class="doc-lbl">กำหนดแล้วเสร็จภายใน</span>
-                        <span class="doc-blank" style="flex:0.5; font-weight:bold;">${f(p.days)}</span>
-                        <span class="doc-lbl">วัน ตั้งแต่วันที่</span>
-                        <span class="doc-blank" style="flex:1.2;">${f(start.full)}</span>
-                        <span class="doc-lbl">จนถึงวันที่</span>
-                        <span class="doc-blank" style="flex:1.2;">${f(end.full)}</span>
+                    <div class="saraban-indent" style="padding-left:1.2cm; text-indent:0; line-height:1.55;">
+                        <span class="chk-box">${chkValid}</span> ๒. ถูกต้อง ให้ผู้แจ้งเริ่มต้นดำเนินการ${f(p.type || 'ขุดดิน')}ได้ตามวันเวลาที่แจ้งไว้ โดยต้องปฏิบัติตามกฎกระทรวงและข้อบัญญัติท้องถิ่นโดยเคร่งครัด
                     </div>
                 </div>
 
-                <div style="margin-top:16px; margin-bottom:20px; line-height:1.7;">
-                    <div class="saraban-indent" style="font-weight:bold; margin-bottom:6px;">
-                        เจ้าพนักงานท้องถิ่นได้ตรวจสอบใบแจ้งและเอกสารหลักฐานประกอบการแจ้งแล้ว ปรากฏผลดังนี้
-                    </div>
-                    <div style="padding-left:1.2cm; margin-bottom:6px;">
-                        ${chk1} ๑. ไม่ถูกต้อง ให้ผู้แจ้งแก้ไขให้ถูกต้องภายใน ๗ วัน นับแต่วันที่ได้รับแจ้ง ดังนี้
-                        ${p.fixNote ? `<span class="doc-blank-fixed" style="min-width:180px;">${f(p.fixNote)}</span>` : '.............................................'}
-                    </div>
-                    <div style="padding-left:1.2cm;">
-                        ${chk2} ๒. ถูกต้อง ให้ผู้แจ้งเริ่มต้นดำเนินการ${f(p.type)}ตามที่ได้แจ้งไว้ได้ตั้งแต่วันที่ได้รับใบรับแจ้งนี้เป็นต้นไป
-                    </div>
+                <div class="doc-row" style="padding-left:5.2cm; margin-top:28px; margin-bottom:32px;">
+                    <span class="doc-lbl">ออกให้ ณ วันที่</span>
+                    <span class="doc-blank" style="flex:0.45; font-weight:bold;">${f(issue.day)}</span>
+                    <span class="doc-lbl">เดือน</span>
+                    <span class="doc-blank" style="flex:1.1; font-weight:bold;">${f(issue.month)}</span>
+                    <span class="doc-lbl">พ.ศ.</span>
+                    <span class="doc-blank" style="flex:0.6; font-weight:bold;">${f(issue.year)}</span>
                 </div>
 
-                <div style="margin-left:4.2cm; margin-top:20px; margin-bottom:26px;">
-                    ออกให้ ณ วันที่ &nbsp;<strong>${f(issue.day)}</strong> &nbsp;เดือน &nbsp;<strong>${f(issue.month)}</strong> &nbsp;พ.ศ.<strong>${f(issue.year)}</strong>
-                </div>
-
-                <div style="display:flex; justify-content:flex-end; margin-top:18px; padding-right:0.3cm;">
-                    <table style="border-collapse:collapse; width:auto; border:none; line-height:1.42;">
+                <div style="display:flex; justify-content:flex-end; margin-top:16px; padding-right:0.3cm;">
+                    <table style="border-collapse:collapse; width:auto; border:none; line-height:1.48;">
                         <tr>
                             <td style="text-align:right; white-space:nowrap; vertical-align:bottom; padding:0 3px 0 0;">(ลายมือชื่อ)</td>
                             <td style="width:5.4cm; vertical-align:bottom; padding:0;"><span class="doc-blank-fixed" style="width:5.4cm; display:block;">&nbsp;</span></td>
-                            <td style="text-align:left; white-space:nowrap; vertical-align:bottom; padding:0 0 0 3px;">&nbsp;</td>
+                            <td style="text-align:left; white-space:nowrap; vertical-align:bottom; padding:0 0 0 3px;">เจ้าพนักงานท้องถิ่น</td>
                         </tr>
                         <tr>
                             <td style="padding:3px 0 0 0;"></td>
@@ -5022,12 +5132,12 @@
                             <td style="text-align:center; white-space:nowrap; vertical-align:top; padding:0;">${escapeHtml(sig.pos2)}</td>
                             <td style="padding:0;"></td>
                         </tr>` : ''}
-                        <tr>
-                            <td style="padding:0;"></td>
-                            <td style="text-align:center; white-space:nowrap; vertical-align:top; padding:0;">เจ้าพนักงานท้องถิ่น</td>
-                            <td style="padding:0;"></td>
-                        </tr>
                     </table>
+                </div>
+
+                <div style="position:absolute; bottom:1.4cm; left:2.05cm; right:1.65cm; text-align:left; line-height:1.6; font-size:0.93em;">
+                    <div><strong>หมายเหตุ</strong> ๑. ข้อความใดที่ไม่ต้องการให้ขีดฆ่า</div>
+                    <div style="padding-left:1.5cm;">๒. ใส่เครื่องหมาย ✓ ในช่อง <span class="chk-box">☐</span> หน้าข้อความที่ต้องการ</div>
                 </div>
             </div>`;
         }
@@ -5040,178 +5150,262 @@
             const wm = getWatermarkHtml(useWatermark);
 
             return `
-            <div class="a4-sheet" style="font-size:${fontSize}pt; padding: 1.5cm 2.0cm 1.4cm 2.5cm;">
+            <div class="a4-sheet" style="font-size:${fontSize}pt; padding: 1.5cm 2.0cm 1.5cm 2.8cm; line-height:1.62;">
                 ${wm}
-                <div style="text-align:center; margin-top:4px; margin-bottom:6px;">
-                    <img src="${logos.garuda}" alt="ตราครุฑ" style="height:2.85cm; display:inline-block; object-fit:contain;">
+                <table style="width:100%; border-collapse:collapse; border:none; margin-bottom:20px;">
+                    <tr>
+                        <td style="width:36%; vertical-align:bottom; padding:0; white-space:nowrap;">
+                            ที่ ${f(p.docPrefix || 'ชร 53703')} / ${f(p.no)}
+                        </td>
+                        <td style="width:28%; text-align:center; vertical-align:top; padding:0;">
+                            <img src="${logos.garuda}" alt="ตราครุฑ" style="height:2.9cm; display:inline-block; object-fit:contain;">
+                        </td>
+                        <td style="width:36%; text-align:left; vertical-align:bottom; padding:0 0 0 18px; line-height:1.35;">
+                            <div>สำนักงานเทศบาลตำบลห้วยสัก</div>
+                            <div>อำเภอเมืองเชียงราย จังหวัดเชียงราย</div>
+                            <div>${f('57000')}</div>
+                        </td>
+                    </tr>
+                </table>
+
+                <div style="text-align:center; font-weight:bold; font-size:1.18em; margin-top:12px; margin-bottom:24px;">
+                    หนังสือรับรองสิ่งปลูกสร้าง
                 </div>
 
-                <div style="text-align:center; font-weight:bold; font-size:1.25em; margin-bottom:14px;">
-                    หนังสือรับรอง
+                <div class="saraban-indent" style="text-align:justify; margin-bottom:16px;">
+                    หนังสือฉบับนี้ให้ไว้เพื่อรับรองว่า ที่ดินตาม${f(p.deedType)} เลขที่ <strong>${f(p.deedNo)}</strong> ตำบล${f(p.deedTambon)} อำเภอ${f(p.deedAmphoe)} จังหวัด${f(p.deedProvince)} มีสิ่งปลูกสร้างเป็น <strong>${f(p.useType)}</strong> ชนิด <strong>${f(p.structType)}</strong> แบบ <strong>${f(p.floors)}</strong> ชั้น ขนาดความกว้าง <strong>${f(p.width)}</strong> เมตร ความยาว <strong>${f(p.length)}</strong> เมตร ปลูกสร้างอยู่ในพื้นที่ <strong>${f(p.villageName)}</strong> หมู่ที่ <strong>${f(p.siteMoo)}</strong> ตำบล${f(p.siteTambon)} อำเภอ${f(p.siteAmphoe)} จังหวัด${f(p.siteProvince)}
                 </div>
 
-                <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:18px; line-height:1.45;">
-                    <div style="white-space:nowrap;">ที่ &nbsp;${f(p.docPrefix)}/${f(p.no)}</div>
-                    <div style="width:45%; text-align:left;">
-                        <div>สำนักงานเทศบาลตำบลห้วยสัก</div>
-                        <div>อำเภอเมืองเชียงราย จังหวัดเชียงราย</div>
-                    </div>
+                <div class="saraban-indent" style="text-align:justify; margin-bottom:16px;">
+                    ทั้งนี้ ตามบันทึกการให้ถ้อยคำของ ${f(p.witnessTitle)} ${f(p.witnessVillage)} หมู่ที่ ${f(p.witnessMoo)} ตำบล${f(p.witnessTambon)} ลงวันที่ ${f(stmt.day)} เดือน ${f(stmt.month)} พ.ศ. ${f(stmt.year)} ${f(p.lawNote)}
                 </div>
 
-                <div style="text-indent:2.5cm; text-align:justify; line-height:1.6; margin-bottom:22px;">
-                    หนังสือรับรองฉบับนี้ให้ไว้เพื่อรับรองที่ดินพร้อมสิ่งปลูกสร้าง ตาม${f(p.deedType)} เลขที่ ${f(p.deedNo)} ตำบล${f(p.deedTambon)} อำเภอ${f(p.deedAmphoe)} จังหวัด${f(p.deedProvince)} เป็น ${f(p.useType)} ชนิด ${f(p.structType)} แบบ ${f(p.floors)} ชั้น ขนาดความ กว้าง ${f(p.width)} เมตร ยาว ${f(p.length)} เมตร ปลูกสร้างอยู่ในพื้นที่${f(p.villageName)} หมู่ที่ ${f(p.siteMoo)} ตำบล${f(p.siteTambon)} อำเภอ${f(p.siteAmphoe)} จังหวัด${f(p.siteProvince)} ตามบันทึกการให้ถ้อยคำประกอบรับรองที่ดินพร้อมสิ่งปลูกสร้างของ ${f(p.witnessTitle)} ${f(p.witnessVillage)} หมู่ที่ ${f(p.witnessMoo)} ตำบล${f(p.witnessTambon)} ลงวันที่ ${f(stmt.day)} ${f(stmt.month)} พ.ศ. ${f(stmt.year)} ${f(p.lawNote)} จึงออกหนังสือรับรองฉบับนี้ไว้เพื่อเป็นหลักฐาน
+                <div class="saraban-indent" style="text-align:justify; margin-bottom:28px;">
+                    จึงออกหนังสือรับรองฉบับนี้ให้ไว้เป็นหลักฐาน
                 </div>
 
-                <div style="padding-left:2.5cm; margin-bottom:54px;">
-                    ให้ไว้ &nbsp;ณ &nbsp;วันที่ &nbsp;&nbsp;${f(issue.day)} &nbsp;&nbsp;${f(issue.month)} &nbsp;&nbsp;พ.ศ.${f(issue.year)}
+                <div style="text-align:center; margin-top:16px; margin-bottom:48px;">
+                    ให้ไว้ ณ วันที่ ${f(issue.day)} เดือน ${f(issue.month)} พ.ศ. ${f(issue.year)}
                 </div>
 
-                <div style="display:flex; justify-content:flex-end; padding-right:0.8cm; margin-bottom:24px;">
+                <div style="display:flex; justify-content:flex-end; margin-top:12px; padding-right:0.8cm;">
                     <table style="border-collapse:collapse; width:auto; border:none; line-height:1.5;">
                         <tr>
-                            <td style="text-align:right; white-space:nowrap; vertical-align:bottom; padding:0 2px 0 0;">(ลงชื่อ)</td>
-                            <td style="width:5.4cm; vertical-align:bottom; padding:0;"><span class="doc-blank-fixed" style="width:5.4cm; display:block;">&nbsp;</span></td>
+                            <td style="text-align:center; min-width:6.2cm; padding:0 0 4px 0;">&nbsp;</td>
                         </tr>
                         <tr>
-                            <td style="padding:3px 0 0 0;"></td>
-                            <td style="text-align:center; white-space:nowrap; padding:3px 0 0 0;">(${escapeHtml(sig.name)})</td>
+                            <td style="text-align:center; white-space:nowrap; padding:0;">( ${escapeHtml(sig.name)} )</td>
                         </tr>
                         <tr>
-                            <td style="padding:1px 0 0 0;"></td>
-                            <td style="text-align:center; white-space:nowrap; padding:1px 0 0 0;">${escapeHtml(sig.pos1)}</td>
+                            <td style="text-align:center; white-space:nowrap; padding:0;">${escapeHtml(sig.pos1)}</td>
                         </tr>
-                        ${sig.pos2 ? `<tr>
-                            <td style="padding:0;"></td>
-                            <td style="text-align:center; white-space:nowrap; padding:0;">${escapeHtml(sig.pos2)}</td>
-                        </tr>` : ''}
+                        ${sig.pos2 ? `<tr><td style="text-align:center; white-space:nowrap; padding:0;">${escapeHtml(sig.pos2)}</td></tr>` : ''}
                     </table>
                 </div>
 
-                <div style="margin-top:auto; padding-top:16mm;">
-                    <div style="line-height:1.42; margin-bottom:14px;">
+                <div style="position:absolute; bottom:1.6cm; left:2.8cm; right:2.0cm;">
+                    <div style="line-height:1.38; font-size:0.93em;">
                         <div>${f(p.deptName || 'กองช่าง')}</div>
-                        <div>โทรศัพท์. ${f(p.phone || '053-678382 ต่อ 11')}</div>
-                        <div>โทรสาร. ${f(p.fax || '053-678382 ต่อ 16')}</div>
+                        <div>โทร. ${f(p.phone || '053-678382 ต่อ 11')}</div>
+                        <div>โทรสาร ${f(p.fax || '053-678382 ต่อ 16')}</div>
                     </div>
-                    <div style="text-align:center; font-weight:bold; font-size:1.22em;">
-                        “${escapeHtml(p.slogan || 'ยึดมั่นธรรมาภิบาล บริการเพื่อประชาชน')}”
+                    <div style="text-align:center; font-style:italic; font-weight:bold; font-size:0.93em; margin-top:14px;">
+                        “${f(p.slogan || 'ยึดมั่นธรรมาภิบาล บริการเพื่อประชาชน')}”
                     </div>
                 </div>
             </div>`;
         }
 
+        /* =====================================================================
+           8. PRINT, WORD, CSV EXPORT & JSON BACKUP / RESTORE
+        ===================================================================== */
         function triggerNativePrint() {
-            window.print();
+            try {
+                window.print();
+            } catch (err) {
+                showToast('ไม่สามารถเปิดหน้าต่างพิมพ์ได้ กรุณากด Ctrl+P', true);
+            }
         }
 
         function exportWordDoc() {
-            const clone = document.getElementById('print-sheets-container').cloneNode(true);
-            clone.querySelectorAll('.a4-watermark').forEach(el => el.remove());
-            const sheetsHtml = clone.innerHTML;
-            const title = document.getElementById('print-modal-title').textContent || 'document';
-            const safeName = `${title.replace(/[^a-zA-Z0-9ก-๙_-]+/g, '_')}_${APP_VERSION}.doc`;
-            const css = `
-                @page { size: A4 portrait; margin: 1.4cm 1.7cm 1.2cm 2.1cm; }
-                body { font-family: 'TH SarabunPSK', 'TH Sarabun New', 'Sarabun', sans-serif; font-size: 16pt; color: #000; }
-                .a4-sheet { width: 100%; margin: 0; padding: 0; }
-                .doc-row { margin-bottom: 4px; }
-                .doc-blank, .doc-blank-fixed { border-bottom: 1px dotted #000; padding: 0 4px; }
-                .saraban-indent { text-indent: 2.2cm; }
-                .nowrap { white-space: nowrap; }
-            `;
-            const htmlDoc = '<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40">' +
-                '<head><meta charset="utf-8"><style>' + css + '</style></head><body>' + sheetsHtml + '</body></html>';
+            try {
+                const container = document.getElementById('print-sheets-container');
+                const titleEl = document.getElementById('print-modal-title');
+                if (!container || !container.innerHTML.trim()) {
+                    showToast('ไม่พบเนื้อหาเอกสารสำหรับส่งออก Word', true);
+                    return;
+                }
+                const clone = container.cloneNode(true);
+                clone.querySelectorAll('.a4-watermark').forEach(el => el.remove());
 
-            const blob = new Blob(['\ufeff', htmlDoc], { type: 'application/msword;charset=utf-8' });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement('a');
-            a.href = url;
-            a.download = safeName;
-            document.body.appendChild(a);
-            a.click();
-            document.body.removeChild(a);
-            URL.revokeObjectURL(url);
-            showToast('ดาวน์โหลดไฟล์ Word (.doc) เรียบร้อยแล้ว');
+                const safeTitle = String(titleEl?.textContent || 'document')
+                    .replace(/[\\/:*?"<>|]+/g, '_')
+                    .trim();
+
+                const wordHtml = [
+                    '<html xmlns:o="urn:schemas-microsoft-com:office:office" ',
+                    'xmlns:w="urn:schemas-microsoft-com:office:word" ',
+                    'xmlns="http://www.w3.org/TR/REC-html40">',
+                    '<head><meta charset="utf-8"><title>' + escapeHtml(safeTitle) + '</title>',
+                    '<style>',
+                    '@page { size: A4 portrait; margin: 1.2cm 1.5cm; }',
+                    'body { font-family: "TH SarabunPSK", "TH Sarabun New", "Sarabun", sans-serif; color: #000; }',
+                    '.a4-sheet { width: 100%; page-break-after: always; position: relative; }',
+                    '.a4-sheet:last-child { page-break-after: auto; }',
+                    '.doc-row { margin-bottom: 3px; }',
+                    '.doc-blank, .doc-blank-wrap, .doc-blank-fixed { border-bottom: 1px dotted #000; padding: 0 4px; display: inline-block; }',
+                    '.saraban-indent { text-indent: 2.2cm; }',
+                    '.chk-box { font-size: 1.05em; }',
+                    '.renewal-cell-plain { padding: 4px 6px; font-size: 0.93em; }',
+                    '</style></head><body>',
+                    clone.innerHTML,
+                    '</body></html>'
+                ].join('');
+
+                const blob = new Blob(['\ufeff' + wordHtml], { type: 'application/msword;charset=utf-8' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `${safeTitle}_${APP_VERSION}.doc`;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+                showToast(`ดาวน์โหลดไฟล์ Word (.doc) เวอร์ชั่น ${APP_VERSION} เรียบร้อยแล้ว`);
+            } catch (err) {
+                showToast('ส่งออกไฟล์ Word ไม่สำเร็จ', true);
+            }
         }
 
-        /* =====================================================================
-           8. CSV EXPORT & JSON BACKUP / RESTORE
-        ===================================================================== */
-        function downloadCSV(filename, rows) {
-            const csv = '\ufeff' + rows.map(r => r.map(v => `"${String(v ?? '').replace(/"/g, '""')}"`).join(',')).join('\r\n');
-            const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement('a');
-            a.href = url;
-            a.download = filename;
-            document.body.appendChild(a);
-            a.click();
-            document.body.removeChild(a);
-            URL.revokeObjectURL(url);
+        function csvEscape(val) {
+            const s = String(val ?? '').replace(/\r?\n/g, ' ');
+            return `"${s.replace(/"/g, '""')}"`;
+        }
+
+        function downloadCSV(filename, headers, rows) {
+            try {
+                const lines = [
+                    headers.map(csvEscape).join(','),
+                    ...rows.map(r => r.map(csvEscape).join(','))
+                ];
+                const blob = new Blob(['\uFEFF' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = filename;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+                showToast(`ส่งออกไฟล์ Excel (CSV) ${filename} เรียบร้อยแล้ว`);
+            } catch (err) {
+                showToast('ส่งออกไฟล์ CSV ไม่สำเร็จ', true);
+            }
         }
 
         function exportCSVO1() {
-            const rows = [
-                ['เลขที่ใบอนุญาต', 'ลักษณะ', 'ผู้ขออนุญาต', 'เจ้าของที่ดิน', 'ชนิดอาคาร', 'เพื่อใช้เป็น', 'พื้นที่/ความยาว', 'หมู่ที่', 'เอกสารสิทธิ์', 'เลขที่เอกสารสิทธิ์', 'วันที่ออก', 'สิ้นอายุ', 'สถานะ'],
-                ...o1List.map(p => [
-                    `${p.no}/${p.year}`, p.action, p.owner, p.landOwner, p.b1?.type, p.b1?.use,
-                    p.b1?.area && p.b1.area !== '-' ? `${p.b1.area} ${p.b1?.areaUnit || 'ตร.ม.'}` : '-',
-                    p.siteMoo, p.deedType, p.deedNo, p.issueDate, p.expiryDate, p.status
-                ])
+            const headers = [
+                'เลขที่', 'ปี พ.ศ.', 'ลักษณะ', 'สถานะ', 'เจ้าของอาคาร', 'เจ้าของที่ดิน',
+                'บ้านเลขที่ก่อสร้าง', 'หมู่ที่', 'ตำบล', 'อำเภอ', 'จังหวัด',
+                'ประเภทเอกสารสิทธิ์', 'เลขที่เอกสารสิทธิ์',
+                '2.1 ชนิด', '2.1 จำนวน', '2.1 เพื่อใช้เป็น', '2.1 พื้นที่/ความยาว', '2.1 หน่วย',
+                '2.2 ชนิด', '2.2 จำนวน', '2.2 เพื่อใช้เป็น', '2.2 พื้นที่/ความยาว', '2.2 หน่วย',
+                '2.3 ชนิด', '2.3 จำนวน', '2.3 เพื่อใช้เป็น', '2.3 พื้นที่/ความยาว', '2.3 หน่วย',
+                'ผู้ควบคุมงาน', 'ผู้ออกแบบ', 'วันที่ออก', 'วันสิ้นอายุ'
             ];
-            downloadCSV(`ทะเบียนใบอนุญาตก่อสร้าง_อ1_ห้วยสัก_${APP_VERSION}.csv`, rows);
-            showToast(`ส่งออกไฟล์ Excel (CSV) ทะเบียน อ.๑ (${APP_VERSION}) เรียบร้อยแล้ว`);
+            const rows = sortRecordsLatestFirst(o1List).map(p => [
+                p.no, p.year, p.action, p.status, p.owner, p.landOwner,
+                p.siteHouse, p.siteMoo, p.siteTambon, p.siteAmphoe, p.siteProvince,
+                p.deedType, p.deedNo,
+                p.b1?.type, p.b1?.count, p.b1?.use, p.b1?.area, p.b1?.areaUnit || 'ตร.ม.',
+                p.b2?.type, p.b2?.count, p.b2?.use, p.b2?.area, p.b2?.areaUnit || 'เมตร',
+                p.b3?.type, p.b3?.count, p.b3?.use, p.b3?.area, p.b3?.areaUnit || 'ตร.ม.',
+                p.supervisor, p.designer, formatThaiDateParts(p.issueDate).full, formatThaiDateParts(p.expiryDate).full
+            ]);
+            downloadCSV(`huaisak_O1_${APP_VERSION}_${todayISO()}.csv`, headers, rows);
         }
 
         function exportCSVO5() {
-            const rows = [
-                ['เลขที่ใบรับรอง', 'สถานะผู้ขอ', 'ผู้ได้รับใบรับรอง', 'ได้ทำการ', 'อ้างอิงใบอนุญาตเลขที่', 'ลงวันที่', 'ชนิดอาคาร', 'เพื่อใช้เป็น', 'พื้นที่อาคาร/ความยาว', 'หมู่ที่', 'เอกสารสิทธิ์', 'เลขที่เอกสารสิทธิ์', 'เจ้าของที่ดิน', 'วันที่ออกใบรับรอง', 'สถานะ'],
-                ...o5List.map(p => [
-                    `${p.no}/${p.year}`, p.holderRole, p.holder, p.action, p.refPermit, p.refDate,
-                    p.b1?.type, p.b1?.use, p.b1?.area, p.siteMoo, p.deedType, p.deedNo, p.landOwner, p.issueDate, p.status
-                ])
+            const headers = [
+                'เลขที่', 'ปี พ.ศ.', 'สถานะ', 'ผู้ได้รับใบรับรอง', 'บทบาท', 'ได้ทำการ',
+                'อ้างอิง อ.1', 'ใบรับแจ้ง', 'เจ้าของอาคาร', 'เจ้าของที่ดิน',
+                'หมู่ที่', 'ตำบล', 'เอกสารสิทธิ์', 'เลขที่เอกสารสิทธิ์',
+                '(1) ชนิด', '(1) จำนวน', '(1) เพื่อใช้เป็น', '(1) พื้นที่/ความยาว',
+                '(2) ชนิด', '(2) จำนวน', '(2) เพื่อใช้เป็น', '(2) พื้นที่/ความยาว',
+                '(3) ชนิด', '(3) จำนวน', '(3) เพื่อใช้เป็น', '(3) พื้นที่/ความยาว',
+                'วันที่ออกใบรับรอง'
             ];
-            downloadCSV(`ทะเบียนใบรับรองการใช้อาคาร_อ5_ห้วยสัก_${APP_VERSION}.csv`, rows);
-            showToast(`ส่งออกไฟล์ Excel (CSV) ทะเบียน อ.๕ (${APP_VERSION}) เรียบร้อยแล้ว`);
+            const rows = sortRecordsLatestFirst(o5List).map(p => [
+                p.no, p.year, p.status, p.holder, p.holderRole, p.action,
+                p.refPermit, p.refNotice, p.buildingOwner, p.landOwner,
+                p.siteMoo, p.siteTambon, p.deedType, p.deedNo,
+                p.b1?.type, p.b1?.count, p.b1?.use, p.b1?.area,
+                p.b2?.type, p.b2?.count, p.b2?.use, p.b2?.area,
+                p.b3?.type, p.b3?.count, p.b3?.use, p.b3?.area,
+                formatThaiDateParts(p.issueDate).full
+            ]);
+            downloadCSV(`huaisak_O5_${APP_VERSION}_${todayISO()}.csv`, headers, rows);
         }
 
         function exportCSVD2() {
-            const rows = [
-                ['เลขที่ใบรับแจ้ง', 'ประเภทงาน', 'ผู้แจ้ง', 'เจ้าของที่ดิน', 'ความลึก/สูง (ม.)', 'พื้นที่ (ตร.ม.)', 'หมู่ที่', 'โฉนดเลขที่', 'วันที่เริ่ม', 'วันที่สิ้นสุด', 'วันที่ออก', 'สถานะ'],
-                ...d2List.map(p => [
-                    `${p.no}/${p.year}`, p.type, p.applicant, p.landOwner, p.depth, p.area,
-                    p.moo, p.deedNo, p.startDate, p.endDate, p.issueDate, p.result === 'valid' ? 'อนุมัติแล้ว' : 'รอดำเนินการ'
-                ])
+            const headers = [
+                'เลขที่', 'ปี พ.ศ.', 'ประเภทงาน', 'สถานะ', 'ความลึก/สูง (ม.)',
+                'ผู้แจ้ง', 'เจ้าของที่ดิน', 'ผู้ออกแบบ', 'พื้นที่ (ตร.ม.)',
+                'โฉนดเลขที่', 'เอกสารสิทธิ์อื่น', 'หมู่ที่', 'จำนวนวัน',
+                'วันเริ่ม', 'วันสิ้นสุด', 'วันที่ออก', 'หมายเหตุแก้ไข'
             ];
-            downloadCSV(`ทะเบียนขุดดินถมดิน_ด2_ห้วยสัก_${APP_VERSION}.csv`, rows);
-            showToast(`ส่งออกไฟล์ Excel (CSV) ทะเบียน ด.๒ (${APP_VERSION}) เรียบร้อยแล้ว`);
+            const rows = sortRecordsLatestFirst(d2List).map(p => [
+                p.no, p.year, p.type, p.result === 'valid' ? 'อนุมัติแล้ว' : 'รอดำเนินการ', p.depth,
+                p.applicant, p.landOwner, p.designer, p.area,
+                p.deedNo, p.otherDeed, p.moo, p.days,
+                formatThaiDateParts(p.startDate).full, formatThaiDateParts(p.endDate).full,
+                formatThaiDateParts(p.issueDate).full, p.fixNote || ''
+            ]);
+            downloadCSV(`huaisak_D2_${APP_VERSION}_${todayISO()}.csv`, headers, rows);
         }
 
         function exportCSVCert() {
-            const rows = [
-                ['ที่หนังสือรับรอง', 'ปี พ.ศ.', 'ผู้ขอรับรอง', 'เอกสารสิทธิ์', 'เลขที่เอกสารสิทธิ์', 'ตำบล (ที่ดิน)', 'ประเภทสิ่งปลูกสร้าง', 'ชนิด', 'ชั้น', 'กว้าง (ม.)', 'ยาว (ม.)', 'หมู่บ้าน', 'หมู่ที่', 'ผู้ให้ถ้อยคำ', 'วันที่ให้ถ้อยคำ', 'วันที่ออกหนังสือ', 'สถานะ'],
-                ...certList.map(p => [
-                    `${p.docPrefix}/${p.no}`, p.year, p.applicant || '-', p.deedType, p.deedNo, p.deedTambon,
-                    p.useType, p.structType, p.floors, p.width, p.length, p.villageName, p.siteMoo,
-                    `${p.witnessTitle} ${p.witnessVillage} หมู่ ${p.witnessMoo}`, p.statementDate, p.issueDate, p.status
-                ])
+            const headers = [
+                'รหัสหนังสือ', 'เลขที่', 'ปี พ.ศ.', 'สถานะ', 'ผู้ขอรับรอง',
+                'ประเภทเอกสารสิทธิ์', 'เลขที่เอกสารสิทธิ์', 'ตำบล(ที่ดิน)', 'อำเภอ(ที่ดิน)', 'จังหวัด(ที่ดิน)',
+                'ประเภทสิ่งปลูกสร้าง', 'ชนิด', 'จำนวนชั้น', 'กว้าง (ม.)', 'ยาว (ม.)',
+                'หมู่บ้าน', 'หมู่ที่', 'ผู้ให้ถ้อยคำ', 'วันบันทึกถ้อยคำ', 'วันที่ออกหนังสือ'
             ];
-            downloadCSV(`ทะเบียนหนังสือรับรองสิ่งปลูกสร้าง_ห้วยสัก_${APP_VERSION}.csv`, rows);
-            showToast(`ส่งออกไฟล์ Excel (CSV) ทะเบียนหนังสือรับรองฯ (${APP_VERSION}) เรียบร้อยแล้ว`);
+            const rows = sortRecordsLatestFirst(certList).map(p => [
+                p.docPrefix, p.no, p.year, p.status, p.applicant || '',
+                p.deedType, p.deedNo, p.deedTambon, p.deedAmphoe, p.deedProvince,
+                p.useType, p.structType, p.floors, p.width, p.length,
+                p.villageName, p.siteMoo, `${p.witnessTitle} ${p.witnessVillage} หมู่ ${p.witnessMoo}`,
+                formatThaiDateParts(p.statementDate).full, formatThaiDateParts(p.issueDate).full
+            ]);
+            downloadCSV(`huaisak_CERT_${APP_VERSION}_${todayISO()}.csv`, headers, rows);
         }
 
         function backupJSON() {
-            const payload = { version: APP_VERSION, exportedAt: new Date().toISOString(), o1List, o5List, d2List, certList, signatories, trashList };
-            const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement('a');
-            a.href = url;
-            a.download = `huaisak_permits_backup_${APP_VERSION}_${new Date().toISOString().slice(0, 10)}.json`;
-            document.body.appendChild(a);
-            a.click();
-            document.body.removeChild(a);
-            URL.revokeObjectURL(url);
-            showToast(`สำรองข้อมูล JSON (${APP_VERSION}) เรียบร้อยแล้ว`);
+            try {
+                const payload = {
+                    version: APP_VERSION,
+                    exportedAt: new Date().toISOString(),
+                    o1List,
+                    o5List,
+                    d2List,
+                    certList,
+                    signatories,
+                    trashList
+                };
+                const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `huaisak_permit_backup_${APP_VERSION}_${todayISO()}.json`;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+                showToast(`สำรองข้อมูล JSON (${APP_VERSION}) เรียบร้อยแล้ว`);
+            } catch (err) {
+                showToast('สำรองข้อมูล JSON ไม่สำเร็จ', true);
+            }
         }
 
         function restoreJSON(e) {
@@ -5220,9 +5414,10 @@
             const reader = new FileReader();
             reader.onload = () => {
                 try {
-                    const data = JSON.parse(reader.result);
-                    if (data.backupType === 'deleted_record_backup' && data.record && data.kind) {
+                    const data = JSON.parse(String(reader.result || '{}'));
+                    if (data.backupType === 'deleted_record_backup' && ['O1', 'O5', 'D2', 'CERT'].includes(data.kind) && data.record) {
                         const rec = JSON.parse(JSON.stringify(data.record));
+                        rec.updatedAt = Date.now();
                         if (data.kind === 'O1') {
                             if (o1List.some(x => x.id === rec.id)) rec.id = 'o1-' + Date.now();
                             o1List.unshift(rec);
@@ -5237,6 +5432,7 @@
                             certList.unshift(rec);
                         }
                         persistData({ action: 'upsert', collection: data.kind, record: rec });
+                        populateSelects();
                         renderDashboardStats();
                         renderO1Table();
                         renderO5Table();
@@ -5252,12 +5448,13 @@
                     if (Array.isArray(data.signatories)) signatories = data.signatories;
                     if (Array.isArray(data.trashList)) trashList = data.trashList;
                     persistData(null);
+                    populateSelects();
                     renderDashboardStats();
                     renderO1Table();
                     renderO5Table();
                     renderD2Table();
                     renderCertTable();
-                    populateSelects();
+                    renderSettingsUI();
                     showToast('กู้คืนข้อมูล JSON เรียบร้อยแล้ว');
                 } catch (err) {
                     showToast('ไฟล์ JSON ไม่ถูกต้อง', true);
