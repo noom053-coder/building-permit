@@ -2074,7 +2074,7 @@
         /* =====================================================================
            1. CONSTANTS, DEFAULT LOGOS (INLINE SVG) & SEED DATA
         ===================================================================== */
-        const APP_VERSION = 'v2.3.5';
+        const APP_VERSION = 'v2.3.6';
 
         // หากต้องการให้ทุกเครื่องเชื่อมต่อ Google Sheets อัตโนมัติโดยไม่ต้องวาง URL เอง สามารถนำ URL /exec มาใส่ตรงนี้ได้
         const DEFAULT_CLOUD_API_URL = 'https://script.google.com/macros/s/AKfycbwiboMDyzbttlFLRuJqvwnofbSThjLTtrD2OIkGftF--DjUlw1rfGzyZgGvR9JmvPI6JA/exec';
@@ -2139,6 +2139,7 @@
         );
 
         const CHANGELOG_LIST = [
+            { version: 'v2.3.6', date: '21 ธ.ค. 2569', notes: 'กู้คืนข้อ ๒ (๒.๑–๒.๓) ข้อความตามแผนผังบริเวณฯ และข้อ ๓ ในแบบ อ.๑ หน้า ๑ ให้ครบถ้วนตามตัวอย่างอ.1.pdf, ปรับช่องเป็นที่ดินของในส่วนเคลื่อนย้ายอาคารให้เว้นว่างสำหรับงานก่อสร้างปกติ และปรับชื่อเจ้าของที่ดินในแบบ อ.๕ ให้ชิดซ้ายตรงแนวเดียวกับแบบ อ.๑' },
             { version: 'v2.3.5', date: '21 ธ.ค. 2569', notes: 'จัดหน้าพิมพ์แบบ อ.๑ ทั้ง 4 หน้าให้ตรงตามแบบฟอร์มตัวอย่างของ ทต.ห้วยสัก (ใช้ตราเทศบาลหัวหน้า ๑, เพิ่มส่วนทำการเคลื่อนย้ายอาคาร, ยกข้อ ๔ ไปหน้า ๒ พร้อมเลขหน้า -๒-, -๓-, -๔-, แสดงหน่วย ตารางเมตร/เมตร เต็มรูปแบบ), แก้ปัญหาข้อความยาวในข้อ ๒.๑–๒.๓ ซ้อนทับคำว่า "จำนวน" อย่างสมบูรณ์ และแก้บั๊กฟังก์ชันกู้คืนไฟล์ JSON' },
             { version: 'v2.3.4', date: '21 ธ.ค. 2569', notes: 'แก้ไขปัญหาข้อความยาวซ้อนทับกันในหน้าพิมพ์ A4 ข้อ ๒.๑–๒.๓ (แบบ อ.๑ และ อ.๕) เช่น "วางท่อระบายน้ำคอนกรีตเสริมเหล็ก" โดยปรับสัดส่วนช่องกรอก ป้องกันการล้นทับคำว่า "จำนวน" และย่อขนาดฟอนต์อัตโนมัติเมื่อข้อความยาวเกินกำหนด' },
             { version: 'v2.3.3', date: '21 ธ.ค. 2569', notes: 'แก้ไขปัญหาการพิมพ์แบบ อ.๑ หน้า ๓ (การต่ออายุใบอนุญาต) ตกแยกหน้า โดยปรับความสูงและระยะห่างช่องต่ออายุทั้ง 4 ช่องให้พอดีภายใน 1 หน้า A4 และล็อกการขึ้นหน้าใหม่ใน @media print ให้แสดงครบ 4 หน้าเป๊ะทุกเครื่อง' },
@@ -4378,8 +4379,8 @@
                     ? 'font-size:0.84em;'
                     : (combinedLen > 32 ? 'font-size:0.91em;' : '');
                 return `
-                <div style="margin-bottom:3px;">
-                    <div class="doc-row" style="padding-left:0.9cm; margin-bottom:2px; ${rowFontStyle}">
+                <div style="margin-bottom:2px;">
+                    <div class="doc-row" style="padding-left:0.85cm; margin-bottom:1px; ${rowFontStyle}">
                         <span class="doc-lbl">${f(num)} ชนิด</span>
                         <span class="doc-blank-wrap" style="flex:1.45 1 0; font-weight:bold;">${f(tStr)}</span>
                         <span class="doc-lbl">จำนวน</span>
@@ -4387,40 +4388,40 @@
                         <span class="doc-lbl">หลัง เพื่อใช้เป็น</span>
                         <span class="doc-blank-wrap" style="flex:1.35 1 0; font-weight:bold;">${f(uStr)}</span>
                     </div>
-                    <div class="doc-row" style="margin-bottom:1px;">
+                    <div class="doc-row" style="margin-bottom:1px; font-size:0.95em;">
                         <span class="doc-lbl nowrap">พื้นที่อาคาร/ความยาว</span>
-                        <span class="doc-blank" style="flex:0.75; min-width:52px; font-weight:bold;">${f(b?.area)}</span>
+                        <span class="doc-blank" style="flex:0.75; min-width:48px; font-weight:bold;">${f(b?.area)}</span>
                         <span class="doc-lbl nowrap">${f(unitText)} โดยมีที่จอดรถ ที่กลับรถ และทางเข้าออกของรถ จำนวน</span>
-                        <span class="doc-blank-fixed" style="width:1.1cm; flex-shrink:0;">${f(b?.park)}</span>
+                        <span class="doc-blank-fixed" style="width:1.0cm; flex-shrink:0;">${f(b?.park)}</span>
                         <span class="doc-lbl nowrap">คัน</span>
                     </div>
-                    <div class="doc-row" style="margin-bottom:2px;">
+                    <div class="doc-row" style="margin-bottom:1px; font-size:0.95em;">
                         <span class="doc-lbl nowrap">พื้นที่</span>
-                        <span class="doc-blank-fixed" style="width:3.4cm; flex-shrink:0;">${f(b?.parkArea)}</span>
+                        <span class="doc-blank-fixed" style="width:3.2cm; flex-shrink:0;">${f(b?.parkArea)}</span>
                         <span class="doc-lbl nowrap">ตารางเมตร</span>
                     </div>
                 </div>`;
             };
 
             const page1 = `
-            <div class="a4-sheet" style="font-size:${fontSize}pt; padding: 1.05cm 1.55cm 1.0cm 1.95cm; line-height:1.32;">
+            <div class="a4-sheet" style="font-size:${fontSize}pt; padding: 0.9cm 1.5cm 0.8cm 1.9cm; line-height:1.26;">
                 ${wm}
                 <div style="text-align:right; font-weight:bold; margin-bottom:0;">แบบ อ.๑</div>
                 <div style="text-align:center; margin-top:-6px; margin-bottom:2px;">
-                    <img src="${logos.seal}" alt="ตราเทศบาลตำบลห้วยสัก" style="height:2.25cm; display:inline-block; object-fit:contain;">
+                    <img src="${logos.seal}" alt="ตราเทศบาลตำบลห้วยสัก" style="height:1.95cm; display:inline-block; object-fit:contain;">
                 </div>
-                <div style="text-align:center; font-weight:bold; font-size:1.06em; margin-bottom:6px;">
+                <div style="text-align:center; font-weight:bold; font-size:1.05em; margin-bottom:5px;">
                     ใบอนุญาตก่อสร้างอาคาร ดัดแปลงอาคาร หรือรื้อถอนอาคาร
                 </div>
 
-                <div class="doc-row" style="margin-bottom:6px;">
+                <div class="doc-row" style="margin-bottom:4px;">
                     <span class="doc-lbl">เลขที่</span>
                     <span class="doc-blank-fixed" style="width:64px; font-weight:bold;">${f(p.no)}</span>
                     <span class="doc-lbl">/</span>
                     <span class="doc-blank-fixed" style="width:62px; font-weight:bold;">${f(p.year)}</span>
                 </div>
 
-                <div style="margin-bottom:5px;">
+                <div style="margin-bottom:4px;">
                     <div class="doc-row" style="padding-left:2.0cm;">
                         <span class="doc-lbl">อนุญาตให้</span>
                         <span class="doc-blank-wrap" style="flex:2.2 1 0; font-weight:bold;">${f(p.owner)}</span>
@@ -4447,7 +4448,7 @@
                     </div>
                 </div>
 
-                <div style="margin-bottom:5px;">
+                <div style="margin-bottom:4px;">
                     <div class="doc-row" style="padding-left:2.0cm;">
                         <span class="doc-lbl">ข้อ ๑. ทำการ</span>
                         <span class="doc-blank-wrap" style="flex:2.4 1 0; font-weight:bold;">${f(actionSummary)}</span>
@@ -4481,12 +4482,12 @@
                     </div>
                     <div class="doc-row">
                         <span class="doc-lbl">เป็นที่ดินของ</span>
-                        <span class="doc-blank-wrap" style="flex:1 1 0; font-weight:bold;">${f(p.landOwner)}</span>
+                        <span class="doc-blank-wrap" style="flex:1 1 0; text-align:left; padding-left:14px; font-weight:bold;">${f(p.landOwner)}</span>
                     </div>
                 </div>
 
                 <!-- ส่วนการเคลื่อนย้ายอาคาร (ตามแบบ อ.๑ ฉบับทางการ ทต.ห้วยสัก) -->
-                <div style="margin-bottom:5px; font-size:0.96em;">
+                <div style="margin-bottom:4px; font-size:0.95em;">
                     <div class="doc-row" style="padding-left:2.0cm;">
                         <span class="doc-lbl">ทำการเคลื่อนย้ายอาคารในท้องที่ที่อยู่ในเขตอำนาจของเจ้าพนักงานท้องถิ่นที่อาคารจะทำการ</span>
                     </div>
@@ -4519,33 +4520,35 @@
                     </div>
                     <div class="doc-row">
                         <span class="doc-lbl">เป็นที่ดินของ</span>
-                        <span class="doc-blank" style="flex:1;">&nbsp;</span>
+                        <span class="doc-blank-wrap" style="flex:1 1 0; text-align:left; padding-left:14px; font-weight:bold;">${p.action === 'เคลื่อนย้าย' ? f(p.landOwner) : '&nbsp;'}</span>
                     </div>
                 </div>
 
-                <div style="margin-bottom:5px;">
+                <!-- ข้อ ๒ รายละเอียดอาคาร (๒.๑ – ๒.๓) -->
+                <div style="margin-bottom:4px;">
                     <div class="doc-row" style="padding-left:2.0cm; margin-bottom:2px;">
                         <span class="doc-lbl">ข้อ ๒. เป็นอาคาร</span>
                     </div>
                     ${buildO1BldRows('๒.๑', p.b1)}
                     ${buildO1BldRows('๒.๒', p.b2)}
                     ${buildO1BldRows('๒.๓', p.b3)}
-                    <div class="doc-row" style="margin-top:2px;">
-                        <span class="doc-lbl">ตามแผนผังบริเวณ แบบแปลน รายการประกอบแบบแปลน และรายการคำนวณเลขที่</span>
-                        <span class="doc-blank" style="flex:0.7; min-width:50px;">&nbsp;</span>
-                        <span class="doc-lbl">ที่แนบท้ายใบอนุญาตนี้</span>
+                    <div class="doc-row" style="margin-top:2px; font-size:0.95em; gap:3px;">
+                        <span class="doc-lbl nowrap">ตามแผนผังบริเวณ แบบแปลน รายการประกอบแบบแปลน และรายการคำนวณเลขที่</span>
+                        <span class="doc-blank" style="flex:1; min-width:36px;">&nbsp;</span>
+                        <span class="doc-lbl nowrap">ที่แนบท้ายใบอนุญาตนี้</span>
                     </div>
                 </div>
 
-                <div style="margin-top:4px;">
+                <!-- ข้อ ๓ ผู้ควบคุมงาน และผู้ออกแบบและคำนวณ -->
+                <div style="margin-top:4px; margin-bottom:2px;">
                     <div class="doc-row" style="padding-left:2.0cm;">
                         <span class="doc-lbl">ข้อ ๓. มี</span>
-                        <span class="doc-blank" style="flex:1;">${f(p.supervisor)}</span>
+                        <span class="doc-blank-wrap" style="flex:1 1 0; text-align:left; padding-left:12px;">${f(p.supervisor || '-')}</span>
                         <span class="doc-lbl">เป็นผู้ควบคุมงาน</span>
                     </div>
                     <div class="doc-row" style="padding-left:2.95cm;">
                         <span class="doc-lbl">มี</span>
-                        <span class="doc-blank" style="flex:1;">${f(p.designer)}</span>
+                        <span class="doc-blank-wrap" style="flex:1 1 0; text-align:left; padding-left:12px;">${f(p.designer || '-')}</span>
                         <span class="doc-lbl">เป็นผู้ออกแบบและคำนวณ</span>
                     </div>
                 </div>
@@ -4888,7 +4891,7 @@
                     </div>
                     <div class="doc-row">
                         <span class="doc-lbl">เป็นที่ดินของ</span>
-                        <span class="doc-blank-wrap" style="flex:1 1 0; font-weight:bold;">${f(p.landOwner)}</span>
+                        <span class="doc-blank-wrap" style="flex:1 1 0; text-align:left; padding-left:14px; font-weight:bold;">${f(p.landOwner)}</span>
                     </div>
                 </div>
             </div>`;
