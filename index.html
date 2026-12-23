@@ -2074,7 +2074,7 @@
         /* =====================================================================
            1. CONSTANTS, DEFAULT LOGOS (INLINE SVG) & SEED DATA
         ===================================================================== */
-        const APP_VERSION = 'v2.3.7';
+        const APP_VERSION = 'v2.3.8';
 
         // หากต้องการให้ทุกเครื่องเชื่อมต่อ Google Sheets อัตโนมัติโดยไม่ต้องวาง URL เอง สามารถนำ URL /exec มาใส่ตรงนี้ได้
         const DEFAULT_CLOUD_API_URL = 'https://script.google.com/macros/s/AKfycbwiboMDyzbttlFLRuJqvwnofbSThjLTtrD2OIkGftF--DjUlw1rfGzyZgGvR9JmvPI6JA/exec';
@@ -2139,6 +2139,7 @@
         );
 
         const CHANGELOG_LIST = [
+            { version: 'v2.3.8', date: '23 ธ.ค. 2569', notes: 'ปรับขนาดตราเทศบาลตำบลห้วยสักบนหัวเอกสาร แบบ อ.๑, อ.๕ และ ด.๒ ให้ใหญ่ขึ้นเป็นขนาด 3×3 เซนติเมตร (ใหญ่กว่าตราครุฑเล็กน้อย) พร้อมจัดวางเลขแบบมุมขวาบนให้อยู่ระดับเดียวกับตราเพื่อไม่ให้ดันเนื้อหาล้นหน้ากระดาษ A4 และรองรับการส่งออก Word ได้ตรงแนว' },
             { version: 'v2.3.7', date: '23 ธ.ค. 2569', notes: 'แก้ไขปัญหาช่องถนน ตำบล/แขวง อำเภอ/เขต และจังหวัดซ้อนทับกันเมื่อชื่อที่อยู่ยาว (เช่น กรุงเทพมหานคร) ในแบบ อ.๑ และ อ.๕ โดยจัดแบ่งบรรทัดที่อยู่ให้สมดุล (ย้าย อำเภอ/เขต จังหวัด ไปอยู่บรรทัดเดียวกับรหัสไปรษณีย์) พร้อมขยายช่องและย่อขนาดฟอนต์อัตโนมัติโดยไม่ทำให้หน้า ๑ ล้น' },
             { version: 'v2.3.6', date: '21 ธ.ค. 2569', notes: 'กู้คืนข้อ ๒ (๒.๑–๒.๓) ข้อความตามแผนผังบริเวณฯ และข้อ ๓ ในแบบ อ.๑ หน้า ๑ ให้ครบถ้วนตามตัวอย่างอ.1.pdf, ปรับช่องเป็นที่ดินของในส่วนเคลื่อนย้ายอาคารให้เว้นว่างสำหรับงานก่อสร้างปกติ และปรับชื่อเจ้าของที่ดินในแบบ อ.๕ ให้ชิดซ้ายตรงแนวเดียวกับแบบ อ.๑' },
             { version: 'v2.3.5', date: '21 ธ.ค. 2569', notes: 'จัดหน้าพิมพ์แบบ อ.๑ ทั้ง 4 หน้าให้ตรงตามแบบฟอร์มตัวอย่างของ ทต.ห้วยสัก (ใช้ตราเทศบาลหัวหน้า ๑, เพิ่มส่วนทำการเคลื่อนย้ายอาคาร, ยกข้อ ๔ ไปหน้า ๒ พร้อมเลขหน้า -๒-, -๓-, -๔-, แสดงหน่วย ตารางเมตร/เมตร เต็มรูปแบบ), แก้ปัญหาข้อความยาวในข้อ ๒.๑–๒.๓ ซ้อนทับคำว่า "จำนวน" อย่างสมบูรณ์ และแก้บั๊กฟังก์ชันกู้คืนไฟล์ JSON' },
@@ -4412,13 +4413,18 @@
             };
 
             const page1 = `
-            <div class="a4-sheet" style="font-size:${fontSize}pt; padding: 0.9cm 1.5cm 0.8cm 1.9cm; line-height:1.26;">
+            <div class="a4-sheet" style="font-size:${fontSize}pt; padding: 0.85cm 1.5cm 0.8cm 1.9cm; line-height:1.25;">
                 ${wm}
-                <div style="text-align:right; font-weight:bold; margin-bottom:0;">แบบ อ.๑</div>
-                <div style="text-align:center; margin-top:-6px; margin-bottom:2px;">
-                    <img src="${logos.seal}" alt="ตราเทศบาลตำบลห้วยสัก" style="height:1.95cm; display:inline-block; object-fit:contain;">
-                </div>
-                <div style="text-align:center; font-weight:bold; font-size:1.05em; margin-bottom:5px;">
+                <table style="width:100%; border-collapse:collapse; border:none; margin-bottom:2px;">
+                    <tr>
+                        <td style="width:25%; padding:0;"></td>
+                        <td style="width:50%; text-align:center; vertical-align:top; padding:0;">
+                            <img src="${logos.seal}" alt="ตราเทศบาลตำบลห้วยสัก" style="width:3.0cm; height:3.0cm; display:inline-block; object-fit:contain;">
+                        </td>
+                        <td style="width:25%; text-align:right; vertical-align:top; font-weight:bold; padding:0; white-space:nowrap;">แบบ อ.๑</td>
+                    </tr>
+                </table>
+                <div style="text-align:center; font-weight:bold; font-size:1.05em; margin-bottom:4px;">
                     ใบอนุญาตก่อสร้างอาคาร ดัดแปลงอาคาร หรือรื้อถอนอาคาร
                 </div>
 
@@ -4792,12 +4798,17 @@
             };
 
             const page1 = `
-            <div class="a4-sheet" style="font-size:${fontSize}pt; padding: 1.05cm 1.55cm 1.0cm 1.95cm; line-height:1.35;">
+            <div class="a4-sheet" style="font-size:${fontSize}pt; padding: 1.0cm 1.55cm 1.0cm 1.95cm; line-height:1.34;">
                 ${wm}
-                <div style="text-align:right; font-weight:bold; margin-bottom:0;">แบบ อ.๕</div>
-                <div style="text-align:center; margin-top:-6px; margin-bottom:2px;">
-                    <img src="${logos.seal}" alt="ตราเทศบาลตำบลห้วยสัก" style="height:2.25cm; display:inline-block; object-fit:contain;">
-                </div>
+                <table style="width:100%; border-collapse:collapse; border:none; margin-bottom:3px;">
+                    <tr>
+                        <td style="width:25%; padding:0;"></td>
+                        <td style="width:50%; text-align:center; vertical-align:top; padding:0;">
+                            <img src="${logos.seal}" alt="ตราเทศบาลตำบลห้วยสัก" style="width:3.0cm; height:3.0cm; display:inline-block; object-fit:contain;">
+                        </td>
+                        <td style="width:25%; text-align:right; vertical-align:top; font-weight:bold; padding:0; white-space:nowrap;">แบบ อ.๕</td>
+                    </tr>
+                </table>
                 <div style="text-align:center; font-weight:bold; font-size:1.06em; margin-bottom:0;">
                     ใบรับรองการก่อสร้าง ดัดแปลง หรือเคลื่อนย้ายอาคาร
                 </div>
@@ -5033,12 +5044,17 @@
             const areaFormatted = sqm > 0 ? sqm.toLocaleString('en-US') : '-';
 
             return `
-            <div class="a4-sheet" style="font-size:${fontSize}pt; padding: 1.2cm 1.65cm 1.2cm 2.05cm; line-height:1.45;">
+            <div class="a4-sheet" style="font-size:${fontSize}pt; padding: 1.1cm 1.65cm 1.1cm 2.05cm; line-height:1.43;">
                 ${wm}
-                <div style="text-align:right; font-weight:bold; margin-bottom:0;">แบบ ด.๒</div>
-                <div style="text-align:center; margin-top:-4px; margin-bottom:2px;">
-                    <img src="${logos.seal}" alt="ตราเทศบาลตำบลห้วยสัก" style="height:2.2cm; display:inline-block; object-fit:contain;">
-                </div>
+                <table style="width:100%; border-collapse:collapse; border:none; margin-bottom:3px;">
+                    <tr>
+                        <td style="width:25%; padding:0;"></td>
+                        <td style="width:50%; text-align:center; vertical-align:top; padding:0;">
+                            <img src="${logos.seal}" alt="ตราเทศบาลตำบลห้วยสัก" style="width:3.0cm; height:3.0cm; display:inline-block; object-fit:contain;">
+                        </td>
+                        <td style="width:25%; text-align:right; vertical-align:top; font-weight:bold; padding:0; white-space:nowrap;">แบบ ด.๒</td>
+                    </tr>
+                </table>
                 <div style="text-align:center; font-weight:bold; font-size:1.08em; margin-bottom:0;">
                     ใบรับแจ้งการขุดดินหรือถมดิน
                 </div>
