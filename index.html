@@ -2074,7 +2074,7 @@
         /* =====================================================================
            1. CONSTANTS, DEFAULT LOGOS (INLINE SVG) & SEED DATA
         ===================================================================== */
-        const APP_VERSION = 'v2.3.6';
+        const APP_VERSION = 'v2.3.7';
 
         // หากต้องการให้ทุกเครื่องเชื่อมต่อ Google Sheets อัตโนมัติโดยไม่ต้องวาง URL เอง สามารถนำ URL /exec มาใส่ตรงนี้ได้
         const DEFAULT_CLOUD_API_URL = 'https://script.google.com/macros/s/AKfycbwiboMDyzbttlFLRuJqvwnofbSThjLTtrD2OIkGftF--DjUlw1rfGzyZgGvR9JmvPI6JA/exec';
@@ -2139,6 +2139,7 @@
         );
 
         const CHANGELOG_LIST = [
+            { version: 'v2.3.7', date: '23 ธ.ค. 2569', notes: 'แก้ไขปัญหาช่องถนน ตำบล/แขวง อำเภอ/เขต และจังหวัดซ้อนทับกันเมื่อชื่อที่อยู่ยาว (เช่น กรุงเทพมหานคร) ในแบบ อ.๑ และ อ.๕ โดยจัดแบ่งบรรทัดที่อยู่ให้สมดุล (ย้าย อำเภอ/เขต จังหวัด ไปอยู่บรรทัดเดียวกับรหัสไปรษณีย์) พร้อมขยายช่องและย่อขนาดฟอนต์อัตโนมัติโดยไม่ทำให้หน้า ๑ ล้น' },
             { version: 'v2.3.6', date: '21 ธ.ค. 2569', notes: 'กู้คืนข้อ ๒ (๒.๑–๒.๓) ข้อความตามแผนผังบริเวณฯ และข้อ ๓ ในแบบ อ.๑ หน้า ๑ ให้ครบถ้วนตามตัวอย่างอ.1.pdf, ปรับช่องเป็นที่ดินของในส่วนเคลื่อนย้ายอาคารให้เว้นว่างสำหรับงานก่อสร้างปกติ และปรับชื่อเจ้าของที่ดินในแบบ อ.๕ ให้ชิดซ้ายตรงแนวเดียวกับแบบ อ.๑' },
             { version: 'v2.3.5', date: '21 ธ.ค. 2569', notes: 'จัดหน้าพิมพ์แบบ อ.๑ ทั้ง 4 หน้าให้ตรงตามแบบฟอร์มตัวอย่างของ ทต.ห้วยสัก (ใช้ตราเทศบาลหัวหน้า ๑, เพิ่มส่วนทำการเคลื่อนย้ายอาคาร, ยกข้อ ๔ ไปหน้า ๒ พร้อมเลขหน้า -๒-, -๓-, -๔-, แสดงหน่วย ตารางเมตร/เมตร เต็มรูปแบบ), แก้ปัญหาข้อความยาวในข้อ ๒.๑–๒.๓ ซ้อนทับคำว่า "จำนวน" อย่างสมบูรณ์ และแก้บั๊กฟังก์ชันกู้คืนไฟล์ JSON' },
             { version: 'v2.3.4', date: '21 ธ.ค. 2569', notes: 'แก้ไขปัญหาข้อความยาวซ้อนทับกันในหน้าพิมพ์ A4 ข้อ ๒.๑–๒.๓ (แบบ อ.๑ และ อ.๕) เช่น "วางท่อระบายน้ำคอนกรีตเสริมเหล็ก" โดยปรับสัดส่วนช่องกรอก ป้องกันการล้นทับคำว่า "จำนวน" และย่อขนาดฟอนต์อัตโนมัติเมื่อข้อความยาวเกินกำหนด' },
@@ -4353,6 +4354,13 @@
             const expiry = formatThaiDateParts(p.expiryDate);
             const wm = getWatermarkHtml(useWatermark);
 
+            const addrFontStyle = (vals, thresh1 = 36, thresh2 = 48) => {
+                const len = vals.reduce((sum, v) => sum + String(v || '').trim().length, 0);
+                if (len > thresh2) return 'font-size:0.84em;';
+                if (len > thresh1) return 'font-size:0.91em;';
+                return '';
+            };
+
             const deedOptions = ['โฉนดที่ดิน', 'น.ส.3', 'น.ส.3 ก.', 'ส.ค.1', 'อื่น ๆ'];
             const deedChecks = deedOptions.map(opt => {
                 const checked = p.deedType === opt;
@@ -4424,61 +4432,61 @@
                 <div style="margin-bottom:4px;">
                     <div class="doc-row" style="padding-left:2.0cm;">
                         <span class="doc-lbl">อนุญาตให้</span>
-                        <span class="doc-blank-wrap" style="flex:2.2 1 0; font-weight:bold;">${f(p.owner)}</span>
+                        <span class="doc-blank-wrap" style="flex:2.2 1 auto; min-width:4.5cm; font-weight:bold;">${f(p.owner)}</span>
                         <span class="doc-lbl">เจ้าของอาคาร อยู่บ้านเลขที่</span>
-                        <span class="doc-blank" style="flex:0.55; min-width:34px;">${f(p.ownerHouse)}</span>
+                        <span class="doc-blank-wrap" style="flex:0.55 1 auto; min-width:1.4cm;">${f(p.ownerHouse)}</span>
                     </div>
-                    <div class="doc-row">
+                    <div class="doc-row" style="${addrFontStyle([p.ownerSoi, p.ownerRoad, p.ownerMoo, p.ownerTambon])}">
                         <span class="doc-lbl">ตรอก/ซอย</span>
-                        <span class="doc-blank" style="flex:0.55;">${f(p.ownerSoi)}</span>
+                        <span class="doc-blank-wrap" style="flex:0.65 1 auto; min-width:1.2cm;">${f(p.ownerSoi)}</span>
                         <span class="doc-lbl">ถนน</span>
-                        <span class="doc-blank" style="flex:0.55;">${f(p.ownerRoad)}</span>
+                        <span class="doc-blank-wrap" style="flex:1.15 1 auto; min-width:1.8cm;">${f(p.ownerRoad)}</span>
                         <span class="doc-lbl">หมู่ที่</span>
-                        <span class="doc-blank" style="flex:0.35; min-width:26px;">${f(p.ownerMoo)}</span>
+                        <span class="doc-blank-fixed" style="width:1.1cm; flex-shrink:0;">${f(p.ownerMoo)}</span>
                         <span class="doc-lbl">ตำบล/แขวง</span>
-                        <span class="doc-blank" style="flex:0.9;">${f(p.ownerTambon)}</span>
-                        <span class="doc-lbl">อำเภอ/เขต</span>
-                        <span class="doc-blank" style="flex:1.0;">${f(p.ownerAmphoe)}</span>
-                        <span class="doc-lbl">จังหวัด</span>
-                        <span class="doc-blank" style="flex:0.85;">${f(p.ownerProvince)}</span>
+                        <span class="doc-blank-wrap" style="flex:1.35 1 auto; min-width:2.4cm;">${f(p.ownerTambon)}</span>
                     </div>
-                    <div class="doc-row" style="width:45%;">
+                    <div class="doc-row" style="${addrFontStyle([p.ownerAmphoe, p.ownerProvince, p.ownerZip], 32, 44)}">
+                        <span class="doc-lbl">อำเภอ/เขต</span>
+                        <span class="doc-blank-wrap" style="flex:1.25 1 auto; min-width:2.5cm;">${f(p.ownerAmphoe)}</span>
+                        <span class="doc-lbl">จังหวัด</span>
+                        <span class="doc-blank-wrap" style="flex:1.25 1 auto; min-width:2.5cm;">${f(p.ownerProvince)}</span>
                         <span class="doc-lbl">รหัสไปรษณีย์</span>
-                        <span class="doc-blank" style="flex:1;">${f(p.ownerZip)}</span>
+                        <span class="doc-blank-fixed" style="width:2.2cm; flex-shrink:0;">${f(p.ownerZip)}</span>
                     </div>
                 </div>
 
                 <div style="margin-bottom:4px;">
                     <div class="doc-row" style="padding-left:2.0cm;">
                         <span class="doc-lbl">ข้อ ๑. ทำการ</span>
-                        <span class="doc-blank-wrap" style="flex:2.4 1 0; font-weight:bold;">${f(actionSummary)}</span>
+                        <span class="doc-blank-wrap" style="flex:2.4 1 auto; min-width:5.0cm; font-weight:bold;">${f(actionSummary)}</span>
                         <span class="doc-lbl">ที่บ้านเลขที่</span>
-                        <span class="doc-blank" style="flex:0.5; min-width:32px;">${f(p.siteHouse)}</span>
+                        <span class="doc-blank-wrap" style="flex:0.5 1 auto; min-width:1.3cm;">${f(p.siteHouse)}</span>
                     </div>
-                    <div class="doc-row">
+                    <div class="doc-row" style="${addrFontStyle([p.siteSoi, p.siteRoad, p.siteMoo, p.siteTambon])}">
                         <span class="doc-lbl">ตรอก/ซอย</span>
-                        <span class="doc-blank" style="flex:0.55;">${f(p.siteSoi)}</span>
+                        <span class="doc-blank-wrap" style="flex:0.65 1 auto; min-width:1.2cm;">${f(p.siteSoi)}</span>
                         <span class="doc-lbl">ถนน</span>
-                        <span class="doc-blank" style="flex:0.55;">${f(p.siteRoad)}</span>
+                        <span class="doc-blank-wrap" style="flex:1.15 1 auto; min-width:1.8cm;">${f(p.siteRoad)}</span>
                         <span class="doc-lbl">หมู่ที่</span>
-                        <span class="doc-blank" style="flex:0.35; min-width:26px; font-weight:bold;">${f(p.siteMoo)}</span>
+                        <span class="doc-blank-fixed" style="width:1.1cm; flex-shrink:0; font-weight:bold;">${f(p.siteMoo)}</span>
                         <span class="doc-lbl">ตำบล/แขวง</span>
-                        <span class="doc-blank" style="flex:0.9;">${f(p.siteTambon)}</span>
-                        <span class="doc-lbl">อำเภอ/เขต</span>
-                        <span class="doc-blank" style="flex:1.0;">${f(p.siteAmphoe)}</span>
-                        <span class="doc-lbl">จังหวัด</span>
-                        <span class="doc-blank" style="flex:0.85;">${f(p.siteProvince)}</span>
+                        <span class="doc-blank-wrap" style="flex:1.35 1 auto; min-width:2.4cm;">${f(p.siteTambon)}</span>
                     </div>
-                    <div class="doc-row" style="width:45%;">
+                    <div class="doc-row" style="${addrFontStyle([p.siteAmphoe, p.siteProvince, p.siteZip], 32, 44)}">
+                        <span class="doc-lbl">อำเภอ/เขต</span>
+                        <span class="doc-blank-wrap" style="flex:1.25 1 auto; min-width:2.5cm;">${f(p.siteAmphoe)}</span>
+                        <span class="doc-lbl">จังหวัด</span>
+                        <span class="doc-blank-wrap" style="flex:1.25 1 auto; min-width:2.5cm;">${f(p.siteProvince)}</span>
                         <span class="doc-lbl">รหัสไปรษณีย์</span>
-                        <span class="doc-blank" style="flex:1;">${f(p.siteZip)}</span>
+                        <span class="doc-blank-fixed" style="width:2.2cm; flex-shrink:0;">${f(p.siteZip)}</span>
                     </div>
                     <div class="doc-row">
                         <span class="doc-lbl">ในที่ดิน</span>
                         ${deedChecks}
-                        <span class="doc-blank" style="flex:0.45;">${p.deedOther ? f(p.deedOther) : '&nbsp;'}</span>
+                        <span class="doc-blank-wrap" style="flex:0.45 1 auto; min-width:0.8cm;">${p.deedOther ? f(p.deedOther) : '&nbsp;'}</span>
                         <span class="doc-lbl">เลขที่</span>
-                        <span class="doc-blank" style="flex:1.05; font-weight:bold;">${f(p.deedNo)}</span>
+                        <span class="doc-blank-wrap" style="flex:1.05 1 auto; min-width:2.0cm; font-weight:bold;">${f(p.deedNo)}</span>
                     </div>
                     <div class="doc-row">
                         <span class="doc-lbl">เป็นที่ดินของ</span>
@@ -4739,6 +4747,13 @@
             const issue = formatThaiDateParts(p.issueDate);
             const wm = getWatermarkHtml(useWatermark);
 
+            const addrFontStyle = (vals, thresh1 = 36, thresh2 = 48) => {
+                const len = vals.reduce((sum, v) => sum + String(v || '').trim().length, 0);
+                if (len > thresh2) return 'font-size:0.84em;';
+                if (len > thresh1) return 'font-size:0.91em;';
+                return '';
+            };
+
             const isOwner = p.holderRole !== 'ผู้ครอบครองอาคาร';
             const chkOwner = isOwner ? '☑' : '☐';
             const chkOccupant = !isOwner ? '☑' : '☐';
@@ -4805,23 +4820,25 @@
                     <div class="doc-row">
                         <span class="doc-lbl"><span class="chk-box">${chkOwner}</span> เจ้าของอาคาร</span>
                         <span class="doc-lbl"><span class="chk-box">${chkOccupant}</span> ผู้ครอบครองอาคาร อยู่บ้านเลขที่</span>
-                        <span class="doc-blank" style="flex:0.55; min-width:34px;">${f(p.holderHouse)}</span>
+                        <span class="doc-blank-wrap" style="flex:0.65 1 auto; min-width:1.4cm;">${f(p.holderHouse)}</span>
                         <span class="doc-lbl">ตรอก/ซอย</span>
-                        <span class="doc-blank" style="flex:0.55;">${f(p.holderSoi)}</span>
-                        <span class="doc-lbl">ถนน</span>
-                        <span class="doc-blank" style="flex:0.55;">${f(p.holderRoad)}</span>
+                        <span class="doc-blank-wrap" style="flex:1 1 auto; min-width:1.6cm;">${f(p.holderSoi)}</span>
                     </div>
-                    <div class="doc-row">
+                    <div class="doc-row" style="${addrFontStyle([p.holderRoad, p.holderMoo, p.holderTambon])}">
+                        <span class="doc-lbl">ถนน</span>
+                        <span class="doc-blank-wrap" style="flex:1.15 1 auto; min-width:2.2cm;">${f(p.holderRoad)}</span>
                         <span class="doc-lbl">หมู่ที่</span>
-                        <span class="doc-blank" style="flex:0.35; min-width:26px;">${f(p.holderMoo)}</span>
+                        <span class="doc-blank-fixed" style="width:1.15cm; flex-shrink:0;">${f(p.holderMoo)}</span>
                         <span class="doc-lbl">ตำบล/แขวง</span>
-                        <span class="doc-blank" style="flex:0.9;">${f(p.holderTambon)}</span>
+                        <span class="doc-blank-wrap" style="flex:1.35 1 auto; min-width:2.6cm;">${f(p.holderTambon)}</span>
+                    </div>
+                    <div class="doc-row" style="${addrFontStyle([p.holderAmphoe, p.holderProvince, p.holderZip], 32, 44)}">
                         <span class="doc-lbl">อำเภอ/เขต</span>
-                        <span class="doc-blank" style="flex:1.0;">${f(p.holderAmphoe)}</span>
+                        <span class="doc-blank-wrap" style="flex:1.25 1 auto; min-width:2.5cm;">${f(p.holderAmphoe)}</span>
                         <span class="doc-lbl">จังหวัด</span>
-                        <span class="doc-blank" style="flex:0.85;">${f(p.holderProvince)}</span>
+                        <span class="doc-blank-wrap" style="flex:1.25 1 auto; min-width:2.5cm;">${f(p.holderProvince)}</span>
                         <span class="doc-lbl">รหัสไปรษณีย์</span>
-                        <span class="doc-blank" style="flex:0.65;">${f(p.holderZip)}</span>
+                        <span class="doc-blank-fixed" style="width:2.2cm; flex-shrink:0;">${f(p.holderZip)}</span>
                     </div>
                 </div>
 
@@ -4855,25 +4872,25 @@
                 </div>
 
                 <div style="margin-bottom:6px;">
-                    <div class="doc-row" style="padding-left:2.0cm;">
+                    <div class="doc-row" style="padding-left:2.0cm; ${addrFontStyle([p.siteHouse, p.siteSoi, p.siteRoad, p.siteMoo])}">
                         <span class="doc-lbl">ตั้งอยู่ที่บ้านเลขที่</span>
-                        <span class="doc-blank" style="flex:0.5; min-width:34px;">${f(p.siteHouse)}</span>
+                        <span class="doc-blank-wrap" style="flex:0.55 1 auto; min-width:1.3cm;">${f(p.siteHouse)}</span>
                         <span class="doc-lbl">ตรอก/ซอย</span>
-                        <span class="doc-blank" style="flex:0.6;">${f(p.siteSoi)}</span>
+                        <span class="doc-blank-wrap" style="flex:0.85 1 auto; min-width:1.4cm;">${f(p.siteSoi)}</span>
                         <span class="doc-lbl">ถนน</span>
-                        <span class="doc-blank" style="flex:0.6;">${f(p.siteRoad)}</span>
+                        <span class="doc-blank-wrap" style="flex:1.05 1 auto; min-width:1.6cm;">${f(p.siteRoad)}</span>
                         <span class="doc-lbl">หมู่ที่</span>
-                        <span class="doc-blank" style="flex:0.35; min-width:26px; font-weight:bold;">${f(p.siteMoo)}</span>
+                        <span class="doc-blank-fixed" style="width:1.1cm; flex-shrink:0; font-weight:bold;">${f(p.siteMoo)}</span>
                     </div>
-                    <div class="doc-row">
+                    <div class="doc-row" style="${addrFontStyle([p.siteTambon, p.siteAmphoe, p.siteProvince, p.siteZip], 34, 46)}">
                         <span class="doc-lbl">ตำบล/แขวง</span>
-                        <span class="doc-blank" style="flex:0.9;">${f(p.siteTambon)}</span>
+                        <span class="doc-blank-wrap" style="flex:1.1 1 auto; min-width:2.1cm;">${f(p.siteTambon)}</span>
                         <span class="doc-lbl">อำเภอ/เขต</span>
-                        <span class="doc-blank" style="flex:1.0;">${f(p.siteAmphoe)}</span>
+                        <span class="doc-blank-wrap" style="flex:1.15 1 auto; min-width:2.1cm;">${f(p.siteAmphoe)}</span>
                         <span class="doc-lbl">จังหวัด</span>
-                        <span class="doc-blank" style="flex:0.85;">${f(p.siteProvince)}</span>
+                        <span class="doc-blank-wrap" style="flex:1.1 1 auto; min-width:2.1cm;">${f(p.siteProvince)}</span>
                         <span class="doc-lbl">รหัสไปรษณีย์</span>
-                        <span class="doc-blank" style="flex:0.6;">${f(p.siteZip)}</span>
+                        <span class="doc-blank-fixed" style="width:1.95cm; flex-shrink:0;">${f(p.siteZip)}</span>
                     </div>
                     <div class="doc-row">
                         <span class="doc-lbl">โดยมี</span>
