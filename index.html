@@ -180,19 +180,32 @@
         }
 
         .pt9-radio {
-            display: inline-block;
-            width: 0.78em;
-            height: 0.78em;
-            line-height: 0.74em;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 0.85em;
+            height: 0.85em;
+            line-height: 1;
             text-align: center;
-            border: 1px solid #000;
+            border: 1.1px solid #000;
             border-radius: 50%;
             vertical-align: middle;
             margin: 0 3px 0 6px;
-            font-size: 0.85em;
+            font-size: 0.76em;
             font-weight: bold;
             position: relative;
             top: -1px;
+        }
+
+        .a4-pt9 .doc-row {
+            margin-bottom: 1.5px;
+        }
+
+        .a4-pt9 .doc-blank,
+        .a4-pt9 .doc-blank-wrap,
+        .a4-pt9 .doc-blank-fixed {
+            min-height: 1.15em;
+            line-height: 1.18;
         }
 
         .renewal-cell-plain {
@@ -294,6 +307,9 @@
                 break-inside: avoid !important;
                 -webkit-print-color-adjust: exact !important;
                 print-color-adjust: exact !important;
+            }
+            .a4-sheet.a4-pt9 {
+                padding: 0.85cm 1.5cm 0.8cm 1.8cm !important;
             }
             .a4-watermark {
                 -webkit-print-color-adjust: exact !important;
@@ -2098,7 +2114,7 @@
         /* =====================================================================
            1. CONSTANTS, DEFAULT LOGOS (INLINE SVG) & SEED DATA
         ===================================================================== */
-        const APP_VERSION = 'v2.3.10';
+        const APP_VERSION = 'v2.3.11';
 
         // หากต้องการให้ทุกเครื่องเชื่อมต่อ Google Sheets อัตโนมัติโดยไม่ต้องวาง URL เอง สามารถนำ URL /exec มาใส่ตรงนี้ได้
         const DEFAULT_CLOUD_API_URL = 'https://script.google.com/macros/s/AKfycbwiboMDyzbttlFLRuJqvwnofbSThjLTtrD2OIkGftF--DjUlw1rfGzyZgGvR9JmvPI6JA/exec';
@@ -2163,6 +2179,7 @@
         );
 
         const CHANGELOG_LIST = [
+            { version: 'v2.3.11', date: '24 ธ.ค. 2569', notes: 'แก้ไขแบบพิมพ์ ผ.ท.๙ ที่กล่องใบแจ้งค่าธรรมเนียมด้านล่างตกขอบกระดาษ A4 โดยปรับระยะบรรทัดและขอบกระดาษเฉพาะหน้า ผ.ท.๙ ให้แสดงครบทุกช่อง (ค่าตรวจแบบ ค่าใบอนุญาต รวมทั้งสิ้น) พอดีใน 1 แผ่น พร้อมจัดเครื่องหมาย ✓ ให้อยู่กึ่งกลางวงกลมตัวเลือก' },
             { version: 'v2.3.10', date: '24 ธ.ค. 2569', notes: 'ปรับโลโก้ลายน้ำตราเทศบาลกลางหน้ากระดาษพิมพ์ A4 ให้จางลงเป็นค่าเริ่มต้น 4% (ลดลงจากเดิม 8%) พร้อมเพิ่มตัวเลือกปรับระดับความจางลายน้ำ (2.5%, 4%, 6%, 8%) ในหน้าตัวอย่างก่อนพิมพ์' },
             { version: 'v2.3.9', date: '24 ธ.ค. 2569', notes: 'แก้ไขการคำนวณวันหมดอายุใบอนุญาต (แบบ อ.๑) อัตโนมัติให้หมดอายุก่อนวันออก 1 วัน (เช่น ออก 21 ธ.ค. 2569 สิ้นอายุ 20 ธ.ค. 2570) และเพิ่มแบบพิมพ์ ผ.ท.๙ (แบบรายงานการเปลี่ยนแปลงเกี่ยวกับอาคาร) พร้อมใบแจ้งค่าธรรมเนียมใบอนุญาตก่อสร้าง ดึงข้อมูลอัตโนมัติจากแบบ อ.๑ โดยเว้นช่องค่าตรวจแบบ ค่าใบอนุญาต และรวมทั้งสิ้นไว้สำหรับกรอก' },
             { version: 'v2.3.8', date: '23 ธ.ค. 2569', notes: 'ปรับขนาดตราเทศบาลตำบลห้วยสักบนหัวเอกสาร แบบ อ.๑, อ.๕ และ ด.๒ ให้ใหญ่ขึ้นเป็นขนาด 3×3 เซนติเมตร (ใหญ่กว่าตราครุฑเล็กน้อย) พร้อมจัดวางเลขแบบมุมขวาบนให้อยู่ระดับเดียวกับตราเพื่อไม่ให้ดันเนื้อหาล้นหน้ากระดาษ A4 และรองรับการส่งออก Word ได้ตรงแนว' },
@@ -4868,22 +4885,23 @@
             const isActMove = act === 'เคลื่อนย้าย';
 
             const pageBreakStyle = isAppendedPage ? 'page-break-before: always; break-before: page;' : '';
+            const pt9FontSize = Math.max(13, Number(fontSize || 16) - 1);
 
             return `
-            <div class="a4-sheet" style="font-size:${fontSize}pt; padding: 1.05cm 1.55cm 0.95cm 1.85cm; line-height:1.36; ${pageBreakStyle}">
+            <div class="a4-sheet a4-pt9" style="font-size:${pt9FontSize}pt; padding: 0.85cm 1.5cm 0.8cm 1.8cm; line-height:1.26; ${pageBreakStyle}">
                 ${wm}
-                <div style="text-align:right; font-weight:bold; line-height:1.3;">ผ.ท.๙</div>
+                <div style="text-align:right; font-weight:bold; line-height:1.2;">ผ.ท.๙</div>
                 <div style="display:flex; justify-content:flex-end; align-items:baseline; gap:4px; margin-bottom:2px;">
                     <span class="doc-lbl">เขตที่</span>
                     <span class="doc-blank-fixed" style="width:2.6cm;">&nbsp;</span>
                 </div>
 
-                <div style="text-align:center; font-weight:bold; font-size:1.06em; margin-bottom:10px;">
+                <div style="text-align:center; font-weight:bold; font-size:1.06em; margin-bottom:6px;">
                     แบบรายงานการเปลี่ยนแปลงเกี่ยวกับอาคาร
                 </div>
 
                 <!-- ข้อ ๑ -->
-                <div class="doc-row" style="margin-bottom:3px;">
+                <div class="doc-row" style="margin-bottom:2px;">
                     <span class="doc-lbl">๑. ใบอนุญาตเลขที่</span>
                     <span class="doc-blank-fixed" style="width:2.4cm; font-weight:bold;">${f(p.no)}</span>
                     <span class="doc-lbl">/</span>
@@ -4891,11 +4909,11 @@
                 </div>
 
                 <!-- ข้อ ๒ -->
-                <div class="doc-row" style="margin-bottom:2px;">
+                <div class="doc-row" style="margin-bottom:1.5px;">
                     <span class="doc-lbl">๒. ชื่อเจ้าของอาคาร</span>
                     <span class="doc-blank-wrap" style="flex:1 1 0; text-align:left; padding-left:10px; font-weight:bold;">${f(ownerName)}</span>
                 </div>
-                <div class="doc-row" style="padding-left:0.65cm; margin-bottom:2px; ${addrFontStyle([p.ownerHouse, p.ownerMoo, p.ownerSoi, p.ownerRoad])}">
+                <div class="doc-row" style="padding-left:0.65cm; margin-bottom:1.5px; ${addrFontStyle([p.ownerHouse, p.ownerMoo, p.ownerSoi, p.ownerRoad])}">
                     <span class="doc-lbl">ที่อยู่ บ้านเลขที่</span>
                     <span class="doc-blank-wrap" style="flex:0.75 1 auto; min-width:1.4cm;">${f(p.ownerHouse)}</span>
                     <span class="doc-lbl">หมู่ที่</span>
@@ -4905,7 +4923,7 @@
                     <span class="doc-lbl">ถนน</span>
                     <span class="doc-blank-wrap" style="flex:1.15 1 auto; min-width:1.8cm;">${f(p.ownerRoad)}</span>
                 </div>
-                <div class="doc-row" style="padding-left:0.65cm; margin-bottom:3px; ${addrFontStyle([p.ownerTambon, p.ownerAmphoe, p.ownerProvince], 32, 44)}">
+                <div class="doc-row" style="padding-left:0.65cm; margin-bottom:2px; ${addrFontStyle([p.ownerTambon, p.ownerAmphoe, p.ownerProvince], 32, 44)}">
                     <span class="doc-lbl">ตำบล/แขวง</span>
                     <span class="doc-blank-wrap" style="flex:1.05 1 auto; min-width:2.0cm;">${f(p.ownerTambon)}</span>
                     <span class="doc-lbl">อำเภอ/เขต</span>
@@ -4915,11 +4933,11 @@
                 </div>
 
                 <!-- ข้อ ๓ -->
-                <div class="doc-row" style="margin-bottom:2px;">
+                <div class="doc-row" style="margin-bottom:1.5px;">
                     <span class="doc-lbl">๓. ชื่อเจ้าของที่ดิน</span>
                     <span class="doc-blank-wrap" style="flex:1 1 0; text-align:left; padding-left:10px; font-weight:bold;">${f(landOwnerName)}</span>
                 </div>
-                <div class="doc-row" style="padding-left:0.65cm; margin-bottom:2px; ${sameOwner ? addrFontStyle([p.ownerHouse, p.ownerMoo, p.ownerSoi, p.ownerRoad]) : ''}">
+                <div class="doc-row" style="padding-left:0.65cm; margin-bottom:1.5px; ${sameOwner ? addrFontStyle([p.ownerHouse, p.ownerMoo, p.ownerSoi, p.ownerRoad]) : ''}">
                     <span class="doc-lbl">ที่อยู่ บ้านเลขที่</span>
                     <span class="doc-blank-wrap" style="flex:0.75 1 auto; min-width:1.4cm;">${sameOwner ? f(p.ownerHouse) : '&nbsp;'}</span>
                     <span class="doc-lbl">หมู่ที่</span>
@@ -4929,7 +4947,7 @@
                     <span class="doc-lbl">ถนน</span>
                     <span class="doc-blank-wrap" style="flex:1.15 1 auto; min-width:1.8cm;">${sameOwner ? f(p.ownerRoad) : '&nbsp;'}</span>
                 </div>
-                <div class="doc-row" style="padding-left:0.65cm; margin-bottom:3px; ${sameOwner ? addrFontStyle([p.ownerTambon, p.ownerAmphoe, p.ownerProvince], 32, 44) : ''}">
+                <div class="doc-row" style="padding-left:0.65cm; margin-bottom:2px; ${sameOwner ? addrFontStyle([p.ownerTambon, p.ownerAmphoe, p.ownerProvince], 32, 44) : ''}">
                     <span class="doc-lbl">ตำบล/แขวง</span>
                     <span class="doc-blank-wrap" style="flex:1.05 1 auto; min-width:2.0cm;">${sameOwner ? f(p.ownerTambon) : '&nbsp;'}</span>
                     <span class="doc-lbl">อำเภอ/เขต</span>
@@ -4939,14 +4957,14 @@
                 </div>
 
                 <!-- ข้อ ๔ -->
-                <div class="doc-row" style="margin-bottom:2px;">
+                <div class="doc-row" style="margin-bottom:1.5px;">
                     <span class="doc-lbl">๔. ประเภทเอกสารสิทธิ</span>
                     <span class="doc-lbl" style="margin-left:6px;">${radio(isChanote)} โฉนด</span>
                     <span class="doc-lbl" style="margin-left:10px;">${radio(isNS3K)} น.ส.๓ ก.</span>
                     <span class="doc-lbl" style="margin-left:10px;">${radio(isOtherDeed)} อื่น ๆ</span>
                     <span class="doc-blank-wrap" style="flex:1 1 auto; min-width:2.0cm;">${otherDeedText ? f(otherDeedText) : '&nbsp;'}</span>
                 </div>
-                <div class="doc-row" style="padding-left:0.65cm; margin-bottom:2px;">
+                <div class="doc-row" style="padding-left:0.65cm; margin-bottom:1.5px;">
                     <span class="doc-lbl">เลขที่เอกสารสิทธิ</span>
                     <span class="doc-blank" style="flex:1.1; font-weight:bold;">${f(p.deedNo)}</span>
                     <span class="doc-lbl">ระวาง</span>
@@ -4954,7 +4972,7 @@
                     <span class="doc-lbl">เลขที่ดิน</span>
                     <span class="doc-blank" style="flex:0.95;">&nbsp;</span>
                 </div>
-                <div class="doc-row" style="padding-left:0.65cm; margin-bottom:3px;">
+                <div class="doc-row" style="padding-left:0.65cm; margin-bottom:2px;">
                     <span class="doc-lbl">หน้าสำรวจ</span>
                     <span class="doc-blank" style="flex:1.15;">&nbsp;</span>
                     <span class="doc-lbl">พื้นที่</span>
@@ -4967,13 +4985,13 @@
                 </div>
 
                 <!-- ข้อ ๕ -->
-                <div class="doc-row" style="margin-bottom:2px;">
+                <div class="doc-row" style="margin-bottom:1.5px;">
                     <span class="doc-lbl">๕. ที่ตั้งโรงเรือนหมู่ที่</span>
                     <span class="doc-blank-fixed" style="width:4.2cm; font-weight:bold;">${f(p.siteMoo)}</span>
                 </div>
 
                 <!-- ข้อ ๖ -->
-                <div class="doc-row" style="margin-bottom:2px;">
+                <div class="doc-row" style="margin-bottom:1.5px;">
                     <span class="doc-lbl">๖. ลักษณะอาคาร</span>
                     <span class="doc-lbl" style="margin-left:8px;">${radio(isConcrete)} คอนกรีตเสริมเหล็ก</span>
                     <span class="doc-lbl" style="margin-left:14px;">${radio(isWood)} ไม้</span>
@@ -4981,14 +4999,14 @@
                 </div>
 
                 <!-- ข้อ ๗ -->
-                <div class="doc-row" style="margin-bottom:2px;">
+                <div class="doc-row" style="margin-bottom:1.5px;">
                     <span class="doc-lbl">๗. สภาพอาคาร</span>
                     <span class="doc-lbl" style="margin-left:14px;">${radio(isPerm)} ถาวร</span>
                     <span class="doc-lbl" style="margin-left:28px;">${radio(isTemp)} ชั่วคราว</span>
                 </div>
 
                 <!-- ข้อ ๘ -->
-                <div class="doc-row" style="margin-bottom:2px;">
+                <div class="doc-row" style="margin-bottom:1.5px;">
                     <span class="doc-lbl">๘. จำนวน</span>
                     <span class="doc-blank-fixed" style="width:3.2cm;">&nbsp;</span>
                     <span class="doc-lbl">คูหา</span>
@@ -4997,14 +5015,14 @@
                 </div>
 
                 <!-- ข้อ ๙ -->
-                <div class="doc-row" style="margin-bottom:2px;">
+                <div class="doc-row" style="margin-bottom:1.5px;">
                     <span class="doc-lbl">๙. จำนวนชั้น</span>
                     <span class="doc-blank-fixed" style="width:3.4cm; font-weight:bold;">${fBlank(floorsVal)}</span>
                     <span class="doc-lbl">ชั้น</span>
                 </div>
 
                 <!-- ข้อ ๑๐ -->
-                <div class="doc-row" style="margin-bottom:2px;">
+                <div class="doc-row" style="margin-bottom:1.5px;">
                     <span class="doc-lbl">๑๐. ขนาดความกว้าง</span>
                     <span class="doc-blank" style="flex:0.8;">&nbsp;</span>
                     <span class="doc-lbl">เมตร ยาว</span>
@@ -5015,7 +5033,7 @@
                 </div>
 
                 <!-- ข้อ ๑๑ -->
-                <div class="doc-row" style="margin-bottom:2px;">
+                <div class="doc-row" style="margin-bottom:1.5px;">
                     <span class="doc-lbl">๑๑. การใช้ประโยชน์</span>
                     <span class="doc-lbl" style="margin-left:8px;">${radio(isComm)} พาณิชย์</span>
                     <span class="doc-lbl" style="margin-left:12px;">${radio(isRes)} พักอาศัย</span>
@@ -5024,7 +5042,7 @@
                 </div>
 
                 <!-- ข้อ ๑๒ -->
-                <div class="doc-row" style="margin-bottom:8px;">
+                <div class="doc-row" style="margin-bottom:4px;">
                     <span class="doc-lbl">๑๒. ลักษณะการขออนุญาต</span>
                     <span class="doc-lbl" style="margin-left:6px;">${radio(isActNew)} ก่อสร้างใหม่</span>
                     <span class="doc-lbl" style="margin-left:10px;">${radio(isActMod)} ดัดแปลง</span>
@@ -5033,27 +5051,27 @@
                 </div>
 
                 <!-- ผู้รายงาน ชุดที่ ๑ -->
-                <div style="display:flex; justify-content:flex-end; margin-top:8px; margin-bottom:10px; padding-right:0.2cm;">
-                    <table style="border-collapse:collapse; width:auto; border:none; line-height:1.42;">
+                <div style="display:flex; justify-content:flex-end; margin-top:4px; margin-bottom:4px; padding-right:0.2cm;">
+                    <table style="border-collapse:collapse; width:auto; border:none; line-height:1.3;">
                         <tr>
                             <td style="text-align:right; white-space:nowrap; padding:0 4px 0 0;">ลงชื่อ</td>
                             <td style="width:4.4cm; padding:0;"><span class="doc-blank-fixed" style="width:4.4cm; display:block;">&nbsp;</span></td>
                             <td style="text-align:left; white-space:nowrap; padding:0 0 0 4px;">ผู้รายงาน</td>
                         </tr>
                         <tr>
-                            <td style="padding:2px 0 0 0;"></td>
-                            <td style="text-align:center; padding:2px 0 0 0;">
+                            <td style="padding:1px 0 0 0;"></td>
+                            <td style="text-align:center; padding:1px 0 0 0;">
                                 <div class="doc-row" style="margin-bottom:0; gap:2px;">
                                     <span class="doc-lbl">(</span>
                                     <span class="doc-blank">&nbsp;</span>
                                     <span class="doc-lbl">)</span>
                                 </div>
                             </td>
-                            <td style="padding:2px 0 0 0;"></td>
+                            <td style="padding:1px 0 0 0;"></td>
                         </tr>
                         <tr>
-                            <td style="padding:2px 0 0 0;"></td>
-                            <td style="text-align:center; padding:2px 0 0 0;">
+                            <td style="padding:1px 0 0 0;"></td>
+                            <td style="text-align:center; padding:1px 0 0 0;">
                                 <div class="doc-row" style="margin-bottom:0; gap:2px;">
                                     <span class="doc-blank" style="flex:0.7;">&nbsp;</span>
                                     <span class="doc-lbl">/</span>
@@ -5062,45 +5080,45 @@
                                     <span class="doc-blank" style="flex:0.8;">&nbsp;</span>
                                 </div>
                             </td>
-                            <td style="padding:2px 0 0 0;"></td>
+                            <td style="padding:1px 0 0 0;"></td>
                         </tr>
                     </table>
                 </div>
 
                 <!-- ข้อ ๑๓ + ผู้รายงาน ชุดที่ ๒ -->
-                <table style="width:100%; border-collapse:collapse; border:none; margin-top:4px; margin-bottom:14px;">
+                <table style="width:100%; border-collapse:collapse; border:none; margin-top:2px; margin-bottom:8px;">
                     <tr>
                         <td style="width:55%; vertical-align:top; padding:0;">
-                            <div style="margin-bottom:3px;">๑๓. ผลการรื้อถอน</div>
-                            <div class="doc-row" style="padding-left:0.5cm; margin-bottom:2px;">
+                            <div style="margin-bottom:1.5px;">๑๓. ผลการรื้อถอน</div>
+                            <div class="doc-row" style="padding-left:0.5cm; margin-bottom:1.5px;">
                                 <span class="doc-lbl">${radio(false)} ออกเลขหมายประจำบ้าน เลขที่</span>
                                 <span class="doc-blank" style="flex:1;">&nbsp;</span>
                             </div>
-                            <div style="padding-left:0.5cm; margin-bottom:2px;">${radio(false)} ดัดแปลงเรียบร้อยแล้ว</div>
-                            <div style="padding-left:0.5cm; margin-bottom:2px;">${radio(false)} รื้อถอนเรียบร้อยแล้ว</div>
+                            <div style="padding-left:0.5cm; margin-bottom:1.5px;">${radio(false)} ดัดแปลงเรียบร้อยแล้ว</div>
+                            <div style="padding-left:0.5cm; margin-bottom:1.5px;">${radio(false)} รื้อถอนเรียบร้อยแล้ว</div>
                             <div style="padding-left:0.5cm;">${radio(false)} เคลื่อนย้ายเรียบร้อยแล้ว</div>
                         </td>
                         <td style="width:45%; vertical-align:bottom; padding:0 0.2cm 0 0; text-align:right;">
-                            <table style="border-collapse:collapse; width:auto; border:none; line-height:1.42; margin-left:auto;">
+                            <table style="border-collapse:collapse; width:auto; border:none; line-height:1.3; margin-left:auto;">
                                 <tr>
                                     <td style="text-align:right; white-space:nowrap; padding:0 4px 0 0;">ลงชื่อ</td>
                                     <td style="width:4.4cm; padding:0;"><span class="doc-blank-fixed" style="width:4.4cm; display:block;">&nbsp;</span></td>
                                     <td style="text-align:left; white-space:nowrap; padding:0 0 0 4px;">ผู้รายงาน</td>
                                 </tr>
                                 <tr>
-                                    <td style="padding:2px 0 0 0;"></td>
-                                    <td style="text-align:center; padding:2px 0 0 0;">
+                                    <td style="padding:1px 0 0 0;"></td>
+                                    <td style="text-align:center; padding:1px 0 0 0;">
                                         <div class="doc-row" style="margin-bottom:0; gap:2px;">
                                             <span class="doc-lbl">(</span>
                                             <span class="doc-blank">&nbsp;</span>
                                             <span class="doc-lbl">)</span>
                                         </div>
                                     </td>
-                                    <td style="padding:2px 0 0 0;"></td>
+                                    <td style="padding:1px 0 0 0;"></td>
                                 </tr>
                                 <tr>
-                                    <td style="padding:2px 0 0 0;"></td>
-                                    <td style="text-align:center; padding:2px 0 0 0;">
+                                    <td style="padding:1px 0 0 0;"></td>
+                                    <td style="text-align:center; padding:1px 0 0 0;">
                                         <div class="doc-row" style="margin-bottom:0; gap:2px;">
                                             <span class="doc-blank" style="flex:0.7;">&nbsp;</span>
                                             <span class="doc-lbl">/</span>
@@ -5109,7 +5127,7 @@
                                             <span class="doc-blank" style="flex:0.8;">&nbsp;</span>
                                         </div>
                                     </td>
-                                    <td style="padding:2px 0 0 0;"></td>
+                                    <td style="padding:1px 0 0 0;"></td>
                                 </tr>
                             </table>
                         </td>
@@ -5117,20 +5135,20 @@
                 </table>
 
                 <!-- กล่องใบแจ้งค่าธรรมเนียมใบอนุญาตก่อสร้าง (มุมซ้ายล่าง เว้นช่องตัวเลขไว้กรอก) -->
-                <div style="border:1.2px solid #000; padding:10px 16px 12px 14px; width:10.8cm; max-width:100%; margin-top:auto;">
-                    <div style="text-align:center; font-weight:bold; font-size:1.05em; margin-bottom:8px;">
+                <div style="border:1.2px solid #000; padding:7px 14px 9px 12px; width:10.8cm; max-width:100%; margin-top:6px;">
+                    <div style="text-align:center; font-weight:bold; font-size:1.03em; margin-bottom:4px;">
                         ใบแจ้งค่าธรรมเนียมใบอนุญาตก่อสร้าง
                     </div>
-                    <div class="doc-row" style="margin-bottom:6px;">
+                    <div class="doc-row" style="margin-bottom:3px;">
                         <span class="doc-lbl">ชื่อผู้ขออนุญาต</span>
                         <span class="doc-blank-wrap" style="flex:1 1 0; text-align:left; padding-left:8px; font-weight:bold;">${f(ownerName)}</span>
                     </div>
-                    <div class="doc-row" style="margin-bottom:6px;">
+                    <div class="doc-row" style="margin-bottom:3px;">
                         <span class="doc-lbl" style="min-width:3.5cm;">ค่าตรวจแบบก่อสร้าง</span>
                         <span class="doc-blank" style="flex:1;">&nbsp;</span>
                         <span class="doc-lbl">บาท</span>
                     </div>
-                    <div class="doc-row" style="margin-bottom:6px;">
+                    <div class="doc-row" style="margin-bottom:3px;">
                         <span class="doc-lbl" style="min-width:3.5cm;">ค่าใบอนุญาต</span>
                         <span class="doc-blank" style="flex:1;">&nbsp;</span>
                         <span class="doc-lbl">บาท</span>
